@@ -335,17 +335,92 @@ function choices(name,cls,items,value,change){
 }
 const group=(l,...k)=>el('fieldset',{className:'field'},el('legend',{textContent:l}),...k);
 const swatch=c=>{const i=el('i');i.style.setProperty('--c',c);return i};
-/* our own coin, not a copy of a real one: the amount on the face, a coiled banica on the back */
+/* The €1 and €2 coins, drawn as relief and lit from the top left: the map side, and the Bulgarian side
+   with St Ivan Rilski (€1) or Paisius of Hilendar (€2). Art is in "coin units": centre 0,0 and radius 293. */
+const MINT={};
 function coinFace(e,back,relief){
-  const N=512,c=el('canvas',{width:N,height:N}),g=c.getContext('2d'),gold=['#e8b440','#75480c'],silver=['#cfccc6','#5d5952'],[ring,core]=e===1?[gold,silver]:[silver,gold],up=relief?'#fff':null;
-  g.translate(256,256);const disc=(r,f)=>{g.fillStyle=f;g.beginPath();g.arc(0,0,r,0,7);g.fill()};
-  disc(256,relief?'#777':ring[0]);disc(186,relief?'#222':ring[1]);disc(181,relief?'#666':core[0]);
-  g.fillStyle=up||ring[1];for(let i=0;i<24;i++){g.save();g.rotate(i/24*Math.PI*2);g.translate(0,-219);g.rotate(Math.PI/4);const w=i%2?8:15;g.fillRect(-w/2,-w/2,w,w);g.restore()}
-  g.strokeStyle=g.fillStyle=up||core[1];g.lineCap='round';
-  if(back){g.lineWidth=21;g.beginPath();for(let i=0;i<=200;i++){const u=i/200,a=u*Math.PI*6.4,r=10+u*128;g[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}g.stroke();if(!relief){g.strokeStyle=core[0];g.lineWidth=2.500;for(let i=8;i<200;i+=5){const u=i/200,a=u*Math.PI*6.4,r=10+u*128;g.beginPath();g.moveTo(Math.cos(a)*(r-8),Math.sin(a)*(r-8));g.lineTo(Math.cos(a+.05)*(r+8),Math.sin(a+.05)*(r+8));g.stroke()}}}
-  else{g.textAlign='center';g.font='700 430px "Cormorant",Georgia,serif';g.fillText(e,-52,86);g.font='700 190px "Cormorant",Georgia,serif';g.fillText('€',92,30)}
-  return c}
+  const id=e+(back?'b':'f'),pick=relief?1:0;if(MINT[id])return MINT[id][pick];
+  const N=512,H=new Float32Array(N*N),D=new Float32Array(N*N).fill(1),TAU=Math.PI*2,make=()=>{const c=el('canvas',{width:N,height:N});return[c,c.getContext('2d',{willReadFrequently:true})]};
+  /* one layer: paint in greys, soften by "soft" pixels, add to the height */
+  const layer=(soft,k,draw,dark=0)=>{const[,g]=make();g.fillStyle='#000';g.fillRect(0,0,N,N);g.translate(256,256);g.scale(.874,.874);g.fillStyle=g.strokeStyle='#fff';g.lineCap=g.lineJoin='round';draw(g);
+    const d=g.getImageData(0,0,N,N).data;let a=new Float32Array(N*N),b=new Float32Array(N*N);for(let i=0;i<a.length;i++)a[i]=d[i*4]/255;
+    if(soft)for(let p=0;p<4;p++){const w=2*soft+1;for(let y=0;y<N;y++){let s=0;for(let x=-soft;x<=soft;x++)s+=a[y*N+Math.max(0,x)];for(let x=0;x<N;x++){b[x*N+y]=s/w;s+=a[y*N+Math.min(N-1,x+soft+1)]-a[y*N+Math.max(0,x-soft)]}}[a,b]=[b,a]}
+    for(let i=0;i<a.length;i++){H[i]+=a[i]*k;D[i]*=1-a[i]*dark}};
+  const path=(g,d,grey)=>{const p=new Path2D(d);if(grey!==undefined)g.fillStyle=`rgb(${grey},${grey},${grey})`;g.fill(p)},line=(g,d,w,grey=255)=>{g.lineWidth=w;g.strokeStyle=`rgb(${grey},${grey},${grey})`;g.stroke(new Path2D(d))};
+  const star=(g,x,y,r)=>{g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.42:r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.fill()};
+  const arcText=(g,s,from,to,r,font)=>{g.font=font;g.textAlign='center';g.textBaseline='middle';[...s].forEach((c,i)=>{g.save();g.rotate((from+(to-from)*i/(s.length-1))*Math.PI/180);g.translate(r,0);g.rotate(Math.PI/2);g.fillText(c,0,0);g.restore()})};
+  const inside=g=>{g.beginPath();g.arc(0,0,204,0,TAU);g.clip()};
+  layer(1,9,g=>{g.beginPath();g.arc(0,0,293,0,TAU);g.arc(0,0,274,0,TAU,true);g.fill();g.lineWidth=3;g.beginPath();g.arc(0,0,212,0,TAU);g.stroke()});
+  if(!back)FRONT();else{
+    layer(1,6,g=>{for(let i=0;i<12;i++)star(g,Math.cos(i*TAU/12)*243,Math.sin(i*TAU/12)*243,19);arcText(g,'ЕВРО 2026',156,214,181,'700 31px "Alegreya Sans",sans-serif');arcText(g,'БЪЛГАРИЯ',-43,30,181,'700 37px "Alegreya Sans",sans-serif')});
+    e===1?IVAN():PAISIUS()}
+  function FRONT(){
+    const X=[100,123,145,167,187,209],top=[-212,-199,-189,-167,-142,-112],low=[215,198,181,161,135,108];
+    layer(1,7,g=>{X.forEach((x,i)=>{g.lineWidth=4;for(const[a,b]of[[top[i]-26,top[i]-13],[top[i]+12,i<2?-60:-24],[i<4?66:80,low[i]-13],[low[i]+12,low[i]+24]]){g.beginPath();g.moveTo(x,a);g.lineTo(x,b);g.stroke()}star(g,x,top[i],13);star(g,x,low[i],13)})},.45);
+    const map=['M-22 48L36 46 44 62 30 80 16 102-10 109-24 95-18 68Z','M20 12L42 5 62-8 72-26 92-34 99-52 114-54 116-38 140-18 164-10 172 30 150 48 112 50 78 54 40 50 34 28Z','M84 48L112 48 114 58 142 88 146 100 138 104 132 94 118 86 98 64Z','M112 106L130 105 126 116Z','M84 74L92 72 92 92 85 92Z','M43-72L56-76 54-58 67-36 64-16 34-12 46-32 36-48Z','M5-52L22-62 27-42 16-26 2-32Z','M118-60L114-84 130-108 144-138 164-148 181-134 180-98 170-82 154-78 163-98 150-108 140-84 146-52 134-36 124-48Z','M172-62L190-66 188-40 174-34Z','M158 68L180 64 188 78 178 92 184 104 170 105 162 88Z','M-2 138a6 5 0 1 0 1 0ZM12 142a5 4 0 1 0 1 0ZM26 138a7 5 0 1 0 1 0ZM60 88a5 4 0 1 0 1 0Z'].join('');
+    /* the letters are cut out of the map, as on the coin */
+    const word=(g,w)=>{g.font='600 86px "Cormorant",Georgia,serif';g.textBaseline='alphabetic';[['E',40],['U',84],['R',138],['O',190]].forEach(([c,x])=>{if(w){g.lineWidth=w;g.strokeStyle='#000';g.strokeText(c,x,52)}else{g.fillText(c,x,52);g.lineWidth=2;g.strokeText(c,x,52)}})};
+    layer(1,5,g=>{path(g,map);word(g,9)},.3);
+    layer(1,9,g=>word(g),.3);
+    const digit=e===1?'M-29-172L-73 53Q-77 88-35 103L-35 112-192 112-192 104Q-145 98-135 53L-95-107Q-90-129-110-127-130-125-148-112L-150-121Q-105-147-75-164-55-170-29-172Z':'M-173-92Q-160-164-85-164-10-162-10-92-11-37-75 18L-145 75-85 75Q-45 75-30 48L-22 48-45 113-212 113-212 105-135 28Q-60-47-60-97-62-147-100-147-145-145-165-90Z';
+    layer(1,9,g=>path(g,digit),.24);layer(5,16,g=>path(g,digit))}
+  function IVAN(){
+    layer(1,5,g=>{inside(g);g.lineWidth=4;g.beginPath();g.arc(17,-133,73,0,TAU);g.stroke();
+      line(g,'M-107-95L-32 95',6);line(g,'M-138-27L-54-57',7)});
+    /* robe and shoulders */
+    layer(3,16,g=>{inside(g);path(g,'M-190 210L-170 60Q-150 20-110-5L-30-45 65-45Q120-20 140 30L165 110 190 210Z',150);
+      path(g,'M-28-40Q-10 40 15 60 45 30 60-40L95 210-95 210Z',205)});
+    layer(1,6,g=>{inside(g);line(g,'M62-42Q118-16 136 34L158 100',4);line(g,'M-34-44L-112-4Q-150 20-166 60',4);line(g,'M44 0Q30 60 34 110L50 200',4,190);line(g,'M66-10Q62 60 84 130L120 170',4,170);line(g,'M100 10Q100 70 128 110',4,150);line(g,'M-100 40Q-110 110-100 200',4,160);line(g,'M-130 50Q-145 110-140 170',4,150);line(g,'M-6 60Q-10 120 0 190',4,150);line(g,'M-54 130Q-40 180 0 196 60 200 104 170',5,220);line(g,'M50 2L96-18',4,170)});
+    /* hands and scroll */
+    layer(2,13,g=>{inside(g);path(g,'M-74 92Q-60 70-36 74L-14 82Q-12 98-30 104L-50 118Q-70 126-84 124Z');path(g,'M44 142Q60 128 84 132L108 116Q118 124 104 142L80 156Q58 160 44 142Z')});
+    layer(1,-5,g=>{line(g,'M-60 98L-24 86M-62 108L-30 98M-66 117L-42 110M52 146L62 134M64 150L74 136M76 152L86 136',3)});
+    /* head, hair and beard */
+    layer(4,20,g=>{path(g,'M-28-128Q-28-186 17-188 62-186 62-128L58-86Q46-48 17-44-12-48-24-86Z',235)});
+    layer(2,9,g=>{path(g,'M-30-120Q-36-190 17-194 70-190 64-120L56-132Q54-160 38-164 17-154-4-164-20-160-22-132Z');path(g,'M-24-104Q-14-92-4-92 6-100 17-100 28-100 38-92 48-92 58-104 60-50 44-10 30 34 17 58 4 34-10-10-26-50-24-104Z')});
+    layer(1,-5,g=>{line(g,'M-12-84Q-10-30 6 14M2-70Q2-20 14 30M17-64L17 40M32-70Q32-20 21 30M46-84Q44-30 28 14M-24-150Q-12-178 10-184M58-150Q46-178 24-184',3);line(g,'M4-82Q17-76 30-82',5)});
+    layer(1,7,g=>{line(g,'M17-138L15-112 10-106Q17-100 24-106L19-112',5);line(g,'M-16-139Q-6-147 8-139M26-139Q40-147 50-139',5);line(g,'M-10-90Q4-100 17-92 30-100 44-90',6)});
+    layer(1,-7,g=>{line(g,'M-12-129Q-4-134 5-128M29-128Q38-134 46-129',5)})}
+  function PAISIUS(){
+    /* robe */
+    layer(3,13,g=>{inside(g);path(g,'M-200 210L-172 106Q-140 74-100 52L-72 34 80 80 136 118Q150 130 170 210Z',170)});
+    layer(2,8,g=>{inside(g);line(g,'M-80 44Q-66 124 6 192',12);line(g,'M-60 60Q-30 140 44 178',6,170);line(g,'M-104 60Q-100 130-40 200',5,150);line(g,'M84 88Q116 104 134 122',6)});
+    /* hair, then the face over it */
+    layer(5,17,g=>path(g,'M-140-4Q-152-40-134-62-138-96-108-120-98-160-60-172-30-202 16-196 74-192 90-154 104-126 96-96L98 10 74 60-60 60-84 20Q-92 46-112 42-134 30-140-4Z',215));
+    layer(9,24,g=>path(g,'M-62-108Q-40-142 20-140 70-146 82-110L88-66 90 0Q88 40 70 70L-40 60Q-64 20-66-30Z'));
+    /* cheekbones, brow and nose */
+    layer(5,9,g=>{path(g,'M-40-20Q-14-38 12-22 8 0-16 6-38 2-40-20Z');path(g,'M66-26Q80-34 90-24L88-4Q76 0 66-26Z')});
+    layer(3,9,g=>{path(g,'M-30-70Q0-88 32-72L30-60Q2-72-26-60ZM54-70Q74-82 90-72L88-62Q72-68 56-60Z')});
+    layer(3,17,g=>path(g,'M38-66L52-66 62-22Q66-4 52 0L30-1Q24-10 34-22Z'));
+    layer(2,6,g=>path(g,'M24-10Q30-16 36-8L34 2 24 2ZM58-10Q66-14 68-4L62 2Z'));
+    /* eyes: sockets, then lids */
+    layer(4,-9,g=>path(g,'M-18-54Q6-66 30-54 8-38-18-54ZM58-54Q74-64 90-54 74-42 58-54Z'));
+    layer(1,5,g=>{line(g,'M-12-52Q6-62 24-50',4);line(g,'M60-51Q74-60 88-52',4);path(g,'M2-50a7 5 0 1 0 14 0a7 5 0 1 0-14 0ZM68-50a6 5 0 1 0 12 0a6 5 0 1 0-12 0Z')});
+    layer(1,-4,g=>{line(g,'M-10-42Q8-36 22-42M62-43Q74-38 86-43',3);line(g,'M-26-112Q20-124 68-114M-14-98Q24-108 64-100M42-84L43-70',3,140);line(g,'M20-6Q2 6-6 26',4,200)});
+    /* ear */
+    layer(2,10,g=>line(g,'M-84-24Q-102-34-104-8-102 20-90 28-80 28-80 14',9));
+    /* beard, moustache and mouth */
+    layer(5,15,g=>path(g,'M-72 0Q-56 26-34 32L4 40Q50 20 92 40 98 76 76 100 46 130 8 124-34 114-56 78-72 44-72 0Z'));
+    layer(2,-7,g=>path(g,'M22 44Q52 32 82 44 54 54 22 44Z'));
+    layer(2,12,g=>path(g,'M-14 54Q-2 18 34 10L48 14 62 10Q88 20 94 52 78 32 50 32 16 32-14 54Z'));
+    layer(1,5,g=>{for(let i=0;i<15;i++){const u=i/14,s=Math.sin(u*Math.PI),x=-58+u*146,y=34+s*22+(i%2)*6,X=-40+u*112,Y=78+s*42;line(g,`M${x} ${y}Q${x-6+(i%3)*5} ${(y+Y)/2} ${X} ${Y}`,4)}
+      line(g,'M-64 6Q-62 34-46 56M-54 18Q-48 40-32 56M10 28Q24 18 40 18M84 36Q74 22 60 18',4);
+      /* locks of hair */
+      line(g,'M-56-116Q-80-150-40-170 4-190 40-176M-38-128Q-44-154-6-164 34-172 62-154M-14-136Q8-154 40-150 70-148 80-128M-70-100Q-104-124-72-156M-76-80Q-118-92-104-120M-78-60Q-128-62-128-88M-82-42Q-122-36-134-58M-108-24Q-126-18-138-34M-112 0Q-136 6-134-14M-108 22Q-128 26-128 10M92-132Q104-112 92-98M94-88Q104-72 94-58M94-48Q102-34 93-20M93-10Q100 4 91 16',6)});
+    layer(1,-4,g=>line(g,'M-62-120Q-88-154-46-178M-46-130Q-50-160-8-172M-22-140Q4-160 44-160M-76-90Q-112-106-88-138M-80-70Q-124-76-116-104M-82-50Q-128-48-132-72M-100-32Q-124-26-138-46',4))}
+  const[c,g]=make(),[c2,g2]=make(),im=g.createImageData(N,N),im2=g2.createImageData(N,N),o2=im2.data,q=back?.14:.17,o=im.data,[ring,core]=e===1?back?[[214,184,132],[196,189,194]]:[[240,214,142],[222,221,221]]:back?[[182,187,198],[219,205,168]]:[[214,215,218],[243,224,166]];
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,p=i*4,h=H[i];o[p+3]=o2[p+3]=255;o2[p]=o2[p+1]=o2[p+2]=60+h*2.8;
+    const dx=H[y*N+Math.min(N-1,x+1)]-H[y*N+Math.max(0,x-1)],dy=H[Math.min(N-1,y+1)*N+x]-H[Math.max(0,y-1)*N+x],nx=-dx*q,ny=-dy*q,l=1/Math.hypot(nx,ny,1),d=(nx*-.5+ny*-.62+.61)*l;
+    const m=Math.hypot(x-256,y-256)>185?ring:core,sheen=1+.07*Math.sin((x-y)/N*5+.6),s=Math.max(0,.36+d*1.05)*sheen*D[i],w=Math.pow(Math.max(0,d),10)*150;for(let k=0;k<3;k++)o[p+k]=m[k]*s+Math.max(0,w-1.1)*(d>.66?1:0)*.5}
+  g.putImageData(im,0,0);g2.putImageData(im2,0,0);const both=[c,c2];if(document.fonts.check('600 86px "Cormorant"','EURO')&&document.fonts.check('700 31px "Alegreya Sans"','БЪЛГ2026'))MINT[id]=both;return both[pick]}
 const reels={};
+/* gets the coins ready in small steps while the page is being read, so the form with them opens at once */
+let minted=false;
+async function mint(){
+  if(minted||!(DEMO||S.coins))return;minted=true;const rest=()=>new Promise(f=>setTimeout(()=>window.requestIdleCallback?requestIdleCallback(f,{timeout:900}):f(),220));
+  await rest();await document.fonts.ready;for(const e of[1,2])for(const back of[false,true]){await rest();coinFace(e,back)}
+  for(let i=0;i<40&&!scene.reel;i++)await new Promise(f=>setTimeout(f,500));
+  for(const e of[1,2]){await rest();while(busy)await rest();reels[e]||=scene.reel?.(e)}
+}
 /* a small spinning coin for buttons and letters: a strip of frames from the 3D scene, or the plain face without it */
 function coin(e,big){
   const S0=big?264:88,c=el('canvas',{className:'coin'+(big?' big':''),width:S0,height:S0}),g=c.getContext('2d');let seen=false,was=-1;
@@ -673,7 +748,7 @@ async function build(T,RoomEnvironment){
   /* ---- the coin: two metals, a raised rim and a milled edge ---- */
   const purse={};
   function coinMesh(e){
-    if(!purse[e]){const metal=(map,bump,k=1)=>new T.MeshStandardMaterial({...map,bumpMap:bump,bumpScale:k,metalness:.9,roughness:.36,envMap:sc.environment,envMapIntensity:1.15}),face=b=>metal({map:tex(coinFace(e,b))},new T.CanvasTexture(coinFace(e,b,true)),5),hue={color:e===1?'#e4b03e':'#cbc8c2'};
+    if(!purse[e]){const metal=(map,bump,k=1)=>new T.MeshStandardMaterial({...map,bumpMap:bump,bumpScale:k,metalness:map.map?.45:.9,roughness:.36,envMap:sc.environment,envMapIntensity:1.15}),face=b=>metal({map:tex(coinFace(e,b))},new T.CanvasTexture(coinFace(e,b,true)),2),hue={color:e===1?'#dfc27c':'#c8cbd2'};
       const[ec,eg]=cv(8,8);eg.fillStyle='#fff';eg.fillRect(0,0,8,8);eg.fillStyle='#000';eg.fillRect(0,0,3,8);const mill=new T.CanvasTexture(ec);mill.wrapS=T.RepeatWrapping;mill.repeat.set(110,1);
       const G=new T.Group(),add=(g,m,z=0,turn=0)=>{const x=new T.Mesh(g,m);x.position.z=z;x.rotation.y=turn;G.add(x);return x},disc=new T.CircleGeometry(.955,72),rim=new T.TorusGeometry(.955,.045,12,96),edge=metal(hue,mill,6),plain=metal(hue,null);
       add(disc,face(false),.07);add(disc,face(true),-.07,Math.PI);add(rim,plain,.066);add(rim,plain,-.066);add(new T.CylinderGeometry(1,1,.15,96,1,true).rotateX(Math.PI/2),edge);purse[e]=G}
@@ -893,6 +968,7 @@ const V={
       el('div',{className:'row'},btn(t.share,share),btn(t.custom,()=>go('custom'),'link'),btn(t.myCode,showCode,'link'))];
   },
   friend(){
+    if(!S.open)mint();
     if(S.open)return[H(t.ownH(S.name)),P(t.shutP(S.name)),el('div',{},btn(t.own,makeOwn))];
     const full=S.gifts.length>=MAX;
     return[el('div',{},H(t.ownH(S.name)),P(t.made(date(S.made)),'soft')),el('div',{className:'facts'},el('p',{},el('b',{textContent:t.cnt(S.gifts.length)})),el('p',{id:'clock',className:'soft'})),
@@ -921,6 +997,7 @@ const V={
   thanks:()=>[H(t.thH),P(t.thP(S.name)),S.gifts.at(-1)?.coin&&P(t.coinIn(S.gifts.at(-1).coin)),el('div',{className:'row'},btn(t.own,makeOwn),btn(t.another,()=>{if(busy)return;draft=newDraft();go('shape')},'link')),
     el('div',{className:'row'},S.mine&&btn(t.del,takeBack,'link'),DEMO&&btn(t.donate,donate,'link'))],
   open(){
+    if(S.gifts.some(g=>g.coin))mint();
     const n=waiting().length;if(!S.gifts.length)return[H(t.opH(year())),P(t.noneGot)];
     if(n)return[H(t.opH(year())),P(t.opP(n)),el('div',{},btn(t.openNext,()=>openGift(S.gifts.indexOf(waiting()[0]))))];
     const ul=el('ul',{className:'all'}),fill=q=>{const L=S.gifts.filter(g=>g.from.toLowerCase().includes(q.trim().toLowerCase()));ul.replaceChildren(...(L.length?L.map(g=>el('li',{},el('button',{type:'button',on:{click:()=>openGift(S.gifts.indexOf(g))}},art(g,96),el('div',{},el('b',{textContent:g.from+(g.coin?`, ${g.coin} €`:'')}),el('span',{className:'soft',textContent:g.text}))))):[el('li',{textContent:t.none})]))};fill('');

@@ -14,6 +14,10 @@ export default defineConfig(({ mode }) => ({
 		name: "kasmetche",
 		compatibilityDate: "2026-12-16",
 		entrypoint,
+		// Keep workersDev on: links shared before this domain use the workers.dev address,
+		// and adding a domain turns it off by default.
+		domains: ["kasmetche.app"],
+		workersDev: true,
 		assets: { runWorkerFirst: ["/api/*", "/b/*"] },
 		observability: { enabled: true, logs: { enabled: true } },
 		env: {
