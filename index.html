@@ -3,13 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Късметче</title>
-<meta name="description" content="Направи си баница и я сподели. Приятелите ти ще я украсят с късмети, а ти ще ги прочетеш в полунощ на Нова година.">
+<title>Късметче: онлайн баница с късмети за Нова година</title>
+<meta name="description" content="Направи си онлайн новогодишна баница и я сподели. Приятелите ти ще я украсят с късмети, а ти ще ги прочетеш в полунощ на Нова година.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Късметче">
+<link rel="canonical" href="https://kasmetche.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta property="og:url" content="https://kasmetche.app/">
+<meta property="og:site_name" content="Късметче">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:title" content="Късметче: онлайн баница с късмети за Нова година">
 <meta property="og:description" content="Направи си баница и я сподели. Приятелите ти ще я украсят с късмети, а ти ще ги прочетеш в полунощ.">
-<meta property="og:image" content="/og.jpg">
+<meta property="og:image" content="https://kasmetche.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Вита баница на дървена дъска, украсена с новогодишни късмети">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Късметче","alternateName":["Kasmetche","kasmetche.app"],"url":"https://kasmetche.app/","inLanguage":["bg","en"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cormorant:wght@500;600;700&family=Marck+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -208,7 +219,7 @@ body:has(#proto:not([hidden])) main.low{padding-bottom:84px}
   <div class="tools"><button id="help" type="button"></button><button id="sound" type="button"></button><button id="lang" type="button"></button></div>
 </header>
 <div id="stage" aria-hidden="true"><div id="still"><img src="/still/010.webp" alt="" width="1000" height="821" fetchpriority="high"></div><div id="tip"></div></div>
-<main id="ui"></main>
+<main id="ui"><noscript><h1>Онлайн баница с късмети за Нова година</h1><p>Направи си баница и сподели връзката с приятели. Те ще я украсят с късмети, а ти ще ги прочетеш в полунощ на Нова година. За да работи, включи JavaScript.</p></noscript></main>
 <dialog id="sheet"></dialog>
 <dialog id="letter" aria-labelledby="msg"></dialog>
 <nav id="proto"></nav>
@@ -217,7 +228,7 @@ body:has(#proto:not([hidden])) main.low{padding-bottom:84px}
 /* ================= Copy ================= */
 const COPY={
 bg:{
-  brand:'Късметче',other:'English',help:'Помощ',sOn:'Звук: да',sOff:'Звук: не',tipLock:'Отваря се в полунощ',tipMine:'Твоят късмет',close:'Затвори',back:'Назад',
+  brand:'Късметче',title:'Късметче: онлайн баница с късмети за Нова година',other:'English',help:'Помощ',sOn:'Звук: да',sOff:'Звук: не',tipLock:'Отваря се в полунощ',tipMine:'Твоят късмет',close:'Затвори',back:'Назад',
   homeH:['Направи си баница','Приятелите ти ще я украсят с късмети.'],homeP:'Четеш ги в полунощ на Нова година.',
   name:'Как се казваш?',make:'Направи моята баница',mine:'Към моята баница',haveOther:'Отвори с код',have:'Вече имаш баница? Отвори я с кода си',donate:'Подкрепи Късметче',needName:'Напиши името си, за да знаят приятелите чия е баницата.',
   custH:'Каква да е баницата?',kind:'Вид',kinds:['Вита','Права','Мързелива'],tan:'Загар',tans:['Светла','Златиста','Хрупкава','Препечена'],base:'Отдолу',bases:['Дъска с гравюра','Чиния с украса','Кърпа с шевици'],steam:'Над баницата',steams:['Нищо','Лека пара','Гъста пара','Сърца','Звезди'],ready:'Готова е',saveCh:'Запази промените',
@@ -245,7 +256,7 @@ bg:{
   ex:[['Мария','Да пътуваш повече, отколкото работиш.',0,2,1,0],['Баба Цветанка','Да си жива и здрава, и да си дойдеш на гости!',3,0,3,2],['Иван','Тази година хлябът ще ти втаса от първия път.',1,3,1,0],['Ники','Някой ще ти се усмихне в трамвая. Усмихни се и ти.',2,4,2,1],['Деси','Онова, което отлагаш, ще стане за един следобед.',4,0,3,0],['Леля Гинка','Повече смях, по-малко бързане.',3,4,4,0]]
 },
 en:{
-  brand:'Kasmetche',other:'Български',help:'Help',sOn:'Sound: on',sOff:'Sound: off',tipLock:'Opens at midnight',tipMine:'Your fortune',close:'Close',back:'Back',
+  brand:'Kasmetche',title:'Kasmetche: a New Year banica with fortunes from friends',other:'Български',help:'Help',sOn:'Sound: on',sOff:'Sound: off',tipLock:'Opens at midnight',tipMine:'Your fortune',close:'Close',back:'Back',
   homeH:['Make your banica','Your friends will decorate it with fortunes.'],homeP:'Read them at midnight on New Year’s Eve.',
   name:'What’s your name?',make:'Make my banica',mine:'Go to my banica',haveOther:'Open with a code',have:'Already have a banica? Open it with your code',donate:'Support Kasmetche',needName:'Add your name so friends know whose banica it is.',
   custH:'What’s your banica like?',kind:'Type',kinds:['Coiled','Straight','Lazy'],tan:'Bake',tans:['Light','Golden','Crispy','Well done'],base:'Underneath',bases:['Carved board','Painted plate','Embroidered cloth'],steam:'Above the banica',steams:['Nothing','Light steam','Thick steam','Hearts','Stars'],ready:'It’s ready',saveCh:'Save changes',
@@ -1128,7 +1139,7 @@ const SPEAK=on=>`<svg viewBox="1.500 1.500 21 21" aria-hidden="true"><path d="M3
 function icon(id,label,face){const b=$(id);b.innerHTML=face;b.title=label;b.setAttribute('aria-label',label)}
 const soundIcon=()=>icon('#sound',sound?t.sOn:t.sOff,SPEAK(sound));
 function render(){
-  document.documentElement.lang=lang;document.title=t.brand;$('#brand').textContent=t.brand;icon('#help',t.help,HELP);icon('#lang',t.other,lang==='bg'?'EN':'BG');$('#lang').lang=lang==='bg'?'en':'bg';soundIcon();
+  document.documentElement.lang=lang;document.title=view==='home'?t.title:t.brand;$('#brand').textContent=t.brand;icon('#help',t.help,HELP);icon('#lang',t.other,lang==='bg'?'EN':'BG');$('#lang').lang=lang==='bg'?'en':'bg';soundIcon();
   const tight=['custom','shape','message'].includes(view);document.body.classList.toggle('compact',tight);$('#ui').className=tight?'tight':['home','owner','friend','thanks'].includes(view)?'low':'';
   $('#ui').replaceChildren(...V[view]().filter(Boolean));if(slow)$('#ui').append(P(t.slow,'soft small'));tick();bar();
 }

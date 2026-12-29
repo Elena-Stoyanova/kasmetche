@@ -1,0 +1,6 @@
+# Banica pages (/b/...) are kept out of search by a noindex header, which
+# crawlers can only see if they may open the page. So do not disallow them here.
+User-agent: *
+Allow: /
+
+Sitemap: https://kasmetche.app/sitemap.xml

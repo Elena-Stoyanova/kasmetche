@@ -305,17 +305,26 @@ async function page(request: Request, url: URL): Promise<Response> {
 	const out = new Response(html.body, { status: row ? 200 : 404, headers });
 	if (!row) return out;
 	const title = `Баницата на ${row.name}`;
-	return new HTMLRewriter()
-		.on("title", { element: (e) => void e.setInnerContent(title) })
-		.on('meta[property="og:title"]', { element: (e) => void e.setAttribute("content", title) })
-		.on('meta[property="og:description"]', {
-			element: (e) =>
-				void e.setAttribute("content", "Остави късмет отгоре. Отваря се в полунощ на Нова година."),
-		})
-		.on('meta[property="og:image"]', {
-			element: (e) => void e.setAttribute("content", new URL("/og.jpg", url).href),
-		})
-		.transform(out);
+	return (
+		new HTMLRewriter()
+			// These describe the home page. A banica is private and must not point there.
+			.on('link[rel="canonical"], meta[property="og:url"], script[type="application/ld+json"]', {
+				element: (e) => void e.remove(),
+			})
+			.on("title", { element: (e) => void e.setInnerContent(title) })
+			.on('meta[property="og:title"]', { element: (e) => void e.setAttribute("content", title) })
+			.on('meta[property="og:description"]', {
+				element: (e) =>
+					void e.setAttribute(
+						"content",
+						"Остави късмет отгоре. Отваря се в полунощ на Нова година.",
+					),
+			})
+			.on('meta[property="og:image"]', {
+				element: (e) => void e.setAttribute("content", new URL("/og.jpg", url).href),
+			})
+			.transform(out)
+	);
 }
 
 export default {
