@@ -3,6 +3,7 @@ import { afterEach, beforeAll, describe, expect, it } from "vite-plus/test";
 import start from "../migrations/0001_start.sql?raw";
 import steam from "../migrations/0002_steam.sql?raw";
 import coins from "../migrations/0003_coins.sql?raw";
+import settings from "../migrations/0004_settings.sql?raw";
 import { nextNewYear } from "../src/index.ts";
 
 let ip = 0;
@@ -48,7 +49,7 @@ const midnight = (slug: string) =>
 
 beforeAll(async () => {
 	await env.DB.batch(
-		(start + steam + coins)
+		(start + steam + coins + settings)
 			.split(";")
 			.filter((s) => s.trim())
 			.map((s) => env.DB.prepare(s)),
@@ -183,27 +184,55 @@ describe("fortunes", () => {
 });
 
 describe("coins", () => {
-	const link = (url: string) => Object.assign(env, { DONATE_LINK: url });
-	afterEach(() => void link(""));
+	const KEY = "a key only the maker has";
+	const link = async (url: string, key = KEY) => {
+		const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key));
+		const hex = Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, "0")).join("");
+		Object.assign(env, { DONATE_LINK: url, COIN_KEY_HASH: key && hex });
+	};
+	afterEach(() => link("", ""));
 	it("are refused while there is no donation link", async () => {
 		const { slug } = await make();
 		for (const bad of ["", "https://evil.example/x", "https://revolut.me.evil.example/x"]) {
-			link(bad);
+			await link(bad);
 			const seen = (await call("GET", `/api/banicas/${slug}`)).data;
 			expect(seen).toMatchObject({ coins: false, donate: null });
 			const sent = await call("POST", `/api/banicas/${slug}/gifts`, gift({ coin: 1 }));
 			expect(sent.status).toBe(400);
 		}
 	});
-	it("stay a surprise until midnight", async () => {
-		link("https://revolut.me/example");
+	it("can be paid by bank transfer once the maker has saved an IBAN", async () => {
+		await link("https://revolut.me/example");
+		const { slug, code } = await make();
+		const offered = async () => (await call("GET", `/api/banicas/${slug}`)).data.bank;
+		const save = (iban: string, key?: string) =>
+			call("POST", "/api/bank", { name: "Мария Иванова", iban }, key);
+		expect((await call("GET", "/api/bank")).status).toBe(404);
+		for (const key of [undefined, code])
+			expect((await save("BG80BNBG96611020345678", key)).status).toBe(401);
+		expect((await save("BG80BNBG96611020345679", KEY)).data).toEqual({ error: "iban" });
+		expect(await offered()).toBe(false);
+		expect((await save("bg80 BNBG 9661 1020 3456 78", KEY)).status).toBe(200);
+		expect(await offered()).toBe(true);
+		const details = { name: "Мария Иванова", iban: "BG80BNBG96611020345678" };
+		expect((await call("GET", "/api/bank")).data).toEqual(details);
+		expect((await call("GET", "/api/bank", undefined, KEY)).data).toEqual({ bank: details });
+		expect((await call("GET", "/api/bank", undefined, code)).status).toBe(401);
+		// The banica itself never carries the details, only that they exist.
+		expect((await call("GET", `/api/banicas/${slug}`)).raw).not.toContain(details.iban);
+		expect((await save("", KEY)).status).toBe(200);
+		expect(await offered()).toBe(false);
+	});
+	it("stay a surprise until midnight and need no payment", async () => {
+		await link("https://revolut.me/example");
 		const { slug, code } = await make();
 		expect((await call("GET", `/api/banicas/${slug}`)).data).toMatchObject({
 			coins: true,
 			donate: "https://revolut.me/example",
 		});
 		expect((await call("POST", `/api/banicas/${slug}/gifts`, gift({ coin: 3 }))).status).toBe(400);
-		expect((await call("POST", `/api/banicas/${slug}/gifts`, gift({ coin: 2 }))).status).toBe(201);
+		const sent = gift({ coin: 2 });
+		expect((await call("POST", `/api/banicas/${slug}/gifts`, sent)).status).toBe(201);
 		const before = await call("GET", `/api/banicas/${slug}`, undefined, code);
 		expect(before.data.gifts).toEqual([{ shape: 3, color: 0, pattern: 3, from: "Мария" }]);
 		await midnight(slug);

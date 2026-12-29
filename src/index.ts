@@ -148,11 +148,61 @@ async function ownerOnly(request: Request, banica: Banica): Promise<void> {
 	if (!(await isOwner(request, banica))) throw new Problem(401, "code");
 }
 
-/* ---- coins: a donation on trust. Friends send it on Revolut; nobody checks that it arrived ---- */
+/* ---- donations: always optional. They go to the maker's Revolut or bank account, and the app
+   does not know whether one was sent ---- */
 const donateLink = (): string | null =>
 	/^https:\/\/revolut\.me\/[\w.-]+$/.test(env.DONATE_LINK) ? env.DONATE_LINK : null;
 const coinsOn = (): boolean => donateLink() !== null || env.COIN_TRIAL === "yes";
-
+async function makerOnly(request: Request): Promise<void> {
+	const key = request.headers.get("Authorization")?.replace(/^Bearer /, "");
+	if (key && (await sha256(key)) === env.COIN_KEY_HASH) return;
+	await limit(env.CODE_LIMIT, request);
+	throw new Problem(401, "code");
+}
+interface Bank {
+	name: string;
+	iban: string;
+}
+/** For friends who pay by bank transfer. Kept in the database, so it is never in the code. */
+async function bank(): Promise<Bank | null> {
+	const row = await env.DB.prepare("SELECT value FROM settings WHERE name = 'bank'").first<{
+		value: string;
+	}>();
+	return row ? (JSON.parse(row.value) as Bank) : null;
+}
+/** The check digits catch a mistyped letter or number. */
+function validIban(iban: string): boolean {
+	if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)) return false;
+	let rest = 0;
+	for (const c of iban.slice(4) + iban.slice(0, 4))
+		for (const digit of parseInt(c, 36).toString()) rest = (rest * 10 + Number(digit)) % 97;
+	return rest === 1;
+}
+async function showBank(request: Request): Promise<Response> {
+	const maker = request.headers.has("Authorization");
+	if (maker) await makerOnly(request);
+	else await limit(env.GIFT_LIMIT, request);
+	const details = coinsOn() ? await bank() : null;
+	if (!details && !maker) throw new Problem(404, "missing");
+	return json(maker ? { bank: details } : details);
+}
+async function saveBank(request: Request): Promise<Response> {
+	await makerOnly(request);
+	const body = await read(request);
+	if (body.iban === "") {
+		await env.DB.prepare("DELETE FROM settings WHERE name = 'bank'").run();
+		return json({ bank: null });
+	}
+	const iban = text(body, "iban", 42).replace(/\s/g, "").toUpperCase();
+	if (!validIban(iban)) throw new Problem(400, "iban");
+	const details: Bank = { name: text(body, "name", 70), iban };
+	await env.DB.prepare(
+		"INSERT INTO settings (name, value) VALUES ('bank', ?) ON CONFLICT (name) DO UPDATE SET value = excluded.value",
+	)
+		.bind(JSON.stringify(details))
+		.run();
+	return json({ bank: details });
+}
 async function make(request: Request): Promise<Response> {
 	await limit(env.MAKE_LIMIT, request);
 	const body = await read(request);
@@ -186,7 +236,16 @@ async function show(request: Request, slug: string): Promise<Response> {
 		!owner
 			? { shape, color, pattern }
 			: open
-				? { shape, color, pattern, n, text: words, from: sender, opened: opened === 1, coin }
+				? {
+						shape,
+						color,
+						pattern,
+						n,
+						text: words,
+						from: sender,
+						opened: opened === 1,
+						coin,
+					}
 				: { shape, color, pattern, from: sender },
 	);
 	return json({
@@ -204,6 +263,7 @@ async function show(request: Request, slug: string): Promise<Response> {
 		open,
 		coins: coinsOn(),
 		donate: donateLink(),
+		bank: coinsOn() && (await bank()) !== null,
 		gifts,
 	});
 }
@@ -275,6 +335,8 @@ async function markOpened(request: Request, slug: string, n: string): Promise<Re
 async function api(request: Request, path: string): Promise<Response> {
 	const { method } = request;
 	if (path === "/api/banicas" && method === "POST") return make(request);
+	if (path === "/api/bank" && method === "GET") return showBank(request);
+	if (path === "/api/bank" && method === "POST") return saveBank(request);
 	const [, slug, part, key, action] =
 		/^\/api\/banicas\/([a-z0-9]{6})(?:\/(gifts)(?:\/([0-9a-f-]{1,36})(?:\/(open))?)?)?$/.exec(
 			path,

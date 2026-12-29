@@ -144,6 +144,13 @@ dialog{border:0;color:inherit;padding:0;max-width:none;max-height:none}
 .second{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;background:none;border:2px solid var(--crust);border-radius:16px;font-size:20px;font-weight:500;color:inherit;transition:background-color .15s}
 .second:hover{background:var(--beige)}
 .second svg,.x svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bank{display:grid;gap:10px;margin:0}
+.bank>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;padding-bottom:10px;border-bottom:1px solid var(--sand)}
+.bank dt{color:var(--soft);font-size:17px;line-height:1.2}.bank dd{grid-column:1;margin:0;font-weight:700;overflow-wrap:anywhere}
+.bank button{grid-area:1/2/3/3}
+.banner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 14px;padding:14px 16px;border-radius:14px;background:var(--milk);max-width:520px}
+.banner .coin{width:48px;height:48px}.banner b{display:block;line-height:1.2}.banner .soft{font-size:17px;line-height:1.25}
+.banner button{font-size:18px;padding:12px 18px;min-height:46px}
 .said{font-size:17px;line-height:1.35;color:var(--soft)}
 .said:not(:empty){margin-top:14px}
 .top{position:sticky;top:-28px;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:-28px -28px -8px;padding:28px 18px 8px 28px;background:var(--milk)}
@@ -240,18 +247,18 @@ bg:{
   shareH:'Сподели баницата си',shareP:'Всеки с този линк може да остави късмет. Отваряш ги само ти.',copyLink:'Копирай',igSent:'Линкът е копиран. Постави го в Instagram, в съобщение или в стори.',appSent:a=>`Линкът е копиран. Ако ${a} не се отвори, постави го там.`,story:'Картинка за стори',send:'Изпрати линка',shareMsg:'Остави ми късмет на баницата:',storyT:'Остави ми късмет на баницата',
   frP:n=>`Избери форма, напиши късмет и го сложи отгоре. ${n} ще го отвори в полунощ на Нова година.`,leave:'Остави късмет',own:'Направи си баница',full:'На тази баница няма повече място.',
   g1:'Направи своя късмет',shape:'Форма',shapes:['Звезда','Елха','Подарък','Мома в носия','Елен'],color:'Цвят',colors:['Червено','Розово','Охра','Зелено','Синьо','Кремаво','Кафяво','Слива'],pat:'Шарка',pats:['Без шарка','Точки','Райе','Шевица','Каре'],next:'Напред: твоето послание',
-  g2:n=>`Какво пожелаваш на ${n}?`,msg:'Твоят късмет',msgEx:'Да пътуваш повече, отколкото работиш…',sign:'Подпиши се',coin:'Скрий паричка вътре',noCoin:'Без',put:'Сложи го отгоре',pay:e=>`Напред: дари ${e} €`,
-  coinNote:'Това е дарение за създателя на Късметче през Revolut. Собственикът на баницата не получава парите.',coinIn:e=>`Паричката от ${e} € е скрита вътре.`,needMsg:'Напиши късмет, преди да го сложиш.',needSign:'Подпиши се, за да се знае от кого е.',
-  payH:e=>`Паричка от ${e} €`,payP:e=>`Изпрати ${e} € в Revolut, после се върни тук и сложи късмета.`,payOpen:'Отвори Revolut',payGo:'Изпратих я',payTry:'Проба: линкът към Revolut още не е добавен и не се изпращат пари.',
+  g2:n=>`Какво пожелаваш на ${n}?`,msg:'Твоят късмет',msgEx:'Да пътуваш повече, отколкото работиш…',sign:'Подпиши се',coin:'Скрий паричка вътре',noCoin:'Без',put:'Сложи го отгоре',pay:'Напред',
+  coinNote:'Паричката е украса. Дарението към нея е по желание и е за създателя на Късметче, не за собственика на баницата.',coinIn:e=>`Паричката от ${e} € е скрита вътре.`,needMsg:'Напиши късмет, преди да го сложиш.',needSign:'Подпиши се, за да се знае от кого е.',
+  payH:e=>`Паричка от ${e} €`,payP:'Искаш ли да подкрепиш Късметче със същата сума? Не е задължително, паричката ще е вътре и без дарение.',payHow:'На страницата на Revolut плащаш с карта, Apple Pay, Google Pay или Revolut.',payBack:'Благодарим ти! Сега сложи късмета отгоре.',payNo:'Продължи без дарение',payOpen:e=>`Дари ${e} €`,payAgain:'Отвори Revolut пак',payBank:'Плати с банков превод',payRev:'Плати с Revolut',bankP:'Преведи сумата от приложението на банката си.',bankNote:'Обикновен превод може да пристигне след ден-два, а банката ти може да вземе такса.',bankF:['Получател','IBAN','Сума','Основание'],payGo:'Сложи късмета отгоре',bankWhy:'Дарение за Късметче',payTry:'Проба: линкът към Revolut още не е добавен и не се изпращат пари.',
   thH:'Късметът ти е отгоре',thP:n=>`${n} вижда, че е от теб. Какво пише, ще прочете в полунощ на Нова година.`,del:'Изтрий моя късмет',deleted:'Късметът е изтрит',another:'Остави още един',
-  donH:'Подкрепи Късметче',donP:'Ако баницата ти е донесла усмивка, помогни да я има и догодина.',donGo:e=>`Дари ${e} €`,donOk:'Благодарим! В прототипа не е взета сума.',amount:'Сума',
+  donBtn:'Дари',donH:'Подкрепи Късметче',donP:'Ако баницата ти е донесла усмивка, помогни да я има и догодина. Ти избираш сумата.',donB:'Дари, колкото решиш',donOther:'Друга сума',donBad:'Напиши сума от 1 до 500 €.',donThx:'Благодарим ти за подкрепата!',donGo:e=>`Дари ${e} €`,donOk:'Благодарим! В прототипа не е взета сума.',amount:'Сума',
   opH:y=>`Честита ${y}!`,opP:n=>n===1?'Чака те 1 късмет. Докосни го на баницата.':`Чакат те ${n} късмета. Докосни някой на баницата.`,openNext:'Отвори късмет',
   by:n=>`От ${n}`,won:e=>`Вътре имаше и паричка от ${e} €`,nextOne:'Отвори следващия',toB:'Към баницата',shareK:'Запази или сподели късмета',showFrom:'Покажи от кого е',sendPic:'Сподели картинката',savePic:'Запази картинката',copyWords:'Копирай текста',more:'Още',toIg:'Сподели в Instagram',igHow:'Избери Instagram и „Стори“. Линкът е копиран: добави го със стикера „Линк“.',igDesk:'Запази картинката и я качи в Instagram от телефона. Линка добави със стикера „Линк“.',igMine:'Избери Instagram от списъка, който се отваря.',igMineDesk:'Запази картинката и я качи в Instagram от телефона.',copyPic:'Копирай картинката',noCopy:'Не се копира. Запази я.',myK:y=>`Моят късмет за ${y}`,
   endP:'Отвори всички късмети. Докосни някой, за да го прочетеш пак.',search:'Търси по име',none:'Няма късмет от човек с това име.',noneGot:'Тази година отгоре няма късмети.',
   opCode:'Отвори баницата си',code:'Личен код',opGo:'Отвори',badCode:'Няма баница с този код. Провери буквите и цифрите.',
   loading:'Баницата идва…',making:'Момент…',missH:'Няма такава баница',missP:'Провери дали линкът е копиран докрай.',shutP:n=>`Полунощ мина и ${n} вече отваря късметите си.`,retry:'Опитай пак',failH:'Баницата не се зареди',
   er:{net:'Няма връзка. Провери интернета и опитай пак.',slow:'Твърде много опити. Изчакай минута и опитай пак.',full:'На тази баница вече няма място.',closed:'Полунощ мина и баницата вече не приема късмети.',missing:'Тази баница вече я няма.',code:'Кодът не е верен.',other:'Нещо се обърка. Опитай пак.'},
-  faq:[['Как работи?','Правиш баница, пращаш линка и приятелите слагат късмети отгоре. В полунощ на Нова година ги отваряш един по един.'],['Кой вижда посланията?','Само ти, и то чак след полунощ. Дотогава виждаш само от кого са.'],['Какво е паричката?','Символичен подарък от 1 € или 2 €, скрит в късмета. Сумата подкрепя приложението и не се превежда на получателя.'],['Трябва ли ми профил?','Не. Имаш личен код, с който се връщаш при баницата си.']],
+  faq:[['Как работи?','Правиш баница, пращаш линка и приятелите слагат късмети отгоре. В полунощ на Нова година ги отваряш един по един.'],['Кой вижда посланията?','Само ти, и то чак след полунощ. Дотогава виждаш само от кого са.'],['Какво е паричката?','Символичен подарък от 1 € или 2 €, скрит в късмета. Ако искаш, можеш да добавиш дарение, което подкрепя приложението. То не се превежда на получателя.'],['Трябва ли ми профил?','Не. Имаш личен код, с който се връщаш при баницата си.']],
   p:['Прототип','Моята баница','Като приятел','Добави 6 примерни','Превърти до полунощ','Започни отначало'],slow:'Интернетът е бавен, затова виждаш снимка на баницата. Всичко работи и така.',
   ex:[['Мария','Да пътуваш повече, отколкото работиш.',0,2,1,0],['Баба Цветанка','Да си жива и здрава, и да си дойдеш на гости!',3,0,3,2],['Иван','Тази година хлябът ще ти втаса от първия път.',1,3,1,0],['Ники','Някой ще ти се усмихне в трамвая. Усмихни се и ти.',2,4,2,1],['Деси','Онова, което отлагаш, ще стане за един следобед.',4,0,3,0],['Леля Гинка','Повече смях, по-малко бързане.',3,4,4,0]]
 },
@@ -268,18 +275,18 @@ en:{
   shareH:'Share your banica',shareP:'Anyone with this link can leave a fortune. Only you open them.',copyLink:'Copy',igSent:'The link is copied. Paste it in Instagram, in a message or a story.',appSent:a=>`The link is copied. If ${a} doesn’t open, paste it there.`,story:'Picture for stories',send:'Send the link',shareMsg:'Leave a fortune on my banica:',storyT:'Leave a fortune on my banica',
   frP:n=>`Pick a shape, write a fortune and put it on top. ${n} opens it at midnight on New Year’s Eve.`,leave:'Leave a fortune',own:'Make your own banica',full:'This banica has no more room.',
   g1:'Make your fortune',shape:'Shape',shapes:['Star','Fir tree','Gift','Folk maiden','Deer'],color:'Colour',colors:['Red','Pink','Ochre','Green','Blue','Cream','Brown','Plum'],pat:'Pattern',pats:['Plain','Dots','Stripes','Embroidery','Check'],next:'Next: your message',
-  g2:n=>`What do you wish ${n}?`,msg:'Your fortune',msgEx:'May you travel more than you work…',sign:'Sign it',coin:'Hide a coin inside',noCoin:'None',put:'Put it on top',pay:e=>`Next: donate €${e}`,
-  coinNote:'This is a donation to the maker of Kasmetche, sent on Revolut. The banica’s owner doesn’t receive the money.',coinIn:e=>`The €${e} coin is hidden inside.`,needMsg:'Write a fortune before you put it on top.',needSign:'Sign it so they know who it’s from.',
-  payH:e=>`A €${e} coin`,payP:e=>`Send €${e} on Revolut, then come back here and put your fortune on top.`,payOpen:'Open Revolut',payGo:'I sent it',payTry:'Trial: the Revolut link isn’t added yet, so no money is sent.',
+  g2:n=>`What do you wish ${n}?`,msg:'Your fortune',msgEx:'May you travel more than you work…',sign:'Sign it',coin:'Hide a coin inside',noCoin:'None',put:'Put it on top',pay:'Next',
+  coinNote:'The coin is a decoration. The donation with it is optional and goes to the maker of Kasmetche, not to the banica’s owner.',coinIn:e=>`The €${e} coin is hidden inside.`,needMsg:'Write a fortune before you put it on top.',needSign:'Sign it so they know who it’s from.',
+  payH:e=>`A €${e} coin`,payP:'Would you like to support Kasmetche with the same amount? You don’t have to: the coin goes in either way.',payHow:'On Revolut’s page you can pay by card, Apple Pay, Google Pay or Revolut.',payBack:'Thank you! When you’re ready, put your fortune on top.',payNo:'Continue without donating',payOpen:e=>`Donate €${e}`,payAgain:'Open Revolut again',payBank:'Pay by bank transfer',payRev:'Pay with Revolut',bankP:'Send the amount from your bank’s app.',bankNote:'A regular transfer can take a day or two, and your bank may charge a fee.',bankF:['Recipient','IBAN','Amount','Reason'],payGo:'Put my fortune on top',bankWhy:'Donation for Kasmetche',payTry:'Trial: the Revolut link isn’t added yet, so no money is sent.',
   thH:'Your fortune is on top',thP:n=>`${n} can see it’s from you, and will read it at midnight on New Year’s Eve.`,del:'Delete my fortune',deleted:'Your fortune is deleted',another:'Leave another',
-  donH:'Support Kasmetche',donP:'If the banica made you smile, help bring it back next year.',donGo:e=>`Donate €${e}`,donOk:'Thank you! The prototype took no money.',amount:'Amount',
+  donBtn:'Donate',donH:'Support Kasmetche',donP:'If the banica made you smile, help bring it back next year. You choose the amount.',donB:'Donate any amount',donOther:'Other amount',donBad:'Enter an amount from €1 to €500.',donThx:'Thank you for your support!',donGo:e=>`Donate €${e}`,donOk:'Thank you! The prototype took no money.',amount:'Amount',
   opH:y=>`Happy ${y}!`,opP:n=>n===1?'1 fortune is waiting. Tap it on the banica.':`${n} fortunes are waiting. Tap one on the banica.`,openNext:'Open a fortune',
   by:n=>`From ${n}`,won:e=>`There was a €${e} coin inside`,nextOne:'Open the next one',toB:'Back to the banica',shareK:'Save or share this fortune',showFrom:'Show who it’s from',sendPic:'Share the picture',savePic:'Save the picture',more:'More',toIg:'Share to Instagram',igHow:'Choose Instagram, then Story. The link is copied: add it with the Link sticker.',igDesk:'Save the picture and post it to Instagram from your phone. Add your link with the Link sticker.',igMine:'Choose Instagram from the list that opens.',igMineDesk:'Save the picture and post it to Instagram from your phone.',copyWords:'Copy the text',copyPic:'Copy the picture',noCopy:'Couldn’t copy. Save it instead.',myK:y=>`My fortune for ${y}`,
   endP:'You opened every fortune. Tap one to read it again.',search:'Search by name',none:'No fortune from anyone with that name.',noneGot:'No fortunes arrived this year.',
   opCode:'Open your banica',code:'Private code',opGo:'Open',badCode:'No banica has this code. Check the letters and numbers.',
   loading:'The banica is coming…',making:'One moment…',missH:'No such banica',missP:'Check that you copied the whole link.',shutP:n=>`It’s past midnight and ${n} is opening the fortunes.`,retry:'Try again',failH:'The banica didn’t load',
   er:{net:'No connection. Check your internet and try again.',slow:'Too many tries. Wait a minute and try again.',full:'This banica has no more room.',closed:'It’s past midnight, so this banica no longer takes fortunes.',missing:'This banica is gone.',code:'That code isn’t right.',other:'Something went wrong. Try again.'},
-  faq:[['How does it work?','You make a banica, send the link, and friends put fortunes on top. At midnight on New Year’s Eve you open them one by one.'],['Who can read the messages?','Only you, and only after midnight. Until then you only see who they’re from.'],['What is the coin?','A symbolic €1 or €2 gift hidden in a fortune. The money supports the app and isn’t sent to the recipient.'],['Do I need an account?','No. You get a private code that brings you back to your banica.']],
+  faq:[['How does it work?','You make a banica, send the link, and friends put fortunes on top. At midnight on New Year’s Eve you open them one by one.'],['Who can read the messages?','Only you, and only after midnight. Until then you only see who they’re from.'],['What is the coin?','A symbolic €1 or €2 gift hidden in a fortune. If you like, you can add a donation that supports the app. It isn’t sent to the recipient.'],['Do I need an account?','No. You get a private code that brings you back to your banica.']],
   p:['Prototype','My banica','As a friend','Add 6 examples','Skip to midnight','Start over'],slow:'Your connection is slow, so you’re seeing a picture of the banica. Everything still works.',
   ex:[['Maria','May you travel more than you work.',0,2,1,0],['Grandma Tsveta','Stay healthy, and come visit me!',3,0,3,2],['Ivan','This year your bread will rise on the first try.',1,3,1,0],['Niki','Someone will smile at you on the tram. Smile back.',2,4,2,1],['Desi','That thing you keep postponing will take one afternoon.',4,0,3,0],['Aunt Ginka','More laughing, less hurrying.',3,4,4,0]]
 }};
@@ -976,7 +983,7 @@ const V={
     const n=S.gifts.length;
     return[el('div',{},H(t.ownH(S.name)),P(t.made(date(S.made)),'soft')),
       el('div',{className:'facts'},el('p',{},el('b',{textContent:t.cnt(n)})),el('p',{id:'clock',className:'soft'}),P(n?t.secret:t.first,'soft')),
-      el('div',{className:'row'},btn(t.share,share),btn(t.custom,()=>go('custom'),'link'),btn(t.myCode,showCode,'link'))];
+      el('div',{className:'row'},btn(t.share,share),btn(t.custom,()=>go('custom'),'link'),btn(t.myCode,showCode,'link')),banner()];
   },
   friend(){
     if(!S.open)mint();
@@ -997,7 +1004,7 @@ const V={
     const err=el('p',{className:'error',role:'alert'}),c=el('span',{className:'count'}),go2=el('button',{className:'primary'});
     const m=el('textarea',{id:'wish',maxLength:160,placeholder:t.msgEx,value:draft.text,on:{input(){draft.text=m.value;cnt()}}}),cnt=()=>c.textContent=`${m.value.length} / 160`;cnt();
     const w=el('input',{type:'text',id:'who',maxLength:24,value:draft.from,autocomplete:'given-name',on:{input(){draft.from=w.value}}});
-    const note=P(t.coinNote,'soft small'),lab=()=>{go2.textContent=draft.coin?t.pay(draft.coin):t.put;note.hidden=!draft.coin};lab();
+    const note=P(t.coinNote,'soft small'),lab=()=>{go2.textContent=draft.coin?t.pay:t.put;note.hidden=!draft.coin};lab();
     return[H(t.g2(S.name)),el('form',{noValidate:true,on:{submit(e){e.preventDefault();if(busy)return;
         if(!m.value.trim()){err.textContent=t.needMsg;m.focus();return}if(!w.value.trim()){err.textContent=t.needSign;w.focus();return}
         draft.coin?pay(draft.coin,()=>put(err,go2)):put(err,go2)}}},
@@ -1006,14 +1013,14 @@ const V={
       el('div',{className:'row'},go2,btn(t.back,()=>busy||go('shape'),'link')))];
   },
   thanks:()=>[H(t.thH),P(t.thP(S.name)),S.gifts.at(-1)?.coin&&P(t.coinIn(S.gifts.at(-1).coin)),el('div',{className:'row'},btn(t.own,makeOwn),btn(t.another,()=>{if(busy)return;draft=newDraft();go('shape')},'link')),
-    el('div',{className:'row'},S.mine&&btn(t.del,takeBack,'link'),DEMO&&btn(t.donate,donate,'link'))],
+    el('div',{className:'row'},S.mine&&btn(t.del,takeBack,'link')),banner()],
   open(){
     if(S.gifts.some(g=>g.coin))mint();
     const n=waiting().length;if(!S.gifts.length)return[H(t.opH(year())),P(t.noneGot)];
     if(n)return[H(t.opH(year())),P(t.opP(n)),el('div',{},btn(t.openNext,()=>openGift(S.gifts.indexOf(waiting()[0]))))];
     const ul=el('ul',{className:'all'}),fill=q=>{const L=S.gifts.filter(g=>g.from.toLowerCase().includes(q.trim().toLowerCase()));ul.replaceChildren(...(L.length?L.map(g=>el('li',{},el('button',{type:'button',on:{click:()=>openGift(S.gifts.indexOf(g))}},art(g,96),el('div',{},el('b',{textContent:g.from+(g.coin?`, ${g.coin} €`:'')}),el('span',{className:'soft',textContent:g.text}))))):[el('li',{textContent:t.none})]))};fill('');
     const s=el('input',{type:'search',placeholder:t.search,on:{input:()=>fill(s.value)}});s.setAttribute('aria-label',t.search);
-    return[H(t.opH(year())),P(t.endP),S.gifts.length>5?s:null,ul,DEMO&&btn(t.donate,donate,'link')];
+    return[H(t.opH(year())),P(t.endP),S.gifts.length>5?s:null,ul,banner()];
   }
 };
 function makeOwn(){if(busy)return;if(DEMO){S={...fresh(),lang};save()}goHome()}
@@ -1082,20 +1089,47 @@ function appRow(words,url,insta){
 function share(){const b=btn(t.copyLink,()=>copyText(b,link())),pic=btn(t.story,()=>pictureSheet(t.storyT),'second');pic.insertAdjacentHTML('afterbegin',PICTURE);
   sheet(t.shareH,P(t.shareP,'soft'),appRow(t.shareMsg,link(),null),el('div',{className:'url'},el('span',{textContent:link().replace(/^https?:\/\//,'')}),b),pic)}
 /* on trust: the friend sends the money on Revolut and says so. The draft is kept in case the phone reloads the page */
+/* ---- donations: optional everywhere, on Revolut's page or by bank transfer ---- */
+const money=e=>(Number.isInteger(e)?String(e):e.toFixed(2)).replace('.',lang==='bg'?',':'.')+' €';
+const revolut=e=>!DEMO&&/^https:\/\/revolut\.me\//.test(S.donate||'')?`${S.donate}?currency=EUR&amount=${Math.round(e*100)}&note=${encodeURIComponent(t.brand)}`:'';
+const payLink=(e,click)=>el('a',{className:'primary',href:revolut(e),target:'_blank',rel:'noopener noreferrer',textContent:t.payOpen(money(e).slice(0,-2)),on:{click}});
+/* the bank details, each with its own copy button; "said" shows a problem */
+async function bankSheet(title,e,said,...actions){
+  if(busy)return;busy=true;let d;try{const r=await fetch('/api/bank');if(!r.ok)throw 0;d=await r.json()}catch{said.textContent=t.er.net}finally{busy=false}
+  if(!d||!$('#sheet').open)return;
+  const rows=[d.name,d.iban.replace(/(.{4})(?=.)/g,'$1 '),money(e),t.bankWhy],copy=[d.name,d.iban,e.toFixed(2),t.bankWhy];
+  return sheet(title,P(t.bankP),el('dl',{className:'bank'},rows.map((v,i)=>{const b=btn(t.copyLink,()=>copyText(b,copy[i]),'link');b.setAttribute('aria-label',`${t.copyLink}: ${t.bankF[i]}`);return el('div',{},el('dt',{textContent:t.bankF[i]}),el('dd',{textContent:v}),b)})),P(t.bankNote,'soft small'),el('div',{className:'row'},...actions));
+}
+/* a coin goes in with or without a donation */
 function pay(e,done){
-  const link=!DEMO&&/^https:\/\/revolut\.me\//.test(S.donate||'')?S.donate:'',sent=btn(t.payGo,()=>{shut();done()},link?'link':'primary');
-  const open=link&&el('a',{className:'primary',href:link,target:'_blank',rel:'noopener noreferrer',textContent:t.payOpen,on:{click(){draft.id??=uuid();L.paying={slug:S.slug,draft:{...draft}};save();open.className='link';sent.className='primary'}}});
-  if(link&&L.paying){open.className='link';sent.className='primary'}
-  const back=()=>{delete L.paying;save();shut()};
-  sheet(t.payH(e),coin(e,true),P(link?t.payP(e):t.payTry),P(t.coinNote,'soft small'),el('div',{className:'row'},open,sent,btn(t.back,back,'link'))).querySelector('.x').onclick=back}
-function donate(){let a=3;const b=btn(t.donGo(3),()=>sheet(t.donH,P(t.donOk)));sheet(t.donH,P(t.donP),group(t.amount,choices('don','coins',[1,3,5,10].map(e=>({value:e,label:e+' €'})),3,v=>{a=v;b.textContent=t.donGo(a)})),el('div',{className:'row'},b))}
+  if(!revolut(e)&&!DEMO)return done();
+  draft.id??=uuid();
+  const put=(l,c)=>btn(l,()=>{shut();done()},c),keep=way=>{L.paying={slug:S.slug,draft:{...draft},way};save()},back=()=>{delete L.paying;save();shut()};
+  const text=P(t.payP),how=P(t.payHow,'soft small'),skip=put(t.payNo,'link'),go=put(t.payGo,'primary');go.hidden=true;
+  const thanked=()=>{text.textContent=t.payBack;how.hidden=skip.hidden=true;go.hidden=false;open.className='link';open.textContent=t.payAgain};
+  const open=DEMO?btn(t.payOpen(e),()=>{thanked();text.textContent=t.donOk;open.hidden=true}):payLink(e,()=>{keep('');setTimeout(thanked,400)});
+  const again=()=>{delete L.paying;save();pay(e,done)};
+  const byBank=async()=>{const d=await bankSheet(t.payH(e),e,text,put(t.payGo,'primary'),btn(t.payRev,again,'link'),btn(t.back,back,'link'));if(d){keep('bank');d.querySelector('.x').onclick=back}};
+  sheet(t.payH(e),coin(e,true),text,how,el('div',{className:'row'},go,open,skip,!DEMO&&S.bank&&btn(t.payBank,byBank,'link'),btn(t.back,back,'link'))).querySelector('.x').onclick=back;
+  if(L.paying?.way==='bank'&&S.bank)byBank();else if(L.paying)thanked();
+}
+/* the banner: shown once a banica is loaded, because the donation link comes with it */
+const banner=()=>(DEMO||revolut(1))&&el('div',{className:'banner'},coin(1),el('div',{},el('b',{textContent:t.donate}),el('span',{className:'soft',textContent:t.donB})),btn(t.donBtn,()=>busy||donate()));
+function donate(){
+  let a=3;const err=el('p',{className:'error',role:'alert'}),other=el('input',{type:'text',inputMode:'decimal',id:'sum',autocomplete:'off',maxLength:6,on:{input(){a=Number(other.value.trim().replace(',','.'));show()}}}),field=el('div',{className:'field',hidden:true},el('label',{htmlFor:'sum',textContent:t.donOther+' (€)'}),other);
+  const ok=()=>a>=1&&a<=500,check=e=>{if(ok())return true;e?.preventDefault();err.textContent=t.donBad;other.focus();return false};
+  const go=DEMO?btn('',()=>check()&&sheet(t.donH,P(t.donOk))):payLink(3,e=>{if(check(e))err.textContent=t.donThx});
+  const show=()=>{err.textContent='';go.textContent=ok()?t.donGo(money(a).slice(0,-2)):t.donBtn;if(!DEMO&&ok())go.href=revolut(a)};show();
+  sheet(t.donH,P(t.donP),group(t.amount,choices('don','coins sums',[...[1,3,5,10].map(e=>({value:e,label:e+' €'})),{value:0,label:t.donOther}],3,v=>{field.hidden=+v!==0;if(+v){a=+v;show()}else{a=Number(other.value.replace(',','.'));show();other.focus()}})),field,!DEMO&&P(t.payHow,'soft small'),err,
+    el('div',{className:'row'},go,!DEMO&&S.bank&&btn(t.payBank,()=>check()&&bankSheet(t.donH,a,err,btn(t.back,donate,'link')),'link')));
+}
 function openByCode(){const err=el('p',{className:'error',role:'alert'}),i=el('input',{type:'text',id:'code',autocomplete:'off',maxLength:20,autocapitalize:'characters',spellcheck:false});
   sheet(t.opCode,el('form',{noValidate:true,on:{async submit(e){e.preventDefault();if(busy)return;
     if(DEMO){if(S.code&&i.value.trim().toUpperCase()===S.code){shut();goMine()}else err.textContent=t.badCode;return}
     const m=/^([A-Z0-9]{6})([A-Z0-9]{8})$/.exec(i.value.toUpperCase().replace(/[^A-Z0-9]/g,''));if(!m){err.textContent=t.badCode;return}
     busy=true;err.textContent='';const mine={slug:m[1].toLowerCase(),code:m[2]};
     try{await api('GET','/'+mine.slug,null,mine.code);keepMine(mine);busy=false;shut();visit(mine.slug)}catch(x){err.textContent=['code','missing'].includes(x.message)?t.badCode:why(x)}finally{busy=false}}}},el('div',{className:'field'},el('label',{htmlFor:'code',textContent:t.code}),i,err),el('div',{className:'row'},el('button',{className:'primary',textContent:t.opGo}))))}
-$('#help').onclick=()=>sheet(t.help,el('div',{},t.faq.filter((_,i)=>DEMO||S.coins||i!==2).map(([q,a],i)=>el('details',{open:i===0},el('summary',{textContent:q}),P(a,'soft')))),DEMO&&el('div',{className:'row'},btn(t.donate,donate,'link')));
+$('#help').onclick=()=>sheet(t.help,el('div',{},t.faq.filter((_,i)=>DEMO||S.coins||i!==2).map(([q,a],i)=>el('details',{open:i===0},el('summary',{textContent:q}),P(a,'soft')))),(DEMO||revolut(1))&&el('div',{className:'row'},btn(t.donate,donate,'link')));
 
 /* ---- pictures to save and share ---- */
 async function makePicture(title,g0,showFrom=true){
