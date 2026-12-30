@@ -23,13 +23,14 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Късметче","alternateName":["Kasmetche","kasmetche.app"],"url":"https://kasmetche.app/","inLanguage":["bg","en"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cormorant:wght@500;600;700&family=Marck+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cormorant:wght@500;600;700&family=Marck+Script&family=Sofia+Sans:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --beige:#ecdcc2; --milk:#fbf5ea; --sand:#dcc6a3; --crust:#3d2414; --soft:#6d4e36;
   --toast:#a4561a; --red:#a3262e;
   --display:"Cormorant",Georgia,serif;
   --body:"Alegreya Sans","Gill Sans",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);
   --hand:"Marck Script","Segoe Print",cursive;
 }
 *{box-sizing:border-box;margin:0}
@@ -43,10 +44,11 @@ h1:focus,h2:focus{outline:none}
 
 header{position:absolute;inset:0 0 auto;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(20px,4vw,56px)}
 .brand{font:700 32px/1 var(--display);background:none;border:0;padding:8px 0;color:var(--red)}
-.tools{display:flex;gap:2px;margin-right:-9px}
-.tools button{display:grid;place-items:center;width:46px;height:46px;background:none;border:0;padding:0;font:700 20px/1 var(--body);letter-spacing:.02em;border-radius:50%}
-.tools svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-
+.tools{display:flex;gap:2px;margin-right:-12px}
+.tools button{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;padding:0;font:700 16px/1 var(--body);letter-spacing:.04em;border-radius:999px;transition:transform .16s var(--ease),background-color .2s}
+.tools #lang{color:var(--soft)}
+.tools svg{width:22px;height:22px;fill:currentColor}
+.tools button:active{transform:scale(.94)}
 .tools button:hover{background:rgba(61,36,20,.07)}
 
 #stage{position:absolute;top:0;right:0;width:64%;height:100svh;touch-action:none;cursor:grab}
@@ -80,12 +82,12 @@ p{max-width:46ch;text-wrap:pretty}
 form,.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
 .facts{border-top:1.5px solid var(--sand);padding-top:16px}
 
-.primary{background:var(--crust);color:var(--milk);border:0;border-radius:16px;padding:0 28px;min-height:56px;font-weight:500;font-size:21px;letter-spacing:.005em;transition:transform .12s,background-color .15s}
+.primary{background:var(--crust);color:var(--milk);border:0;border-radius:999px;padding:0 28px;min-height:54px;font-weight:500;font-size:20px;transition:transform .16s var(--ease),background-color .2s}
 a.primary{display:inline-grid;place-items:center;text-decoration:none}
 a.link{display:inline-grid;align-items:center;color:inherit}
 .primary:hover{background:var(--red)}
-.primary:active{transform:scale(.975)}
-.link{background:none;border:0;min-height:44px;padding:0;font-weight:500;text-align:left;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--toast)}
+.primary:active,.second:active,.havecode:active{transform:scale(.97)}
+.link{background:none;border:0;min-height:44px;padding:0;font-weight:500;text-align:left;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:currentColor}
 .link:hover{color:var(--red)}
 
 .field{display:grid;gap:7px;border:0;padding:0;min-width:0}
@@ -99,6 +101,7 @@ input.line:focus{outline:none;border-color:var(--red);box-shadow:0 1.5px 0 var(-
 .ask>label{font:500 24px/1.2 var(--body);font-weight:400;color:var(--soft)}
 input::placeholder,textarea::placeholder{color:#86694f;opacity:1}
 textarea{display:block;width:100%;height:132px;resize:none;border:0;border-radius:3px;padding:14px 18px;background:#fffdf8;font:400 25px/1.3 var(--hand);box-shadow:0 8px 20px rgba(92,58,28,.18)}
+.count.over{color:#a3262e;font-weight:700}
 .count{font-size:17px;color:var(--soft);justify-self:end}
 .error{color:var(--red);font-weight:500}
 .error:empty{display:none}
@@ -114,8 +117,13 @@ textarea{display:block;width:100%;height:132px;resize:none;border:0;border-radiu
 .pics{display:grid;grid-template-columns:repeat(3,1fr)}
 .pics label>span{padding:4px 4px 9px;height:100%;text-align:center}
 .pics img{width:100%;max-width:132px;aspect-ratio:4/3;object-fit:contain}
-.shapes,.airs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
-.airs label>span{padding:8px 2px;text-align:center}
+.shapes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.airs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sharetop{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center}
+.sharetop>div{display:grid;gap:12px;justify-items:start}.sharetop .second{font-size:17px;padding:0 16px;gap:8px;line-height:1.15;white-space:nowrap}
+.thumb{display:block;width:104px;aspect-ratio:9/16;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--beige);box-shadow:0 6px 16px rgba(92,58,28,.25);transition:transform .16s var(--ease)}
+.thumb:hover{transform:translateY(-2px)}.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.airs label>span{padding:8px 2px;text-align:center;height:100%;align-content:start}
 .airs canvas{width:44px;height:44px}
 .shapes label>span{padding:8px 2px;text-align:center;height:100%;align-content:start}
 .shapes canvas{width:58px;height:58px}
@@ -138,10 +146,15 @@ dialog{border:0;color:inherit;padding:0;max-width:none;max-height:none}
 #sheet{margin:auto;width:min(480px,calc(100% - 32px));max-height:calc(100svh - 32px);overflow:auto;background:var(--milk);border-radius:22px;padding:28px}
 #sheet::backdrop{background:rgba(61,36,20,.42)}
 .code{font:700 clamp(27px,7.8vw,41px)/1 var(--display);letter-spacing:.05em;color:var(--red);user-select:all}
-.url{display:flex;align-items:center;gap:10px;background:var(--beige);border-radius:16px;padding:6px 6px 6px 16px;font-weight:500}
+.url{display:flex;align-items:center;gap:10px;background:var(--beige);border-radius:999px;padding:5px 5px 5px 20px;font-weight:500}
 .url span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;user-select:all}
-.url .primary{width:auto;flex:none;min-height:46px;padding:0 18px;border-radius:11px;font-size:19px}
-.second{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;background:none;border:2px solid var(--crust);border-radius:16px;font-size:20px;font-weight:500;color:inherit;transition:background-color .15s}
+.url .primary{width:auto;flex:none;min-height:44px;padding:0 20px;font-size:18px}
+.second,.havecode{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;background:rgba(251,245,234,.75);border:0;box-shadow:inset 0 0 0 1px rgba(61,36,20,.18);border-radius:999px;font-size:19px;font-weight:500;color:inherit;transition:transform .16s var(--ease),background-color .2s}
+.havecode{color:var(--soft);font-weight:400;font-size:17px;line-height:1.2;padding:0 18px}.havecode b{font-weight:700;color:var(--crust)}.havecode:hover{background:var(--milk)}
+.havecode svg,.credit svg,.primary svg{flex:none;width:21px;height:21px;fill:currentColor}
+.primary:has(svg){display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.credit{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:17px;color:var(--soft)}
+.credit a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--crust);font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px}.credit a:hover{color:var(--red)}
 .second:hover{background:var(--beige)}
 .second svg,.x svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bank{display:grid;gap:10px;margin:0}
@@ -172,7 +185,8 @@ details p{padding-top:6px}
 #letter::backdrop{background:rgba(61,36,20,.5)}
 .sheetpaper{width:min(520px,100%);display:grid;justify-items:center;gap:14px;text-align:center;background:#fffdf8;border-radius:4px;padding:30px 28px 26px;box-shadow:0 24px 60px rgba(40,20,8,.4);animation:unfold .7s cubic-bezier(.2,.8,.2,1) both}
 .sheetpaper canvas{width:112px;height:112px}
-.msg{font:400 clamp(27px,4.6vw,35px)/1.25 var(--hand);overflow-wrap:anywhere}
+.msg{font:400 clamp(27px,4.6vw,35px)/1.25 var(--hand);overflow-wrap:anywhere;white-space:pre-line}
+.msg.long{font:400 20px/1.5 var(--body);text-align:left}
 .from{font-weight:700;font-size:22px}
 .won{display:grid;justify-items:center;gap:8px;font-weight:500;color:var(--toast)}
 @keyframes unfold{from{clip-path:inset(48% 0)}to{clip-path:inset(-80px)}}
@@ -202,7 +216,8 @@ main.low{justify-content:flex-end;padding-bottom:clamp(76px,9vh,110px)}
   #stage{top:54px;width:100%;height:46svh}
   main{width:auto;margin:0 20px;padding:calc(46svh + 56px) 0 76px;min-height:0;justify-content:flex-start;gap:15px}
   main.low{min-height:100svh;justify-content:flex-end;padding-bottom:32px}
-  main.low:has(.hero){padding-top:calc(46svh + 20px);padding-bottom:20px;gap:12px}
+  main.low:has(.hero){padding-top:calc(46svh + 6px);padding-bottom:10px;gap:9px}
+  .low:has(.hero) .ask{margin:2px 0 8px}.low:has(.hero) form{gap:12px}.low:has(.hero) .havecode{width:100%;padding:0 12px}.low .credit{justify-content:center}.low .credit a{min-height:36px}
   body.compact #stage{height:32svh}
   main.tight{padding-top:calc(32svh + 60px)}
   h1{font-size:clamp(33px,9.4vw,44px)}
@@ -223,7 +238,7 @@ body:has(#proto:not([hidden])) main.low{padding-bottom:84px}
 <body>
 <header>
   <button class="brand" id="brand" type="button"></button>
-  <div class="tools"><button id="help" type="button"></button><button id="sound" type="button"></button><button id="lang" type="button"></button></div>
+  <div class="tools"><button id="help" type="button"></button><button id="lang" type="button"></button><button id="sound" type="button"></button></div>
 </header>
 <div id="stage" aria-hidden="true"><div id="still"><img src="/still/010.webp" alt="" width="1000" height="821" fetchpriority="high"></div><div id="tip"></div></div>
 <main id="ui"><noscript><h1>Онлайн баница с късмети за Нова година</h1><p>Направи си баница и сподели връзката с приятели. Те ще я украсят с късмети, а ти ще ги прочетеш в полунощ на Нова година. За да работи, включи JavaScript.</p></noscript></main>
@@ -237,56 +252,56 @@ const COPY={
 bg:{
   brand:'Късметче',title:'Късметче: онлайн баница с късмети за Нова година',other:'English',help:'Помощ',sOn:'Звук: да',sOff:'Звук: не',tipLock:'Отваря се в полунощ',tipMine:'Твоят късмет',close:'Затвори',back:'Назад',
   homeH:['Направи си баница','Приятелите ти ще я украсят с късмети.'],homeP:'Четеш ги в полунощ на Нова година.',
-  name:'Как се казваш?',make:'Направи моята баница',mine:'Към моята баница',haveOther:'Отвори с код',have:'Вече имаш баница? Отвори я с кода си',donate:'Подкрепи Късметче',needName:'Напиши името си, за да знаят приятелите чия е баницата.',
-  custH:'Каква да е баницата?',kind:'Вид',kinds:['Вита','Права','Мързелива'],tan:'Загар',tans:['Светла','Златиста','Хрупкава','Препечена'],base:'Отдолу',bases:['Дъска с гравюра','Чиния с украса','Кърпа с шевици'],steam:'Над баницата',steams:['Нищо','Лека пара','Гъста пара','Сърца','Звезди'],ready:'Готова е',saveCh:'Запази промените',
+  name:'Как се казваш?',make:'Направи моята баница',mine:'Към моята баница',haveOther:'Отвори с код',have:['Вече имаш баница?','Отвори я с кода си'],madeBy:'Създадено от',donate:'Подкрепи Късметче',needName:'Напиши името си, за да знаят приятелите чия е баницата.',
+  custH:'Каква да е баницата?',kind:'Вид',kinds:['Вита','Права','Мързелива'],tan:'Загар',tans:['Светла','Златиста','Хрупкава','Препечена'],base:'Отдолу',bases:['Дъска с гравюра','Чиния с украса','Кърпа с шевици'],steam:'Над баницата (избери колкото искаш)',steams:['Лека пара','Сърца','Звезди','Пудра захар'],ready:'Готова е',saveCh:'Запази промените',
   codeH:'Запази личния си код',codeP:'С него отваряш баницата си от всеки телефон. Не го споделяй.',copyCode:'Копирай кода',saved:'Запазих го',copied:'Копирано',
   ownH:n=>`Баницата на ${n}`,made:d=>`Направена на ${d}`,
   cnt:n=>n===0?'Още няма късмети отгоре':n===1?'1 късмет отгоре':`${n} късмета отгоре`,
   opens:(d,h,m,s)=>`Отварят се след ${d?d+(d===1?' ден ':' дни '):''}${h} ч ${m} мин ${s} сек`,secret:'Докосни късмет, за да видиш от кого е.',
   first:'Сподели я, за да ти сложат първия.',share:'Сподели баницата',custom:'Промени баницата',myCode:'Моят код',
-  shareH:'Сподели баницата си',shareP:'Всеки с този линк може да остави късмет. Отваряш ги само ти.',copyLink:'Копирай',igSent:'Линкът е копиран. Постави го в Instagram, в съобщение или в стори.',appSent:a=>`Линкът е копиран. Ако ${a} не се отвори, постави го там.`,story:'Картинка за стори',send:'Изпрати линка',shareMsg:'Остави ми късмет на баницата:',storyT:'Остави ми късмет на баницата',
+  shareH:'Сподели баницата си',shareP:'Всеки с този линк може да остави късмет. Отваряш ги само ти.',copyLink:'Копирай',appSent:a=>`Избери на кого да го пратиш. Ако ${a} не се отвори, линкът е копиран.`,inWeb:'Отвори в браузъра',fromList:a=>`Избери ${a} от списъка. Линкът е и копиран.`,orApp:'Изпрати линка в приложение',story:'Картинка за стори',send:'Изпрати линка',shareMsg:'Остави ми късмет на баницата:',storyT:'Остави ми късмет',storyN:n=>n?t.cnt(n)+'.':'Още няма късмети.',storyO:n=>n===1?'Отваря се на Нова година.':'Отварят се на Нова година.',storyL:'Остави ми късмет тук:',left:(d,h)=>d?d===1?'Остава 1 ден':`Остават ${d} дни`:h>1?`Остават ${h} часа`:h?'Остава 1 час':'Остават минути',
   frP:n=>`Избери форма, напиши късмет и го сложи отгоре. ${n} ще го отвори в полунощ на Нова година.`,leave:'Остави късмет',own:'Направи си баница',full:'На тази баница няма повече място.',
   g1:'Направи своя късмет',shape:'Форма',shapes:['Звезда','Елха','Подарък','Мома в носия','Елен'],color:'Цвят',colors:['Червено','Розово','Охра','Зелено','Синьо','Кремаво','Кафяво','Слива'],pat:'Шарка',pats:['Без шарка','Точки','Райе','Шевица','Каре'],next:'Напред: твоето послание',
-  g2:n=>`Какво пожелаваш на ${n}?`,msg:'Твоят късмет',msgEx:'Да пътуваш повече, отколкото работиш…',sign:'Подпиши се',coin:'Скрий паричка вътре',noCoin:'Без',put:'Сложи го отгоре',pay:'Напред',
-  coinNote:'Паричката е украса. Дарението към нея е по желание и е за създателя на Късметче, не за собственика на баницата.',coinIn:e=>`Паричката от ${e} € е скрита вътре.`,needMsg:'Напиши късмет, преди да го сложиш.',needSign:'Подпиши се, за да се знае от кого е.',
+  g2:n=>`Какво пожелаваш на ${n}?`,msg:'Твоят късмет',msgEx:'Да пътуваш повече, отколкото работиш…',sign:'Подпиши се (по желание)',coin:'Скрий паричка вътре',noCoin:'Без',put:'Сложи го отгоре',pay:'Напред',
+  coinNote:'Паричката е украса. Дарението към нея е по желание и е за създателя на Късметче, не за собственика на баницата.',coinIn:e=>`Паричката от ${e} € е скрита вътре.`,words:k=>`${k} / 400 думи`,tooLong:'Късметът може да е най-много 400 думи.',ny:y=>`Нова година ${y}`,needMsg:'Напиши късмет, преди да го сложиш.',
   payH:e=>`Паричка от ${e} €`,payP:'Искаш ли да подкрепиш Късметче със същата сума? Не е задължително, паричката ще е вътре и без дарение.',payHow:'На страницата на Revolut плащаш с карта, Apple Pay, Google Pay или Revolut.',payBack:'Благодарим ти! Сега сложи късмета отгоре.',payNo:'Продължи без дарение',payOpen:e=>`Дари ${e} €`,payAgain:'Отвори Revolut пак',payBank:'Плати с банков превод',payRev:'Плати с Revolut',bankP:'Преведи сумата от приложението на банката си.',bankNote:'Обикновен превод може да пристигне след ден-два, а банката ти може да вземе такса.',bankF:['Получател','IBAN','Сума','Основание'],payGo:'Сложи късмета отгоре',bankWhy:'Дарение за Късметче',payTry:'Проба: линкът към Revolut още не е добавен и не се изпращат пари.',
-  thH:'Късметът ти е отгоре',thP:n=>`${n} вижда, че е от теб. Какво пише, ще прочете в полунощ на Нова година.`,del:'Изтрий моя късмет',deleted:'Късметът е изтрит',another:'Остави още един',
+  thH:'Късметът ти е отгоре',thA:n=>`${n} няма да види от кого е. Какво пише, ще прочете в полунощ на Нова година.`,thP:n=>`${n} вижда, че е от теб. Какво пише, ще прочете в полунощ на Нова година.`,del:'Изтрий моя късмет',deleted:'Късметът е изтрит',another:'Остави още един',
   donBtn:'Дари',donH:'Подкрепи Късметче',donP:'Ако баницата ти е донесла усмивка, помогни да я има и догодина. Ти избираш сумата.',donB:'Дари, колкото решиш',donOther:'Друга сума',donBad:'Напиши сума от 1 до 500 €.',donThx:'Благодарим ти за подкрепата!',donGo:e=>`Дари ${e} €`,donOk:'Благодарим! В прототипа не е взета сума.',amount:'Сума',
   opH:y=>`Честита ${y}!`,opP:n=>n===1?'Чака те 1 късмет. Докосни го на баницата.':`Чакат те ${n} късмета. Докосни някой на баницата.`,openNext:'Отвори късмет',
-  by:n=>`От ${n}`,won:e=>`Вътре имаше и паричка от ${e} €`,nextOne:'Отвори следващия',toB:'Към баницата',shareK:'Запази или сподели късмета',showFrom:'Покажи от кого е',sendPic:'Сподели картинката',savePic:'Запази картинката',copyWords:'Копирай текста',more:'Още',toIg:'Сподели в Instagram',igHow:'Избери Instagram и „Стори“. Линкът е копиран: добави го със стикера „Линк“.',igDesk:'Запази картинката и я качи в Instagram от телефона. Линка добави със стикера „Линк“.',igMine:'Избери Instagram от списъка, който се отваря.',igMineDesk:'Запази картинката и я качи в Instagram от телефона.',copyPic:'Копирай картинката',noCopy:'Не се копира. Запази я.',myK:y=>`Моят късмет за ${y}`,
+  anon:'Таен приятел',by:n=>n?`От ${n}`:'От таен приятел',won:e=>`Вътре имаше и паричка от ${e} €`,nextOne:'Отвори следващия',toB:'Към баницата',shareK:'Запази или сподели късмета',showFrom:'Покажи от кого е',sendPic:'Сподели картинката',savePic:'Запази картинката',copyWords:'Копирай текста',more:'Още',toIg:'Сподели в Instagram',igHow:'Избери Instagram и „Стори“. Линкът е копиран: добави го със стикера „Линк“.',igDesk:'Запази картинката и я качи в Instagram от телефона. Линка добави със стикера „Линк“.',igMine:'Избери Instagram от списъка, който се отваря.',igMineDesk:'Запази картинката и я качи в Instagram от телефона.',copyPic:'Копирай картинката',noCopy:'Не се копира. Запази я.',myK:y=>`Моят късмет за ${y}`,
   endP:'Отвори всички късмети. Докосни някой, за да го прочетеш пак.',search:'Търси по име',none:'Няма късмет от човек с това име.',noneGot:'Тази година отгоре няма късмети.',
   opCode:'Отвори баницата си',code:'Личен код',opGo:'Отвори',badCode:'Няма баница с този код. Провери буквите и цифрите.',
   loading:'Баницата идва…',making:'Момент…',missH:'Няма такава баница',missP:'Провери дали линкът е копиран докрай.',shutP:n=>`Полунощ мина и ${n} вече отваря късметите си.`,retry:'Опитай пак',failH:'Баницата не се зареди',
   er:{net:'Няма връзка. Провери интернета и опитай пак.',slow:'Твърде много опити. Изчакай минута и опитай пак.',full:'На тази баница вече няма място.',closed:'Полунощ мина и баницата вече не приема късмети.',missing:'Тази баница вече я няма.',code:'Кодът не е верен.',other:'Нещо се обърка. Опитай пак.'},
-  faq:[['Как работи?','Правиш баница, пращаш линка и приятелите слагат късмети отгоре. В полунощ на Нова година ги отваряш един по един.'],['Кой вижда посланията?','Само ти, и то чак след полунощ. Дотогава виждаш само от кого са.'],['Какво е паричката?','Символичен подарък от 1 € или 2 €, скрит в късмета. Ако искаш, можеш да добавиш дарение, което подкрепя приложението. То не се превежда на получателя.'],['Трябва ли ми профил?','Не. Имаш личен код, с който се връщаш при баницата си.']],
+  faq:[['Как работи?','Правиш баница, пращаш линка и приятелите слагат късмети отгоре. В полунощ на Нова година ги отваряш един по един.'],['Кой вижда посланията?','Само ти, и то чак след полунощ. Дотогава виждаш само от кого са, ако са се подписали.'],['Какво е паричката?','Символичен подарък от 1 € или 2 €, скрит в късмета. Ако искаш, можеш да добавиш дарение, което подкрепя приложението. То не се превежда на получателя.'],['Трябва ли ми профил?','Не. Имаш личен код, с който се връщаш при баницата си.']],
   p:['Прототип','Моята баница','Като приятел','Добави 6 примерни','Превърти до полунощ','Започни отначало'],slow:'Интернетът е бавен, затова виждаш снимка на баницата. Всичко работи и така.',
   ex:[['Мария','Да пътуваш повече, отколкото работиш.',0,2,1,0],['Баба Цветанка','Да си жива и здрава, и да си дойдеш на гости!',3,0,3,2],['Иван','Тази година хлябът ще ти втаса от първия път.',1,3,1,0],['Ники','Някой ще ти се усмихне в трамвая. Усмихни се и ти.',2,4,2,1],['Деси','Онова, което отлагаш, ще стане за един следобед.',4,0,3,0],['Леля Гинка','Повече смях, по-малко бързане.',3,4,4,0]]
 },
 en:{
   brand:'Kasmetche',title:'Kasmetche: a New Year banica with fortunes from friends',other:'Български',help:'Help',sOn:'Sound: on',sOff:'Sound: off',tipLock:'Opens at midnight',tipMine:'Your fortune',close:'Close',back:'Back',
   homeH:['Make your banica','Your friends will decorate it with fortunes.'],homeP:'Read them at midnight on New Year’s Eve.',
-  name:'What’s your name?',make:'Make my banica',mine:'Go to my banica',haveOther:'Open with a code',have:'Already have a banica? Open it with your code',donate:'Support Kasmetche',needName:'Add your name so friends know whose banica it is.',
-  custH:'What’s your banica like?',kind:'Type',kinds:['Coiled','Straight','Lazy'],tan:'Bake',tans:['Light','Golden','Crispy','Well done'],base:'Underneath',bases:['Carved board','Painted plate','Embroidered cloth'],steam:'Above the banica',steams:['Nothing','Light steam','Thick steam','Hearts','Stars'],ready:'It’s ready',saveCh:'Save changes',
+  name:'What’s your name?',make:'Make my banica',mine:'Go to my banica',haveOther:'Open with a code',have:['Already have a banica?','Open it with your code'],madeBy:'Made by',donate:'Support Kasmetche',needName:'Add your name so friends know whose banica it is.',
+  custH:'What’s your banica like?',kind:'Type',kinds:['Coiled','Straight','Lazy'],tan:'Bake',tans:['Light','Golden','Crispy','Well done'],base:'Underneath',bases:['Carved board','Painted plate','Embroidered cloth'],steam:'Above the banica (pick as many as you like)',steams:['Light steam','Hearts','Stars','Powdered sugar'],ready:'It’s ready',saveCh:'Save changes',
   codeH:'Save your private code',codeP:'It opens your banica from any phone. Don’t share it.',copyCode:'Copy the code',saved:'I saved it',copied:'Copied',
   ownH:n=>`${n}’s banica`,made:d=>`Made on ${d}`,
   cnt:n=>n===0?'No fortunes on top yet':n===1?'1 fortune on top':`${n} fortunes on top`,
   opens:(d,h,m,s)=>`They open in ${d?d+(d===1?' day ':' days '):''}${h} h ${m} min ${s} sec`,secret:'Tap a fortune to see who it’s from.',
   first:'Share it to get your first one.',share:'Share my banica',custom:'Change my banica',myCode:'My code',
-  shareH:'Share your banica',shareP:'Anyone with this link can leave a fortune. Only you open them.',copyLink:'Copy',igSent:'The link is copied. Paste it in Instagram, in a message or a story.',appSent:a=>`The link is copied. If ${a} doesn’t open, paste it there.`,story:'Picture for stories',send:'Send the link',shareMsg:'Leave a fortune on my banica:',storyT:'Leave a fortune on my banica',
+  shareH:'Share your banica',shareP:'Anyone with this link can leave a fortune. Only you open them.',copyLink:'Copy',appSent:a=>`Choose who gets it. If ${a} doesn’t open, the link is copied.`,inWeb:'Open in the browser',fromList:a=>`Choose ${a} from the list. The link is copied too.`,orApp:'Send the link in an app',story:'Picture for stories',send:'Send the link',shareMsg:'Leave a fortune on my banica:',storyT:'Leave me a fortune',storyN:n=>n?t.cnt(n)+'.':'No fortunes yet.',storyO:n=>n===1?'It opens at New Year.':'They open at New Year.',storyL:'Leave me one here:',left:(d,h)=>d?d===1?'1 day to go':`${d} days to go`:h>1?`${h} hours to go`:h?'1 hour to go':'Minutes to go',
   frP:n=>`Pick a shape, write a fortune and put it on top. ${n} opens it at midnight on New Year’s Eve.`,leave:'Leave a fortune',own:'Make your own banica',full:'This banica has no more room.',
   g1:'Make your fortune',shape:'Shape',shapes:['Star','Fir tree','Gift','Folk maiden','Deer'],color:'Colour',colors:['Red','Pink','Ochre','Green','Blue','Cream','Brown','Plum'],pat:'Pattern',pats:['Plain','Dots','Stripes','Embroidery','Check'],next:'Next: your message',
-  g2:n=>`What do you wish ${n}?`,msg:'Your fortune',msgEx:'May you travel more than you work…',sign:'Sign it',coin:'Hide a coin inside',noCoin:'None',put:'Put it on top',pay:'Next',
-  coinNote:'The coin is a decoration. The donation with it is optional and goes to the maker of Kasmetche, not to the banica’s owner.',coinIn:e=>`The €${e} coin is hidden inside.`,needMsg:'Write a fortune before you put it on top.',needSign:'Sign it so they know who it’s from.',
+  g2:n=>`What do you wish ${n}?`,msg:'Your fortune',msgEx:'May you travel more than you work…',sign:'Sign it (optional)',coin:'Hide a coin inside',noCoin:'None',put:'Put it on top',pay:'Next',
+  coinNote:'The coin is a decoration. The donation with it is optional and goes to the maker of Kasmetche, not to the banica’s owner.',coinIn:e=>`The €${e} coin is hidden inside.`,words:k=>`${k} / 400 words`,tooLong:'A fortune can be up to 400 words.',ny:y=>`New Year ${y}`,needMsg:'Write a fortune before you put it on top.',
   payH:e=>`A €${e} coin`,payP:'Would you like to support Kasmetche with the same amount? You don’t have to: the coin goes in either way.',payHow:'On Revolut’s page you can pay by card, Apple Pay, Google Pay or Revolut.',payBack:'Thank you! When you’re ready, put your fortune on top.',payNo:'Continue without donating',payOpen:e=>`Donate €${e}`,payAgain:'Open Revolut again',payBank:'Pay by bank transfer',payRev:'Pay with Revolut',bankP:'Send the amount from your bank’s app.',bankNote:'A regular transfer can take a day or two, and your bank may charge a fee.',bankF:['Recipient','IBAN','Amount','Reason'],payGo:'Put my fortune on top',bankWhy:'Donation for Kasmetche',payTry:'Trial: the Revolut link isn’t added yet, so no money is sent.',
-  thH:'Your fortune is on top',thP:n=>`${n} can see it’s from you, and will read it at midnight on New Year’s Eve.`,del:'Delete my fortune',deleted:'Your fortune is deleted',another:'Leave another',
+  thH:'Your fortune is on top',thA:n=>`${n} won’t see who it’s from, and will read it at midnight on New Year’s Eve.`,thP:n=>`${n} can see it’s from you, and will read it at midnight on New Year’s Eve.`,del:'Delete my fortune',deleted:'Your fortune is deleted',another:'Leave another',
   donBtn:'Donate',donH:'Support Kasmetche',donP:'If the banica made you smile, help bring it back next year. You choose the amount.',donB:'Donate any amount',donOther:'Other amount',donBad:'Enter an amount from €1 to €500.',donThx:'Thank you for your support!',donGo:e=>`Donate €${e}`,donOk:'Thank you! The prototype took no money.',amount:'Amount',
   opH:y=>`Happy ${y}!`,opP:n=>n===1?'1 fortune is waiting. Tap it on the banica.':`${n} fortunes are waiting. Tap one on the banica.`,openNext:'Open a fortune',
-  by:n=>`From ${n}`,won:e=>`There was a €${e} coin inside`,nextOne:'Open the next one',toB:'Back to the banica',shareK:'Save or share this fortune',showFrom:'Show who it’s from',sendPic:'Share the picture',savePic:'Save the picture',more:'More',toIg:'Share to Instagram',igHow:'Choose Instagram, then Story. The link is copied: add it with the Link sticker.',igDesk:'Save the picture and post it to Instagram from your phone. Add your link with the Link sticker.',igMine:'Choose Instagram from the list that opens.',igMineDesk:'Save the picture and post it to Instagram from your phone.',copyWords:'Copy the text',copyPic:'Copy the picture',noCopy:'Couldn’t copy. Save it instead.',myK:y=>`My fortune for ${y}`,
+  anon:'A secret friend',by:n=>n?`From ${n}`:'From a secret friend',won:e=>`There was a €${e} coin inside`,nextOne:'Open the next one',toB:'Back to the banica',shareK:'Save or share this fortune',showFrom:'Show who it’s from',sendPic:'Share the picture',savePic:'Save the picture',more:'More',toIg:'Share to Instagram',igHow:'Choose Instagram, then Story. The link is copied: add it with the Link sticker.',igDesk:'Save the picture and post it to Instagram from your phone. Add your link with the Link sticker.',igMine:'Choose Instagram from the list that opens.',igMineDesk:'Save the picture and post it to Instagram from your phone.',copyWords:'Copy the text',copyPic:'Copy the picture',noCopy:'Couldn’t copy. Save it instead.',myK:y=>`My fortune for ${y}`,
   endP:'You opened every fortune. Tap one to read it again.',search:'Search by name',none:'No fortune from anyone with that name.',noneGot:'No fortunes arrived this year.',
   opCode:'Open your banica',code:'Private code',opGo:'Open',badCode:'No banica has this code. Check the letters and numbers.',
   loading:'The banica is coming…',making:'One moment…',missH:'No such banica',missP:'Check that you copied the whole link.',shutP:n=>`It’s past midnight and ${n} is opening the fortunes.`,retry:'Try again',failH:'The banica didn’t load',
   er:{net:'No connection. Check your internet and try again.',slow:'Too many tries. Wait a minute and try again.',full:'This banica has no more room.',closed:'It’s past midnight, so this banica no longer takes fortunes.',missing:'This banica is gone.',code:'That code isn’t right.',other:'Something went wrong. Try again.'},
-  faq:[['How does it work?','You make a banica, send the link, and friends put fortunes on top. At midnight on New Year’s Eve you open them one by one.'],['Who can read the messages?','Only you, and only after midnight. Until then you only see who they’re from.'],['What is the coin?','A symbolic €1 or €2 gift hidden in a fortune. If you like, you can add a donation that supports the app. It isn’t sent to the recipient.'],['Do I need an account?','No. You get a private code that brings you back to your banica.']],
+  faq:[['How does it work?','You make a banica, send the link, and friends put fortunes on top. At midnight on New Year’s Eve you open them one by one.'],['Who can read the messages?','Only you, and only after midnight. Until then you only see who they’re from, if they signed.'],['What is the coin?','A symbolic €1 or €2 gift hidden in a fortune. If you like, you can add a donation that supports the app. It isn’t sent to the recipient.'],['Do I need an account?','No. You get a private code that brings you back to your banica.']],
   p:['Prototype','My banica','As a friend','Add 6 examples','Skip to midnight','Start over'],slow:'Your connection is slow, so you’re seeing a picture of the banica. Everything still works.',
   ex:[['Maria','May you travel more than you work.',0,2,1,0],['Grandma Tsveta','Stay healthy, and come visit me!',3,0,3,2],['Ivan','This year your bread will rise on the first try.',1,3,1,0],['Niki','Someone will smile at you on the tram. Smile back.',2,4,2,1],['Desi','That thing you keep postponing will take one afternoon.',4,0,3,0],['Aunt Ginka','More laughing, less hurrying.',3,4,4,0]]
 }};
@@ -351,6 +366,9 @@ function choices(name,cls,items,value,change){
     return el('label',{title:it.aria||''},r,el('span',{},it.node,it.label));
   }));
 }
+/* What is above the banica can be combined: 1 steam, 2 hearts, 4 stars, 8 powdered sugar, saved as 8 + their sum.
+   Banicas made before that hold one thing: 0 nothing, 1 light steam, 2 thick steam, 3 hearts, 4 stars */
+const layers=v=>v>=8?v-8:[0,1,1,2,4][v]||0;
 const group=(l,...k)=>el('fieldset',{className:'field'},el('legend',{textContent:l}),...k);
 const swatch=c=>{const i=el('i');i.style.setProperty('--c',c);return i};
 /* The €1 and €2 coins, drawn as relief and lit from the top left: the map side, and the Bulgarian side
@@ -468,9 +486,14 @@ function rig(c){
   grain=c.createBuffer(1,c.sampleRate,c.sampleRate);const g=grain.getChannelData(0);for(let i=0;i<g.length;i++)g[i]=Math.random()*2-1;
 }
 /* Browsers allow sound only after a touch, so the first one switches it on. */
-function wake(){if(!sound)return;try{if(!ac)rig(new(window.AudioContext||window.webkitAudioContext)());if(ac.state!=='running')ac.resume()}catch{}}
-for(const e of['pointerdown','pointerup','keydown'])addEventListener(e,wake,true);
-const on=()=>sound&&ac;
+/* An iPhone in silent mode mutes a page unless it asks to play like a music app, and must be asked before the sound starts. */
+function wake(){if(!sound||ac?.state==='running')return;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}try{if(!ac)rig(new(window.AudioContext||window.webkitAudioContext)());if(ac.state!=='running')ac.resume()}catch{}}
+for(const e of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(e,()=>{touched=true;wake();greet()},true);
+/* before the first touch most browsers keep a page silent; what cannot be heard is not queued up */
+let touched=false,greeted=false;
+const on=()=>sound&&ac&&(touched||ac.state==='running');
+/* the first touch: the fortunes on the banica say hello one after another, unless they were already heard landing */
+function greet(){if(greeted||!sound)return;greeted=true;setTimeout(()=>{if(sound&&!busy&&!$('dialog[open]')&&['home','owner','friend'].includes(view))scene.hello()},280)}
 addEventListener('click',e=>{if(e.target.closest?.('button:not(#sound):not(:disabled),summary,.apps a'))fx.pop()},true);
 const buzz=ms=>{if(!calm)try{navigator.vibrate?.(ms)}catch{}};
 function voice(node,at,peak,attack,dur,send=.25,pan=0){const g=ac.createGain(),p=ac.createStereoPanner();p.pan.value=pan;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(peak,at+attack);g.gain.exponentialRampToValueAtTime(.0001,at+dur);node.connect(g).connect(p).connect(out);if(send){const w=ac.createGain();w.gain.value=send;p.connect(w).connect(room)}}
@@ -492,7 +515,7 @@ const fx={
     tone(150,a,.24*k,.13,{to:70,send:.05});hiss(a,.16*k,.09,{type:'lowpass',hz:900,send:.05});
     for(let i=0;i<n;i++){const u=Math.pow(Math.random(),2.1);hiss(a+u*(.16+.26*k),rnd(.1,.5)*k*(1-u*.7),rnd(.006,.028),{hz:rnd(1700,7200),q:rnd(1.5,6),send:.06,pan:rnd(-.4,.4)})}},
   /* the wooden pick going in, and its note */
-  land(i,v=1,late=0){if(!on())return;const a=ac.currentTime+late;tone(210,a,.2*v,.07,{to:120,glide:.05,type:'triangle',send:.06});bubble(a,300+(i%5)*35,.2*v);collect(a+.06,noteOf(i),.036*v)},
+  land(i,v=1,late=0,hz=noteOf(i)){if(!on())return;const a=ac.currentTime+late;tone(210,a,.2*v,.07,{to:120,glide:.05,type:'triangle',send:.06});bubble(a,300+(i%5)*35,.2*v);collect(a+.06,hz,.036*v)},
   tap(i){if(!on())return;const a=ac.currentTime;bubble(a,400+(i%6)*45,.22);bubble(a+.085,560+(i%6)*45,.12);chip(noteOf(i)*2,a+.1,.022,.2)},
   /* the platter turning on the table */
   turn(v=1){if(!on())return;const a=ac.currentTime;hiss(a,.16*v,.03,{hz:rnd(900,1200),q:5,send:.05});tone(rnd(205,225),a,.09*v,.045,{type:'triangle',send:.04})},
@@ -506,6 +529,8 @@ const fx={
     hiss(a+.13,.12,.2,{hz:420,to:900,q:1,attack:.05,send:.1});tone(120,a+.31,.22,.1,{to:65,send:.1});
     for(const[d,k]of[[.2,1],[.27,.55]])for(const[m,v,l]of[[1,.1,1.500],[1.003,.06,1.300],[2.02,.055,1],[2.74,.05,.75],[3.81,.026,.45],[5.300,.014,.25]])tone(2217*m,a+d,v*k,l,{send:.4,attack:.002});
     for(let i=0;i<9;i++){const d=.42+Math.pow(i/9,1.300)*.6+rnd(0,.03),h=rnd(3600,6400);tone(h,a+d,rnd(.012,.034),.09,{send:.25,pan:rnd(-.4,.4)});tone(h*1.52,a+d,.01,.06,{send:.2})}},
+  /* the last one is in: a warm little chord */
+  settled(){if(!on())return;const a=ac.currentTime+.16;[293.66,440,587.33].forEach((h,i)=>tone(h,a,.05,1.5,{type:'triangle',attack:.05,send:.5,pan:(i-1)*.3}));[1174.66,1479.98,1760].forEach((h,i)=>tine(h,a+.05+i*.09,.045,.9))},
   ready(){if(!on())return;const a=ac.currentTime;[587.33,739.99,880].forEach((h,i)=>chip(h,a+i*.075,.04,.08));collect(a+.225,1174.66,.045)},
   /* three strokes of a church bell, then sparkle and a warm chord */
   midnight(){if(!on())return;const a=ac.currentTime;
@@ -529,13 +554,13 @@ function rose(x,y,small){x=Math.abs(x);y=Math.abs(y);const a=Math.min(x,y),b=Mat
   if(a+Math.abs(b-11)<3)return a+Math.abs(b-11)===1?0:1; /* four little diamonds */
   if(a+Math.abs(b-16)<2)return 2; /* the crosses at the tips */
   return Math.abs(x-9)+Math.abs(y-9)<2||x===11&&y===11?1:0}
-function pattern(g,p,c){
+function pattern(g,p,c,W=100,H=100){
   const a=INK[c],b=c===5?INK[0]:'#fbf3e2',d=c===5?INK[4]:c===2?'#7a2f16':'#efbf5f',dot=(x,y,q,col)=>{g.fillStyle=col;g.beginPath();g.arc(x,y,q,0,7);g.fill()};
-  g.fillStyle=a;g.fillRect(0,0,100,100);g.fillStyle=g.strokeStyle=b;
-  if(p===1)for(let y=0;y<8;y++)for(let x=-1;x<8;x++){const X=x*16+(y%2?8:0)+3,Y=y*13.5+4;if((x+y)%2)dot(X,Y,2.3,d);else{for(let k=0;k<5;k++)dot(X+Math.cos(k*1.257-1.57)*3.1,Y+Math.sin(k*1.257-1.57)*3.1,2.1,b);dot(X,Y,1.7,d)}}
-  if(p===2)for(let x=-100,i=0;x<110;x+=9,i++){g.strokeStyle=i%2?d:b;g.lineWidth=i%2?1.7:4.6;g.beginPath();g.moveTo(x,100);g.lineTo(x+100,0);g.stroke()}
-  if(p===3){const u=50/24;g.lineWidth=.95;for(let j=0;j<48;j++)for(let i=0;i<48;i++){const X=i%24-12,Y=j%24-12,m=rose(X,Y,true)||(Math.min(24-Math.abs(X),Math.abs(X))+Math.min(24-Math.abs(Y),Math.abs(Y))===0?0:12-Math.abs(X)+12-Math.abs(Y)<2?2:0);if(m){g.strokeStyle=m===2?d:b;const x=(i+.5)*u+.3-u/2,y=(j+.5)*u+.3-u/2,q=u-.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+q,y+q);g.moveTo(x+q,y);g.lineTo(x,y+q);g.stroke()}}}
-  if(p===4){g.globalAlpha=.42;g.fillStyle=b;for(let i=-4;i<100;i+=20){g.fillRect(i,0,10,100);g.fillRect(0,i,100,10)}g.globalAlpha=.9;g.fillStyle=d;for(let i=10.200;i<100;i+=20){g.fillRect(i,0,1.300,100);g.fillRect(0,i,100,1.300)}g.globalAlpha=1}
+  g.fillStyle=a;g.fillRect(0,0,W,H);g.fillStyle=g.strokeStyle=b;
+  if(p===1)for(let y=0;y<H/13.5;y++)for(let x=-1;x<W/16+1;x++){const X=x*16+(y%2?8:0)+3,Y=y*13.5+4;if((x+y)%2)dot(X,Y,2.3,d);else{for(let k=0;k<5;k++)dot(X+Math.cos(k*1.257-1.57)*3.1,Y+Math.sin(k*1.257-1.57)*3.1,2.1,b);dot(X,Y,1.7,d)}}
+  if(p===2)for(let x=-H,i=0;x<W+10;x+=9,i++){g.strokeStyle=i%2?d:b;g.lineWidth=i%2?1.7:4.6;g.beginPath();g.moveTo(x,H);g.lineTo(x+H,0);g.stroke()}
+  if(p===3){const u=50/24;g.lineWidth=.95;for(let j=0;j<H/u;j++)for(let i=0;i<W/u;i++){const X=i%24-12,Y=j%24-12,m=rose(X,Y,true)||(Math.min(24-Math.abs(X),Math.abs(X))+Math.min(24-Math.abs(Y),Math.abs(Y))===0?0:12-Math.abs(X)+12-Math.abs(Y)<2?2:0);if(m){g.strokeStyle=m===2?d:b;const x=(i+.5)*u+.3-u/2,y=(j+.5)*u+.3-u/2,q=u-.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+q,y+q);g.moveTo(x+q,y);g.lineTo(x,y+q);g.stroke()}}}
+  if(p===4){g.globalAlpha=.42;g.fillStyle=b;for(let i=-4;i<Math.max(W,H);i+=20){g.fillRect(i,0,10,H);g.fillRect(0,i,W,10)}g.globalAlpha=.9;g.fillStyle=d;for(let i=10.200;i<Math.max(W,H);i+=20){g.fillRect(i,0,1.300,H);g.fillRect(0,i,W,1.300)}g.globalAlpha=1}
 }
 function paintTopper(g,{shape,color,pattern:p},clip=true){
   g.save();if(clip)g.clip(new Path2D(SHAPES[shape]));
@@ -581,11 +606,11 @@ const HEART='M50 90C18 66 6 49 6 32 6 17 17 8 29 8 39 8 46 13 50 21 54 13 61 8 7
 /* a folded gold star: each point has a light and a dark side */
 const STAR=Array.from({length:10},(_,i)=>{const r=i%2?.21:.5,a=-Math.PI/2+i*Math.PI/5;return[Math.cos(a)*r,Math.sin(a)*r]});
 function airIcon(i){const n=el('canvas',{width:96,height:96}),g=n.getContext('2d');g.scale(.96,.96);g.lineCap='round';
-  if(!i){g.strokeStyle='#b99a74';g.lineWidth=5;g.beginPath();g.arc(50,50,30,0,7);g.moveTo(29,71);g.lineTo(71,29);g.stroke()}
-  if(i===1||i===2){for(const[x,k,q]of i===1?[[40,.8,0],[62,1,2.2]]:[[24,.8,0],[50,1.1,1.2],[77,.85,2.6]])for(let j=0;j<=70;j++){const u=j/70;g.fillStyle='#94734f';g.beginPath();g.arc(x+Math.sin(u*6.6+q)*(3+u*6),90-u*80*k,Math.max(.3,Math.sin(Math.PI*Math.pow(u,.7))*(i===1?3.6:5.2)),0,7);g.fill()}
+  if(!i){for(const[x,k,q]of[[40,.8,0],[62,1,2.2]])for(let j=0;j<=70;j++){const u=j/70;g.fillStyle='#94734f';g.beginPath();g.arc(x+Math.sin(u*6.6+q)*(3+u*6),90-u*80*k,Math.max(.3,Math.sin(Math.PI*Math.pow(u,.7))*3.6),0,7);g.fill()}
     g.globalCompositeOperation='destination-in';const v=g.createLinearGradient(0,4,0,92);v.addColorStop(0,'rgba(0,0,0,.05)');v.addColorStop(.6,'#000');v.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=v;g.fillRect(0,0,100,100)}
-  if(i===3)for(const[x,y,k]of[[8,36,.46],[50,10,.34],[52,52,.4]]){g.save();g.translate(x,y);g.scale(k,k);const r=g.createRadialGradient(34,30,4,50,50,62);r.addColorStop(0,'#f0808a');r.addColorStop(.35,'#c9313f');r.addColorStop(1,'#851a27');g.fillStyle=r;g.fill(new Path2D(HEART));g.fillStyle='rgba(255,255,255,.65)';g.beginPath();g.ellipse(27,26,10,5.500,-.7,0,7);g.fill();g.restore()}
-  if(i===4)for(const[x,y,k]of[[32,56,50],[66,28,36],[74,74,30]])STAR.forEach((q,j)=>{const z=STAR[(j+1)%10];g.fillStyle=j%2?'#c98a1f':'#f3c75c';g.strokeStyle=g.fillStyle;g.lineWidth=.4;g.beginPath();g.moveTo(x,y);g.lineTo(x+q[0]*k,y+q[1]*k);g.lineTo(x+z[0]*k,y+z[1]*k);g.closePath();g.fill();g.stroke()});
+  if(i===1)for(const[x,y,k]of[[8,36,.46],[50,10,.34],[52,52,.4]]){g.save();g.translate(x,y);g.scale(k,k);const r=g.createRadialGradient(34,30,4,50,50,62);r.addColorStop(0,'#f0808a');r.addColorStop(.35,'#c9313f');r.addColorStop(1,'#851a27');g.fillStyle=r;g.fill(new Path2D(HEART));g.fillStyle='rgba(255,255,255,.65)';g.beginPath();g.ellipse(27,26,10,5.500,-.7,0,7);g.fill();g.restore()}
+  if(i===3){g.fillStyle='#c9822f';g.beginPath();g.ellipse(50,82,40,13,0,0,7);g.fill();g.fillStyle='#fffaf0';g.beginPath();g.ellipse(50,77,31,8,0,0,7);g.fill();g.strokeStyle='#b99a74';g.lineWidth=1.6;for(let j=0;j<17;j++){g.beginPath();g.arc(20+j*37%60,8+j*3.500,2.200+j*7%5*.45,0,7);g.fill();g.stroke()}}
+  if(i===2)for(const[x,y,k]of[[32,56,50],[66,28,36],[74,74,30]])STAR.forEach((q,j)=>{const z=STAR[(j+1)%10];g.fillStyle=j%2?'#c98a1f':'#f3c75c';g.strokeStyle=g.fillStyle;g.lineWidth=.4;g.beginPath();g.moveTo(x,y);g.lineTo(x+q[0]*k,y+q[1]*k);g.lineTo(x+z[0]*k,y+z[1]*k);g.closePath();g.fill();g.stroke()});
   return n}
 function patSwatch(p,c){const n=el('canvas',{width:96,height:96}),g=n.getContext('2d');g.scale(1.9,1.9);pattern(g,p,c);return n}
 
@@ -600,7 +625,7 @@ const flat=(()=>{
   const draw=()=>{if(!spots)return;box.querySelectorAll('canvas').forEach(c=>c.remove());list.forEach((g,i)=>{const c=place(g,i,list.length);if(g.opened)c.style.opacity=.6;if(from!==null&&i>=from)c.className='new';c.onclick=()=>onPick(i,text=>{fx.tap(i);if(text)say(c,text)});box.append(c)});from=null;if(ghost)box.append(place(ghost,list.length,list.length+1,1.35))};
   (async function get(n=0){try{spots=await(await fetch('/still/spots.json')).json();draw()}catch{if(n<8)setTimeout(get,1500*(n+1),n+1)}})();
   img.onerror=()=>setTimeout(()=>{img.src=img.src.split('?')[0]+'?'+Date.now()},4000);
-  return{look(s){cur={kind:s.kind,tan:s.tan,base:s.base};const u=`/still/${s.kind}${s.tan}${s.base}.webp`;if(img.getAttribute('src').split('?')[0]!==u)img.src=u;draw()},gifts(l){list=l;draw()},arrive(){},idle(){},preview(o){ghost=o&&{...o};draw()},
+  return{look(s){cur={kind:s.kind,tan:s.tan,base:s.base};const u=`/still/${s.kind}${s.tan}${s.base}.webp`;if(img.getAttribute('src').split('?')[0]!==u)img.src=u;draw()},gifts(l){list=l;draw()},arrive(){},hello(){const n=Math.min(8,list.length);if(!n)return fx.ready();for(let j=0;j<n;j++)setTimeout(()=>{fx.land(j,.7,0,SCALE[j]);if(j===n-1)fx.settled()},j*150)},idle(){},preview(o){ghost=o&&{...o};draw()},
     async drop(l){ghost=null;list=l;from=l.length-1;draw();fx.land(l.length-1,1.2,.05);await tween(500,()=>{})},lift:async i=>{fx.lift(i)},settle(l){list=l;draw()},party:async()=>{},steam(){},
     async coin(e){const c=el('canvas',{className:'coin',width:512,height:512}),g=c.getContext('2d'),f=[coinFace(e),coinFace(e,true)];$('#stage').append(c);
       await tween(2300,(_,x)=>{const a=(1-x)*(1-x)*31.4,k=Math.cos(a),z=Math.min(1,x*5)*Math.min(1,(1-x)*12);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,512,512);g.translate(256,256);g.scale(z*Math.max(.05,Math.abs(k)),z);g.beginPath();g.arc(0,0,250,0,7);g.clip();g.drawImage(f[k<0?1:0],-256,-256)});c.remove()},
@@ -681,7 +706,17 @@ async function build(T,RoomEnvironment){
       each(x,y,240,(X,Y)=>{const line=(q,o,col,W)=>{q.strokeStyle=col;q.lineWidth=W;q.beginPath();q.moveTo(X+o,Y+o);q.quadraticCurveTo(X+dx/2+k+o,Y+dy/2-k+o,X+dx+o,Y+dy+o);q.stroke()};line(g,0,`rgba(158,82,26,${al})`,w);line(g,w+.6,`rgba(255,250,226,${al})`,w*.8);line(h,0,`rgba(0,0,0,${al*1.9})`,w*1.1);line(h,w+1,`rgba(255,255,255,${al*2.2})`,w)})}
     const m=tex(c),bm=new T.CanvasTexture(b);for(const q of[m,bm]){q.wrapS=q.wrapT=T.RepeatWrapping;q.anisotropy=8}
     return new T.MeshPhysicalMaterial({vertexColors:true,map:m,bumpMap:bm,bumpScale:2.2,roughness:.46,clearcoat:.3,clearcoatRoughness:.35,side:T.DoubleSide})};
-  const rolled=crust(true,1);
+  /* powdered sugar settles on whatever faces up, thicker in some places */
+  const powder={value:0};
+  function dusted(m,key){const was=m.onBeforeCompile;m.onBeforeCompile=(q,x)=>{was.call(m,q,x);q.uniforms.pw=powder;q.vertexShader='varying vec3 vPw;\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPw=position;');
+      q.fragmentShader=`uniform float pw;varying vec3 vPw;
+        float ph(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.);}
+        float pn(vec2 p){p+=60.;vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ph(i),ph(i+vec2(1.,0.)),f.x),mix(ph(i+vec2(0.,1.)),ph(i+1.),f.x),f.y);}
+        `+q.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+        if(pw>.01){float up=abs(dot(normalize(vNormal),normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz))),n=pn(vPw.xz*1.9)*.5+pn(vPw.xz*6.)*.3+pn(vPw.xz*21.)*.2+(pn(vPw.xz*75.)-.5)*.3;
+        float k=smoothstep(.35,.95,up)*smoothstep(.66-.36*pw,.86-.3*pw,n)*min(1.,pw*1.5);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.97,.95,.92),k*.86);roughnessFactor=mix(roughnessFactor,1.,k);}`)};
+    m.customProgramCacheKey=()=>'sugar-'+key;return m}
+  const rolled=dusted(crust(true,1),'roll');
   /* the end of a roll: folded sheets, a little cream showing */
   const cutEnds=[0,1,2].map(v=>{const N=384,C=N/2,[c,g]=cv(N),[b,h]=cv(N),R=i=>hash(i*1.7+v*13,i*.9+v*5);
     const d=g.createRadialGradient(C,C,0,C,C,C);d.addColorStop(0,'#f7e6b4');d.addColorStop(.6,'#f0cf86');d.addColorStop(.86,'#d99a45');d.addColorStop(1,'#a9621f');g.fillStyle=d;g.fillRect(0,0,N,N);h.fillStyle='#777';h.fillRect(0,0,N,N);
@@ -743,7 +778,7 @@ async function build(T,RoomEnvironment){
     const rimAt=(ca,sa)=>Q*(1+(nz(ca*2.4+4,sa*2.4+4)-.5)*.05+(Math.sqrt(Math.abs(Math.sin((Math.atan2(sa,ca)*5+(nz(ca*4+50,sa*4+50)-.5)*5))))-.7)*.03),drop=q=>Math.sqrt(Math.max(0,1-Math.pow(q,9))),over=q=>.42*(1-drop(q)),yAt=(x,z,q)=>.25+at(x,z)*(.3+.7*drop(q))+.2*drop(q);
     for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){const a=(i%N)/N*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),q=1-Math.pow(1-j/M,1.7),r=rimAt(ca,sa)*q,rt=r+over(q),x=ca*r,z=sa*r;pos.push(x,yAt(ca*rt,sa*rt,q),z);uv.push((ca*rt/E+1)/2,(1-sa*rt/E)/2)}
     for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;idx.push(a,a+1,b,b,a+1,b+1)}
-    skin(kinds[2],pos,uv,idx,[],filo(data(c),data(bc),7));
+    skin(kinds[2],pos,uv,idx,[],dusted(filo(data(c),data(bc),7),'filo'));
     /* the side: thin sheets lying on one another */
     const leaf=(ca,sa,d)=>Math.sqrt(Math.abs(Math.sin((d*4.5+(nz(ca*4+9,sa*4+9)-.5)*3.4+(nz(ca*11+9,sa*11+d*3+9)-.5)*1.5)*Math.PI)));
     for(let j=0;j<=W;j++)for(let i=0;i<=N;i++){const a=(i%N)/N*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),d=j/W,r=rimAt(ca,sa),o=r*(1+Math.sin(Math.min(1,d*1.15)*Math.PI)*.008)+(leaf(ca,sa,d)-.6)*.05*Math.min(1,d*6);pos2.push(ca*o,yAt(ca*(r+.42),sa*(r+.42),1)*(1-d),sa*o);uv2.push(i/N,1-d)}
@@ -791,8 +826,8 @@ async function build(T,RoomEnvironment){
   function seat(o,i,n){const p=slot(cur.kind,i);o.position.set(p.x,p.y-.04,p.z);o.userData.y=p.y-.04;o.userData.s=sizeFor(n);o.scale.setScalar(o.userData.s*(o.userData.opened?.78:1));o.userData.yaw=(hash(i,3)-.5)*.5}
   function gifts(list){tops.forEach(o=>food.remove(o));tops=list.map((g,i)=>{const o=topper(g);Object.assign(o.userData,{i,opened:g.opened,a:0,av:0,h:0,hv:0});food.add(o);seat(o,i,list.length);return o});arm=null}
   /* fortunes come down one after another, each with its own note */
-  function arrive(from=0){if(calm)return;tops.slice(from).forEach((o,j,all)=>{const u=o.userData,me=u.fall={},wait=j*Math.min(110,1500/all.length);u.held=true;o.visible=false;
-    setTimeout(async()=>{if(u.fall!==me)return;o.visible=true;await tween(420,k=>{if(u.fall===me)o.position.y=u.y+(1-k)*2.4},x=>x*x);if(u.fall!==me)return;u.fall=null;u.held=false;u.av=rnd(-3,3);fx.land(u.i,all.length>12?.55:.8);if(j<6)burst(3,o.getWorldPosition(new T.Vector3()),.25,.8);sqv+=.6},wait)})}
+  function arrive(from=0){if(calm)return;tops.slice(from).forEach((o,j,all)=>{const u=o.userData,me=u.fall={},wait=j*Math.min(190,1700/all.length);u.held=true;o.visible=false;
+    setTimeout(async()=>{if(u.fall!==me)return;o.visible=true;await tween(420,k=>{if(u.fall===me)o.position.y=u.y+(1-k)*2.4},x=>x*x);if(u.fall!==me)return;u.fall=null;u.held=false;u.av=rnd(-3,3);fx.land(u.i,all.length>12?.55:.8,0,SCALE[j%8]);if(ac?.state==='running')greeted=true;if(j===all.length-1)fx.settled();if(j<6)burst(3,o.getWorldPosition(new T.Vector3()),.25,.8);sqv+=.6},wait)})}
   const free=o=>{o.userData.fall=null;o.userData.held=true;o.visible=true};
   const reseat=()=>{tops.forEach((o,i)=>seat(o,i,tops.length));if(ghost){const s=ghost.userData;seat(ghost,tops.length,tops.length+1);s.s*=1.35}};
   function look(s){
@@ -806,12 +841,11 @@ async function build(T,RoomEnvironment){
   const fg=new T.PlaneGeometry(.1,.07),flakes=[];
   function burst(n,at,spread,up,cols=['#eda02c','#ffd67a','#c9781d']){for(let i=0;i<n;i++){const m=new T.Mesh(fg,new T.MeshStandardMaterial({color:cols[i%cols.length],side:T.DoubleSide,roughness:.6}));m.position.set(at.x+(Math.random()-.5)*spread,at.y+(up<0?Math.random()*4:0),at.z+(Math.random()-.5)*spread);m.userData={v:new T.Vector3((Math.random()-.5)*2,up>0?1+Math.random()*up:-.3,(Math.random()-.5)*2),r:Math.random()*8,life:up<0?4:1.8};sc.add(m);flakes.push(m)}}
   const puff=(()=>{const[c,g]=cv(128),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,.62)');r.addColorStop(.45,'rgba(255,255,255,.3)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return tex(c)})();
-  const AIR=[null,{wisps:4,w:1.8,h:2.7,o:.8},{wisps:7,w:2.8,h:3.2,o:1},{charm:0,n:12},{charm:1,n:14}];
   /* steam: sheets facing the viewer; slow noise bends a rising column, tears it into veils and thins it out */
   const fog=(()=>{const N=128,[c,g]=cv(N),d=g.createImageData(N,N),oct=(x,y,k,z)=>{x*=k/N;y*=k/N;const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v),h=(p,q)=>hash((i+p)%k+z*31,(j+q)%k+z*17+k);return(h(0,0)*(1-a)+h(1,0)*a)*(1-b)+(h(0,1)*(1-a)+h(1,1)*a)*b};
     for(let y=0;y<N;y++)for(let x=0;x<N;x++){const n=(y*N+x)*4;for(let z=0;z<3;z++){const f=oct(x,y,4,z)*.5+oct(x,y,8,z+3)*.27+oct(x,y,16,z+6)*.15+oct(x,y,32,z+9)*.08;d.data[n+z]=255*Math.max(0,Math.min(1,(f-.5)*1.9+.5))}d.data[n+3]=255}
     g.putImageData(d,0,0);const x=new T.CanvasTexture(c);x.wrapS=x.wrapT=T.RepeatWrapping;return x})();
-  const wisps=Array.from({length:7},(_,i)=>{const m=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{map:{value:fog},t:{value:0},o:{value:0},s:{value:i*.37+.1}},
+  const wisps=Array.from({length:4},(_,i)=>{const m=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{map:{value:fog},t:{value:0},o:{value:0},s:{value:i*.37+.1}},
     vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`uniform sampler2D map;uniform float t,o,s;varying vec2 v;
       void main(){float y=v.y,x=v.x-.5,k=t*.055;
@@ -833,14 +867,21 @@ async function build(T,RoomEnvironment){
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g})();
   const starG=(()=>{const pos=[];STAR.forEach((a,i)=>{const b=STAR[(i+1)%10];pos.push(0,0,.13,b[0],-b[1],0,a[0],-a[1],0,0,0,-.13,a[0],-a[1],0,b[0],-b[1],0)});const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g})();
   const lit={envMap:sc.environment,side:T.DoubleSide},charmM=[[['#b81f30',.16],['#d64a5c',.2]].map(([color,roughness])=>new T.MeshPhysicalMaterial({...lit,envMapIntensity:.8,color,roughness,clearcoat:1,clearcoatRoughness:.08})),[['#e9a92f',.24],['#f6cf74',.3]].map(([color,roughness])=>new T.MeshStandardMaterial({...lit,envMapIntensity:1.5,color,metalness:.92,roughness}))];
-  const charms=Array.from({length:14},(_,i)=>{const m=new T.Mesh(heartG,charmM[0][0]);m.castShadow=true;m.userData={p:(i+hash(i,2)*.6)/14,x:(hash(i,5)-.5)*4.4,z:(hash(i,8)-.5)*3.4,k:.24+Math.pow(hash(i,11),1.6)*.26,w:.5+hash(i,14)*.9,a:hash(i,17)*6.3};m.visible=false;sc.add(m);return m});
+  const charms=Array.from({length:24},(_,i)=>{const star=i>11,m=new T.Mesh(star?starG:heartG,charmM[+star][i%2]);m.castShadow=true;m.userData={star,p:(i%12+hash(i,2)*.6)/12,x:(hash(i,5)-.5)*4.4,z:(hash(i,8)-.5)*3.4,k:.24+Math.pow(hash(i,11),1.6)*.26,w:.5+hash(i,14)*.9,a:hash(i,17)*6.3};m.visible=false;sc.add(m);return m});
+  /* powdered sugar sifted from above */
+  const sugar=(()=>{const n=560,a=new Float32Array(n*4);for(let i=0;i<n;i++){const q=hash(i,31)*6.283,w=Math.sqrt(hash(i,37))*2.75;a.set([Math.cos(q)*w,Math.sin(q)*w,hash(i,41),hash(i,43)],i*4)}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(n*3),3));g.setAttribute('a',new T.Float32BufferAttribute(a,4));
+    const m=new T.Points(g,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},h:{value:600}},
+      vertexShader:'attribute vec4 a;uniform float t,h;varying float o;void main(){float k=fract(a.z-t*(.09+.07*a.w));vec3 p=vec3(a.x+sin(t*.7+a.z*40.)*.13,.62+k*2.9,a.y+cos(t*.5+a.z*31.)*.1);o=smoothstep(0.,.1,k)*(1.-smoothstep(.7,1.,k))*(.55+.45*a.w);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);gl_PointSize=h*(.0045+.0065*a.w*a.w);}',
+      fragmentShader:'varying float o;void main(){float r=length(gl_PointCoord-.5)*2.;float d=1.-smoothstep(.45,1.,r);gl_FragColor=vec4(mix(vec3(.78,.68,.56),vec3(1.,.995,.98),smoothstep(1.,.62,r)),d*o);}'}));
+    m.frustumCulled=false;m.visible=false;m.renderOrder=6;sc.add(m);return m})();
   const upV=new T.Vector3();
-  let air=null;
-  function breathe(v){const a=AIR[v]||null;if(a===air)return;air=a;wisps.forEach((m,i)=>m.visible=!!a&&i<(a.wisps||0));charms.forEach((m,i)=>{m.visible=!!a&&i<(a.n||0);if(m.visible){m.geometry=a.charm?starG:heartG;m.material=charmM[a.charm][i%2]}})}
+  let air=0;
+  function breathe(v){const m=layers(v);if(m===air)return;air=m;const n=(m&6)===6?8:12;wisps.forEach(o=>o.visible=!!(m&1));charms.forEach((o,i)=>o.visible=!!(m&(o.userData.star?4:2))&&i%12<n);sugar.visible=!!(m&8)}
 
   const pose={e:.8};
   function frame(w,h){cam.aspect=w/h;const a=Math.tan(cam.fov*Math.PI/360),e=pose.e,d=Math.max(4.2/a,4.7/(a*cam.aspect))*(1+Math.max(0,e-.8)*.55);cam.position.set(0,Math.sin(e)*d,Math.cos(e)*d);cam.lookAt(0,.42,0);cam.updateProjectionMatrix()}
-  function resize(){const w=host.clientWidth,h=host.clientHeight;if(w&&h){R.setSize(w,h,false);frame(w,h)}}
+  function resize(){const w=host.clientWidth,h=host.clientHeight;if(w&&h){R.setSize(w,h,false);frame(w,h);sugar.material.uniforms.h.value=R.domElement.height}}
   new ResizeObserver(resize).observe(host);resize();
 
   /* ---- touch: spin the platter, press the crust, tap a fortune ---- */
@@ -853,9 +894,9 @@ async function build(T,RoomEnvironment){
   function say(o,text){tipOn=o;tip.textContent=text;tip.classList.add('on');tipEnd=performance.now()+2400}
   function poke(o,k=1){const u=o.userData;u.av+=(Math.random()<.5?-1:1)*9*k;u.hv=2.4*k}
   /* the crust gives way, flakes jump, and nearby fortunes hop */
-  function press(at){const L=food.worldToLocal(at.clone());sqv+=3.6;burst(calm?4:24,at,.45,2.6);puffAt(at);fx.crunch(1);buzz(14);
+  function press(at){const L=food.worldToLocal(at.clone());sqv+=3.6;burst(calm?4:24,at,.45,2.6);if(air&8&&!calm)burst(16,at,.5,1.8,['#fffdf8','#fbf5ea']);puffAt(at);fx.crunch(1);buzz(14);
     for(const o of tops)if(!o.userData.held){const d=Math.hypot(o.position.x-L.x,o.position.z-L.z);if(d<2.4)setTimeout(()=>{const u=o.userData;u.hv+=4*(1-d/2.4);u.av+=(o.position.x>L.x?-1:1)*10*(1-d/2.4)},d*70)}}
-  const clouds=[];function puffAt(at){if(calm||!air||!air.wisps)return;for(let i=0;i<3;i++){const s=new T.Sprite(new T.SpriteMaterial({map:puff,transparent:true,opacity:0,depthWrite:false}));s.position.copy(at);s.userData={t:-i*.12,x:rnd(-.3,.3)};sc.add(s);clouds.push(s)}}
+  const clouds=[];function puffAt(at){if(calm||!(air&1))return;for(let i=0;i<3;i++){const s=new T.Sprite(new T.SpriteMaterial({map:puff,transparent:true,opacity:0,depthWrite:false}));s.position.copy(at);s.userData={t:-i*.12,x:rnd(-.3,.3)};sc.add(s);clouds.push(s)}}
   host.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;px=e.clientX;py=e.clientY;moved=0;vel=0;aim=null;seen=performance.now();host.setPointerCapture(e.pointerId)});
   host.addEventListener('pointermove',e=>{
     if(px===null){if(e.pointerType==='mouse'){const o=under(e);if(o!==over){over=o;host.classList.toggle('hit',!!o);if(o&&!o.userData.held)o.userData.av+=3}}return}
@@ -892,11 +933,14 @@ async function build(T,RoomEnvironment){
     for(let i=clouds.length;i--;){const s=clouds[i],u=s.userData;u.t+=dt;const q=u.t/1.3;if(q>=1){sc.remove(s);s.material.dispose();clouds.splice(i,1)}else if(q>0){s.position.y+=dt*1.1;s.position.x+=u.x*dt;s.scale.setScalar(.35+q*1.3);s.material.opacity=Math.sin(q*Math.PI)*.5}}
     if(tipOn){if(now>tipEnd||!tops.includes(tipOn)){tipOn=null;tip.classList.remove('on')}else{const v=tipOn.localToWorld(new T.Vector3(0,1.05,0)).project(cam),w=host.clientWidth,x=Math.max(tip.offsetWidth/2+8,Math.min(w-tip.offsetWidth/2-8,(v.x+1)/2*w)),y=Math.max(tip.offsetHeight+4,(1-v.y)/2*host.clientHeight);tip.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`}}
     for(let i=flakes.length;i--;){const m=flakes[i],u=m.userData;u.life-=dt;u.v.y-=(u.life>2?.6:3)*dt;m.position.addScaledVector(u.v,dt);if(m.position.y<.03){m.position.y=.03;u.v.set(0,0,0)}else{m.rotation.x+=u.r*dt;m.rotation.z+=u.r*dt*.7}m.scale.setScalar(Math.max(.001,Math.min(1,u.life*2)));if(u.life<=0){sc.remove(m);m.material.dispose();flakes.splice(i,1)}}
-    if(air&&air.wisps){upV.set(0,1,0).applyQuaternion(cam.quaternion);for(let i=0;i<air.wisps;i++){const m=wisps[i],u=m.userData,q=m.material.uniforms,h=air.h*u.k;m.scale.set(air.w*u.k,h,1);m.quaternion.copy(cam.quaternion);m.position.set(u.x,.6,u.z).addScaledVector(upV,h*.45);q.t.value=calm?i*9:now*.001+i*17;q.o.value=air.o*(calm?.8:.72+.28*Math.sin(now*.0005+i*2.1))}}
-    if(air&&air.n)for(let i=0;i<air.n;i++){const m=charms[i],u=m.userData;u.p=(u.p+dt*(calm?.012:.075))%1;m.position.set(u.x*(1+u.p*.12)+Math.sin(u.p*6+u.a)*.2,.75+u.p*2.7,u.z);m.scale.setScalar(Math.max(.001,u.k*(air.charm?1.25:1)*Math.min(1,u.p*7,(1-u.p)*5)));const g=now*.001*u.w+u.a;m.rotation.set(-.25+Math.sin(g*.7)*.2,Math.sin(g)*(air.charm?.95:.75),Math.sin(g*.8+1)*.22)}
+    if(air&1){upV.set(0,1,0).applyQuaternion(cam.quaternion);wisps.forEach((m,i)=>{const u=m.userData,q=m.material.uniforms,h=2.7*u.k;m.scale.set(1.8*u.k,h,1);m.quaternion.copy(cam.quaternion);m.position.set(u.x,.6,u.z).addScaledVector(upV,h*.45);q.t.value=calm?i*9:now*.001+i*17;q.o.value=.8*(calm?.8:.72+.28*Math.sin(now*.0005+i*2.1))})}
+    if(air&6)for(const m of charms){if(!m.visible)continue;const u=m.userData;u.p=(u.p+dt*(calm?.012:.075))%1;m.position.set(u.x*(1+u.p*.12)+Math.sin(u.p*6+u.a)*.2,.75+u.p*2.7,u.z);m.scale.setScalar(Math.max(.001,u.k*(u.star?1.25:1)*Math.min(1,u.p*7,(1-u.p)*5)));const g=now*.001*u.w+u.a;m.rotation.set(-.25+Math.sin(g*.7)*.2,Math.sin(g)*(u.star?.95:.75),Math.sin(g*.8+1)*.22)}
+    if(air&8)sugar.material.uniforms.t.value=calm?3:now*.001;
+    const coat=air&8?1:0;powder.value=calm?coat:powder.value+(coat-powder.value)*(1-Math.exp(-dt*1.1));
     R.render(sc,cam)});
 
-  return{ready:true,look,gifts,arrive,preview,steam:breathe,
+  function hello(){const l=tops.filter(o=>!o.userData.held).slice(0,8);if(!l.length)return fx.ready();l.forEach((o,j)=>setTimeout(()=>{const u=o.userData;fx.land(u.i,.7,0,SCALE[j]);if(!u.held&&!calm){u.hv=4.2;u.av+=j%2?5:-5}if(j===l.length-1)fx.settled()},j*150))}
+  return{ready:true,look,gifts,arrive,preview,steam:breathe,hello,
     /* still while someone is composing, so the new fortune stays in front */
     idle(v){auto=v;if(!v){aim=0;vel=0;tiltTo=.8}},
     async drop(list){const o=ghost;if(!o)return gifts(list);o.userData.held=true;const y=o.position.y,s=o.userData.s,to=sizeFor(list.length);
@@ -915,7 +959,9 @@ async function build(T,RoomEnvironment){
         const y=Math.min(1,x/.82);m.quaternion.copy(cam.quaternion).multiply(lean).multiply(q.setFromAxisAngle(Y,(1-y)*(1-y)*Math.PI*12+b*b*9))});
       sc.remove(m);if(!found&&o)burst(20,far,.3,1.8,['#f6cf74','#fff3c9','#e9a92f'])},
     async party(){burst(130,new T.Vector3(0,3,0),8,-1,['#eda02c','#ffd67a','#a3262e','#fbf3e2']);tops.forEach(o=>{free(o);o.rotation.z=0});const b=tops.map(o=>o.userData.y);await tween(1300,(_,x)=>tops.forEach((o,i)=>{const p=Math.min(1,Math.max(0,x*1.8-i/Math.max(1,tops.length)*.8));o.position.y=b[i]+Math.sin(p*Math.PI)*.7}));tops.forEach(o=>o.userData.held=false)},
-    shot(){R.render(sc,cam);return R.domElement},
+    /* a portrait of the banica, the whole board in view and its handle at the back */
+    shot(w=1080,h=800){const rot=world.rotation.y,e=pose.e;world.rotation.y=spins()?.6:0;tops.forEach(o=>o.rotation.y=-world.rotation.y+o.userData.yaw);pose.e=.82;R.setPixelRatio(1);R.setSize(w,h,false);cam.zoom=1.04;frame(w,h);sugar.material.uniforms.h.value=h;R.render(sc,cam);
+      const[c,g]=[el('canvas',{width:w,height:h})].flatMap(c=>[c,c.getContext('2d')]);g.drawImage(R.domElement,0,0);world.rotation.y=rot;pose.e=e;cam.zoom=1;R.setPixelRatio(Math.min(devicePixelRatio,2));resize();return c},
     async bake(send){const W=1000,H=821,blob=(q=.8)=>new Promise(r=>R.domElement.toBlob(r,'image/webp',q)),v=new T.Vector3(),u=new T.Vector3(),spots=[];R.setAnimationLoop(null);tops.forEach(o=>food.remove(o));tops=[];world.rotation.y=0;pose.e=.8;R.setPixelRatio(1);
       const at=(k,b)=>{kinds.forEach((q,i)=>q.visible=i===k);bases.forEach((q,i)=>q.visible=i===b);food.scale.setScalar(1);food.position.y=floorOf[Math.max(0,b)]};
       R.setSize(W,H,false);cam.zoom=.86;frame(W,H);
@@ -923,10 +969,10 @@ async function build(T,RoomEnvironment){
         food.updateWorldMatrix(true,true);spots[b].push(Array.from({length:61},(_,i)=>{const p=slot(k,i);v.set(p.x,p.y+.12,p.z);food.localToWorld(v);u.copy(v).add(new T.Vector3(1,0,0));v.project(cam);u.project(cam);return[(v.x+1)/2,(1-v.y)/2,(u.x-v.x)/2].map(n=>+n.toFixed(4))}))}}
       tint(1,1,0);cam.zoom=1;floor.visible=false;R.setSize(320,240,false);frame(320,240);for(let i=0;i<3;i++){at(i,-1);R.render(sc,cam);await send(`kind${i}.webp`,await blob());at(-1,i);R.render(sc,cam);await send(`base${i}.webp`,await blob())}
       await send('spots.json',new Blob([JSON.stringify(spots)]));return'done'},
-    thumbs(){const extra=[...wisps,...charms],mist=extra.map(o=>o.visible);extra.forEach(o=>o.visible=false);const keep={...cur},g=tops,h=ghost;tops.forEach(o=>o.visible=false);if(ghost)ghost.visible=false;const rot=world.rotation.y;world.rotation.y=0;pose.e=.8;R.setPixelRatio(1);R.setSize(320,240,false);frame(320,240);
+    thumbs(){const pw=powder.value;powder.value=0;const extra=[...wisps,...charms,sugar],mist=extra.map(o=>o.visible);extra.forEach(o=>o.visible=false);const keep={...cur},g=tops,h=ghost;tops.forEach(o=>o.visible=false);if(ghost)ghost.visible=false;const rot=world.rotation.y;world.rotation.y=0;pose.e=.8;R.setPixelRatio(1);R.setSize(320,240,false);frame(320,240);
       const snap=(k,b)=>{kinds.forEach((q,i)=>q.visible=i===k);bases.forEach((q,i)=>q.visible=i===b);floor.visible=false;R.render(sc,cam);return R.domElement.toDataURL()};
       const out={kinds:[0,1,2].map(k=>snap(k,-1)),bases:[0,1,2].map(b=>snap(-1,b))};
-      extra.forEach((o,i)=>o.visible=mist[i]);floor.visible=true;g.forEach(o=>o.visible=true);if(h)h.visible=true;kinds.forEach((q,i)=>q.visible=i===keep.kind);bases.forEach((q,i)=>q.visible=i===keep.base);world.rotation.y=rot;R.setPixelRatio(Math.min(devicePixelRatio,2));resize();return out}
+      powder.value=pw;extra.forEach((o,i)=>o.visible=mist[i]);floor.visible=true;g.forEach(o=>o.visible=true);if(h)h.visible=true;kinds.forEach((q,i)=>q.visible=i===keep.kind);bases.forEach((q,i)=>q.visible=i===keep.base);world.rotation.y=rot;R.setPixelRatio(Math.min(devicePixelRatio,2));resize();return out}
   };
 }
 
@@ -963,7 +1009,7 @@ const V={
     return[hero(),lead(),el('form',{noValidate:true,on:{submit(e){e.preventDefault();const v=n.value.trim();if(!v){err.textContent=t.needName;n.focus();return}
       S={...fresh(),lang,name:v,made:Date.now(),year:new Date().getFullYear()+1,code:Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b%31]).join('')};save();firstTime=true;go('custom')}}},
       el('div',{className:'field ask'},el('label',{htmlFor:'name',textContent:t.name}),n,err),el('div',{},el('button',{className:'primary',textContent:t.make}))),
-      el('div',{className:'row'},...have.map(m=>btn(have.length>1&&m.name?t.ownH(m.name):t.mine,()=>visit(m.slug),'link')),btn(have.length?t.haveOther:t.have,openByCode,'link'),DEMO&&el('br'),DEMO&&btn(t.donate,donate,'link'))];
+      el('div',{className:'row'},...have.map(m=>btn(have.length>1&&m.name?t.ownH(m.name):t.mine,()=>visit(m.slug),'link')),have.length?btn(t.haveOther,openByCode,'link'):el('button',{type:'button',className:'havecode',on:{click:openByCode}},mark('key'),el('span',{},t.have[0]+' ',el('b',{textContent:t.have[1]}))),DEMO&&el('br'),DEMO&&btn(t.donate,donate,'link')),credit()];
   },
   custom(){
     const set=k=>v=>{S[k]=v;fx.pick(+v||0);save();scene.look(S)},err=el('p',{className:'error',role:'alert'});
@@ -976,7 +1022,7 @@ const V={
     return[H(t.custH),group(t.kind,choices('kind','pics',pics('kinds',t.kinds),S.kind,set('kind'))),
       group(t.tan,choices('tan','tans',t.tans.map((l,i)=>({label:l,node:swatch(`radial-gradient(circle at 40% 35%,${TANS[i].join(',')})`)})),S.tan,set('tan'))),
       group(t.base,choices('base','pics',pics('bases',t.bases),S.base,set('base'))),
-      group(t.steam,choices('steam','airs',t.steams.map((l,i)=>({label:l,node:airIcon(i)})),S.steam||0,v=>{set('steam')(v);scene.steam(v)})),
+      group(t.steam,el('div',{className:'opts airs'},t.steams.map((l,i)=>el('label',{},el('input',{type:'checkbox',checked:!!(layers(S.steam)>>i&1),on:{change(e){const m=layers(S.steam)&~(1<<i)|(e.target.checked?1<<i:0);S.steam=m?8+m:0;fx.pick(i);save();scene.steam(S.steam)}}}),el('span',{},airIcon(i),l))))),
       err,el('div',{},done)];
   },
   owner(){
@@ -1002,23 +1048,23 @@ const V={
   },
   message(){
     const err=el('p',{className:'error',role:'alert'}),c=el('span',{className:'count'}),go2=el('button',{className:'primary'});
-    const m=el('textarea',{id:'wish',maxLength:160,placeholder:t.msgEx,value:draft.text,on:{input(){draft.text=m.value;cnt()}}}),cnt=()=>c.textContent=`${m.value.length} / 160`;cnt();
+    const m=el('textarea',{id:'wish',maxLength:4000,placeholder:t.msgEx,value:draft.text,on:{input(){draft.text=m.value;cnt()}}}),many=()=>m.value.trim().split(/\s+/).filter(Boolean).length,cnt=()=>{const k=many();c.textContent=t.words(k);c.classList.toggle('over',k>400);if(k<=400&&err.textContent===t.tooLong)err.textContent='';m.style.height='';m.style.height=Math.max(132,Math.min(m.scrollHeight,innerHeight*.42))+'px'};cnt();requestAnimationFrame(cnt);
     const w=el('input',{type:'text',id:'who',maxLength:24,value:draft.from,autocomplete:'given-name',on:{input(){draft.from=w.value}}});
     const note=P(t.coinNote,'soft small'),lab=()=>{go2.textContent=draft.coin?t.pay:t.put;note.hidden=!draft.coin};lab();
     return[H(t.g2(S.name)),el('form',{noValidate:true,on:{submit(e){e.preventDefault();if(busy)return;
-        if(!m.value.trim()){err.textContent=t.needMsg;m.focus();return}if(!w.value.trim()){err.textContent=t.needSign;w.focus();return}
+        if(!m.value.trim()){err.textContent=t.needMsg;m.focus();return}if(many()>400){err.textContent=t.tooLong;m.focus();return}
         draft.coin?pay(draft.coin,()=>put(err,go2)):put(err,go2)}}},
       el('div',{className:'field'},el('label',{htmlFor:'wish',textContent:t.msg}),m,c),el('div',{className:'field'},el('label',{htmlFor:'who',textContent:t.sign}),w),
       (DEMO||S.coins)&&group(t.coin,choices('coin','coins',[{value:0,label:t.noCoin},{value:1,node:coin(1),label:'1 €'},{value:2,node:coin(2),label:'2 €'}],draft.coin,v=>{draft.coin=v;fx.pick(v*2);scene.preview(draft);lab()})),note,err,
       el('div',{className:'row'},go2,btn(t.back,()=>busy||go('shape'),'link')))];
   },
-  thanks:()=>[H(t.thH),P(t.thP(S.name)),S.gifts.at(-1)?.coin&&P(t.coinIn(S.gifts.at(-1).coin)),el('div',{className:'row'},btn(t.own,makeOwn),btn(t.another,()=>{if(busy)return;draft=newDraft();go('shape')},'link')),
+  thanks:()=>[H(t.thH),P((S.gifts.at(-1)?.from===''?t.thA:t.thP)(S.name)),S.gifts.at(-1)?.coin&&P(t.coinIn(S.gifts.at(-1).coin)),el('div',{className:'row'},btn(t.own,makeOwn),btn(t.another,()=>{if(busy)return;draft=newDraft();go('shape')},'link')),
     el('div',{className:'row'},S.mine&&btn(t.del,takeBack,'link')),banner()],
   open(){
     if(S.gifts.some(g=>g.coin))mint();
     const n=waiting().length;if(!S.gifts.length)return[H(t.opH(year())),P(t.noneGot)];
     if(n)return[H(t.opH(year())),P(t.opP(n)),el('div',{},btn(t.openNext,()=>openGift(S.gifts.indexOf(waiting()[0]))))];
-    const ul=el('ul',{className:'all'}),fill=q=>{const L=S.gifts.filter(g=>g.from.toLowerCase().includes(q.trim().toLowerCase()));ul.replaceChildren(...(L.length?L.map(g=>el('li',{},el('button',{type:'button',on:{click:()=>openGift(S.gifts.indexOf(g))}},art(g,96),el('div',{},el('b',{textContent:g.from+(g.coin?`, ${g.coin} €`:'')}),el('span',{className:'soft',textContent:g.text}))))):[el('li',{textContent:t.none})]))};fill('');
+    const ul=el('ul',{className:'all'}),fill=q=>{const L=S.gifts.filter(g=>(g.from||t.anon).toLowerCase().includes(q.trim().toLowerCase()));ul.replaceChildren(...(L.length?L.map(g=>el('li',{},el('button',{type:'button',on:{click:()=>openGift(S.gifts.indexOf(g))}},art(g,96),el('div',{},el('b',{textContent:(g.from||t.anon)+(g.coin?`, ${g.coin} €`:'')}),el('span',{className:'soft',textContent:g.text}))))):[el('li',{textContent:t.none})]))};fill('');
     const s=el('input',{type:'search',placeholder:t.search,on:{input:()=>fill(s.value)}});s.setAttribute('aria-label',t.search);
     return[H(t.opH(year())),P(t.endP),S.gifts.length>5?s:null,ul,banner()];
   }
@@ -1045,7 +1091,7 @@ async function landed(g){
 async function openGift(i){
   if(busy)return;busy=true;const g=S.gifts[i];await scene.lift(i);const isNew=!g.opened;g.opened=true;save();if(!DEMO&&isNew)api('POST',`/${S.slug}/gifts/${g.n}/open`,null,S.code).catch(()=>{});if(g.coin&&isNew){fx.coin();confetti();buzz([20,60,30]);await scene.coin(g.coin,i)}fx.paper();
   const d=$('#letter'),more=waiting().length;let next=false;
-  d.replaceChildren(el('div',{className:'sheetpaper'},art(g,260),el('p',{className:'msg',id:'msg',textContent:g.text}),el('p',{className:'from',textContent:t.by(g.from)}),
+  d.replaceChildren(el('div',{className:'sheetpaper'},art(g,260),el('p',{className:g.text.length>220?'msg long':'msg',id:'msg',textContent:g.text}),el('p',{className:'from',textContent:t.by(g.from)}),
     g.coin?el('div',{className:'won'},coin(g.coin,true),t.won(g.coin)):null,
     el('div',{className:'row',style:'justify-content:center'},more?btn(t.nextOne,()=>{next=true;d.close()}):btn(t.toB,()=>d.close()),more?btn(t.toB,()=>d.close(),'link'):null,btn(t.shareK,()=>pictureSheet(t.myK(year()),g),'link'))));
   d.onclose=()=>{scene.settle(S.gifts);busy=false;go('open',true);if(next)openGift(S.gifts.indexOf(waiting()[0]))};d.showModal();d.scrollTop=0;
@@ -1053,7 +1099,7 @@ async function openGift(i){
 onPick=(i,answer)=>{
   if(view==='open')return openGift(i);if(busy)return;
   if(view==='home'&&!S.name||view==='loading'||view==='failed'){const e=t.ex[i];return answer(e&&`${e[1]}\n${t.by(e[0])}`)}
-  answer(S.mine&&(S.gifts[i].id===S.mine||view==='thanks'&&i===S.gifts.length-1)?t.tipMine:S.open?'':(view==='owner'||view==='custom')&&S.gifts[i].from?t.by(S.gifts[i].from):t.tipLock);
+  answer(S.mine&&(S.gifts[i].id===S.mine||view==='thanks'&&i===S.gifts.length-1)?t.tipMine:S.open?'':(view==='owner'||view==='custom')&&S.gifts[i].from!=null?t.by(S.gifts[i].from):t.tipLock);
 };
 async function celebrate(){busy=true;fx.midnight();buzz([30,60,30,60,60]);await scene.party();busy=false;bar()}
 async function midnight(){
@@ -1076,19 +1122,29 @@ const APPS={
   tg:['Telegram','#2a9fd8','<path d="M12 26l28-11-5 23-8-6-4 4-1-7 12-10-15 9z"/>'],
   fb:['Facebook','#1569d6','<path d="M28 41V27h5l1-5h-6v-3c0-2 1-3 3-3h3v-5h-4c-5 0-7 3-7 7v4h-4v5h4v14z" fill="#fff" stroke="none"/>'],
   more:[null,'#7a5636','<circle cx="17" cy="26" r="1.800"/><circle cx="26" cy="26" r="1.800"/><circle cx="35" cy="26" r="1.800"/>']};
-/* links open the app with the message ready; the person still chooses who gets it */
+/* Each app opens where you choose who gets the message. A phone gets the app's own address, a computer the web one.
+   Instagram has no such address, so it gets the picture through the phone's share window; so does Facebook, whose app ignores links to share */
 function appRow(words,url,insta){
-  const all=encodeURIComponent(words+(url?' '+url:'')),u=encodeURIComponent(url||location.origin),touch=matchMedia('(pointer:coarse)').matches;
+  const text=words+(url?' '+url:''),all=encodeURIComponent(text),u=encodeURIComponent(url||location.origin),w=encodeURIComponent(words),touch=matchMedia('(pointer:coarse)').matches,said=el('p',{className:'said',role:'status'});
   const face=k=>{const x=el('span');x.innerHTML=`<svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${APPS[k][2]}</svg>`;const v=x.firstChild;v.style.setProperty('--a',APPS[k][1]);return v};
-  const said=el('p',{className:'said',role:'status'}),
-    /* a page cannot see whether an app opened, so the link is copied too and the line below says so */
-    go=(k,href)=>el('a',{href,rel:'noopener noreferrer',...(href.startsWith('https')&&{target:'_blank'}),on:{click(){if(url)navigator.clipboard?.writeText(k==='ig'||k==='fb'||k==='ms'?url:words+' '+url).then(()=>said.textContent=k==='ig'?t.igSent:t.appSent(APPS[k][0])).catch(()=>{})}}},face(k),APPS[k][0]),act=(k,f,l)=>el('button',{type:'button',on:{click:f}},face(k),l||APPS[k][0]);
-  const apps=[insta?act('ig',insta):url&&go('ig','https://www.instagram.com/direct/inbox/'),go('viber','viber://forward?text='+all),go('wa','https://wa.me/?text='+all),url&&touch&&go('ms','fb-messenger://share?link='+u),go('tg',`https://t.me/share/url?url=${u}&text=${encodeURIComponent(words)}`),url&&go('fb','https://www.facebook.com/sharer/sharer.php?u='+u),
-    navigator.share&&act('more',()=>navigator.share(url?{text:words,url}:{text:words}).catch(()=>{}),t.more)].filter(Boolean),n=apps.length,box=el('div',{className:'apps'},...apps);box.style.setProperty('--n',n>5?Math.ceil(n/2):n);
+  /* a page cannot see whether an app opened, so the message is copied too and the line below says what to do */
+  const keep=s=>navigator.clipboard?.writeText(s).catch(()=>{});
+  const go=(k,app,web)=>{const href=touch&&app||web||app;return el('a',{href,rel:'noopener noreferrer',...(href.startsWith('https')&&{target:'_blank'}),on:{click(){keep(text);said.replaceChildren(t.appSent(APPS[k][0]),' ',href!==web&&web?el('a',{href:web,target:'_blank',rel:'noopener noreferrer',textContent:t.inWeb}):'')}}},face(k),APPS[k][0])};
+  const act=(k,f,l)=>el('button',{type:'button',on:{click:f}},face(k),l||APPS[k][0]);
+  const fb='https://www.facebook.com/sharer/sharer.php?u='+u;
+  const apps=[act('ig',()=>insta(said)),go('viber','viber://forward?text='+all),go('wa','whatsapp://send?text='+all,'https://wa.me/?text='+all),url&&touch&&go('ms','fb-messenger://share?link='+u),
+    go('tg',url?`tg://msg_url?url=${u}&text=${w}`:'tg://msg?text='+all,`https://t.me/share/url?url=${u}&text=${w}`),
+    url&&(touch&&navigator.share?act('fb',()=>{keep(url);said.textContent=t.fromList('Facebook');navigator.share({url}).catch(()=>{})}):go('fb','',fb))].filter(Boolean),n=apps.length,box=el('div',{className:'apps'},...apps);box.style.setProperty('--n',n>5?Math.ceil(n/2):n);
   return el('div',{},box,said)}
-function share(){const b=btn(t.copyLink,()=>copyText(b,link())),pic=btn(t.story,()=>pictureSheet(t.storyT),'second');pic.insertAdjacentHTML('afterbegin',PICTURE);
-  sheet(t.shareH,P(t.shareP,'soft'),appRow(t.shareMsg,link(),null),el('div',{className:'url'},el('span',{textContent:link().replace(/^https?:\/\//,'')}),b),pic)}
-/* on trust: the friend sends the money on Revolut and says so. The draft is kept in case the phone reloads the page */
+function share(){
+  const b=btn(t.copyLink,()=>copyText(b,link())),url=link();let file=null;
+  const img=el('img',{alt:''}),thumb=el('button',{type:'button',className:'thumb',title:t.story,on:{click:()=>pictureSheet(t.storyT)}},img);thumb.setAttribute('aria-label',t.story);
+  const pic=btn(t.story,()=>pictureSheet(t.storyT),'second');pic.insertAdjacentHTML('afterbegin',PICTURE);
+  /* the picture is made ahead: a share window opens only right after a tap */
+  makePicture().then(x=>{file=new File([x],'kasmetche.png',{type:'image/png'});img.src=URL.createObjectURL(x)}).catch(()=>{});
+  const insta=said=>{if(file&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){navigator.clipboard?.writeText(url).catch(()=>{});said.textContent=t.igHow;navigator.share({files:[file]}).catch(()=>{})}else pictureSheet(t.storyT)};
+  const send=navigator.share&&btn(t.send,()=>navigator.share({text:t.shareMsg,url}).catch(()=>{}));if(send)send.prepend(mark('send'));
+  sheet(t.shareH,el('div',{className:'sharetop'},thumb,el('div',{},P(t.shareP,'soft'),pic)),el('div',{className:'url'},el('span',{textContent:url.replace(/^https?:\/\//,'')}),b),send,P(t.orApp,'soft small'),appRow(t.shareMsg,url,insta))}
 /* ---- donations: optional everywhere, on Revolut's page or by bank transfer ---- */
 const money=e=>(Number.isInteger(e)?String(e):e.toFixed(2)).replace('.',lang==='bg'?',':'.')+' €';
 const revolut=e=>!DEMO&&/^https:\/\/revolut\.me\//.test(S.donate||'')?`${S.donate}?currency=EUR&amount=${Math.round(e*100)}&note=${encodeURIComponent(t.brand)}`:'';
@@ -1129,47 +1185,90 @@ function openByCode(){const err=el('p',{className:'error',role:'alert'}),i=el('i
     const m=/^([A-Z0-9]{6})([A-Z0-9]{8})$/.exec(i.value.toUpperCase().replace(/[^A-Z0-9]/g,''));if(!m){err.textContent=t.badCode;return}
     busy=true;err.textContent='';const mine={slug:m[1].toLowerCase(),code:m[2]};
     try{await api('GET','/'+mine.slug,null,mine.code);keepMine(mine);busy=false;shut();visit(mine.slug)}catch(x){err.textContent=['code','missing'].includes(x.message)?t.badCode:why(x)}finally{busy=false}}}},el('div',{className:'field'},el('label',{htmlFor:'code',textContent:t.code}),i,err),el('div',{className:'row'},el('button',{className:'primary',textContent:t.opGo}))))}
-$('#help').onclick=()=>sheet(t.help,el('div',{},t.faq.filter((_,i)=>DEMO||S.coins||i!==2).map(([q,a],i)=>el('details',{open:i===0},el('summary',{textContent:q}),P(a,'soft')))),(DEMO||revolut(1))&&el('div',{className:'row'},btn(t.donate,donate,'link')));
+$('#help').onclick=()=>sheet(t.help,el('div',{},t.faq.filter((_,i)=>DEMO||S.coins||i!==2).map(([q,a],i)=>el('details',{open:i===0},el('summary',{textContent:q}),P(a,'soft')))),(DEMO||revolut(1))&&el('div',{className:'row'},btn(t.donate,donate,'link')),credit());
 
 /* ---- pictures to save and share ---- */
-async function makePicture(title,g0,showFrom=true){
-  const all=title+(g0?g0.text+t.by(g0.from):t.ownH(S.name));
-  await Promise.all(['600 100px "Cormorant"','70px "Marck Script"','700 40px "Alegreya Sans"'].map(f=>document.fonts.load(f,all))).catch(()=>{});
-  const c=el('canvas',{width:1080,height:1920}),g=c.getContext('2d'),bg=g.createRadialGradient(540,860,60,540,860,1200);bg.addColorStop(0,'#f8eedd');bg.addColorStop(1,'#e3cda9');g.fillStyle=bg;g.fillRect(0,0,1080,1920);
-  g.textAlign='center';g.fillStyle='#3d2414';g.font='600 98px "Cormorant"';const T1=wrap(g,title,900);T1.forEach((l,i)=>g.fillText(l,540,200+i*100));
-  let y=1560;
-  if(g0){
-    let z=78,L;do{g.font=`${z}px "Marck Script"`;L=wrap(g,g0.text,780);z-=6}while(L.length>5&&z>50);z+=6;
-    const lh=z*1.24,h=170+L.length*lh+(showFrom?90:30);y=1800-h;
-    var paper=()=>{g.save();g.fillStyle='#fffdf8';g.shadowColor='rgba(92,58,28,.35)';g.shadowBlur=44;g.shadowOffsetY=14;g.fillRect(90,y,900,h);g.restore();
-      g.drawImage(art(g0,460),425,y-90,230,230);g.fillStyle='#3d2414';g.font=`${z}px "Marck Script"`;L.forEach((l,i)=>g.fillText(l,540,y+150+z*.8+i*lh));
-      if(showFrom){g.font='700 44px "Alegreya Sans"';g.fillText(t.by(g0.from),540,y+h-44)}};
-  }
-  const s=scene.shot(),top=200+T1.length*100-40,room=y-100-top;
-  if(s){const w=Math.min(s.width,s.height*1.12),h=w/1.12,H=Math.min(964,Math.max(560,room)),W=H*1.12;g.drawImage(s,(s.width-w)/2,(s.height-h)/2,w,h,(1080-W)/2,top+Math.max(0,(room-H)/2),W,H)}
-  if(g0)paper();else{g.font='600 80px "Cormorant"';g.fillStyle='#a3262e';g.fillText(t.ownH(S.name),540,1620)}
+/* 1080 x 1920. Instagram covers about 250 px at the top and 340 at the bottom, so those stay empty; the space beside the link is for its Link sticker */
+async function makePicture(){
+  const W=1080,X=98,n=S.gifts.length,site=DEMO?t.brand:link().replace(/^https?:\/\//,''),head=t.ownH(S.name),mins=Math.max(0,Math.floor((midnightAt()-Date.now()-skew)/60000)),left=!mins?'':t.left(Math.floor(mins/1440),Math.floor(mins/60)%24),all=head+t.brand+t.storyN(n)+t.storyO(n);
+  await Promise.all(['italic 400 100px "Source Serif 4"','400 60px "Source Serif 4"','700 40px "Sofia Sans"','500 40px "Sofia Sans"'].map(f=>document.fonts.load(f,all+site+t.storyL+left))).catch(()=>{});
+  const c=el('canvas',{width:W,height:1920}),g=c.getContext('2d'),bg=g.createLinearGradient(0,0,0,1920);bg.addColorStop(0,'#faf3e6');bg.addColorStop(.5,'#f3e7d0');bg.addColorStop(1,'#e8d7b8');g.fillStyle=bg;g.fillRect(0,0,W,1920);
+  const put=(s,x,y,font,col,al='left')=>{g.textAlign=al;g.font=font;g.fillStyle=col;g.fillText(s,x,y)},fit=(s,font,z,w)=>{do g.font=font.replace('#',z);while(g.measureText(s).width>w&&(z-=4)>30);return g.font};
+  put(t.brand,X,334,'italic 400 54px "Source Serif 4"','#a3262e');put(left,W-X,334,'500 36px "Sofia Sans"','#6d4e36','right');
+  /* A long name gets a line of its own instead of shrinking the whole title */
+  const TF='italic 400 #px "Source Serif 4"',wide=W-2*X,size=f=>+f.match(/([\d.]+)px/)[1];let lines=[head],z0=size(fit(head,TF,116,wide));
+  if(z0<92){const at=head.indexOf(S.name),cut=at>0?at-1:at===0?head.indexOf(' ',S.name.length):head.lastIndexOf(' ');lines=[head.slice(0,cut),head.slice(cut+1)];z0=Math.min(...lines.map(l=>size(fit(l,TF,112,wide))))}
+  const more=lines.length>1?Math.round(z0*1.08):0;lines.forEach((l,i)=>put(l,X-4,(more?446:460)+i*more,TF.replace('#',z0),'#3d2414'));
+  const banica=(top,h)=>{const s=scene.shot(W,h);if(!s)return;const k=Math.min(W/s.width,h/s.height);g.drawImage(s,(W-s.width*k)/2,top+(h-s.height*k)/2,s.width*k,s.height*k)};
+    banica(505+more,800-more);
+    put(t.storyN(n),X,1392,'400 64px "Source Serif 4"','#3d2414');put(t.storyO(n),X,1464,'italic 400 64px "Source Serif 4"','#a3262e');
+    if(!DEMO){put(t.storyL,X,1530,'500 35px "Sofia Sans"','#6d4e36');
+      const f=fit(site,'700 #px "Sofia Sans"',37,520),w=g.measureText(site).width+68;g.beginPath();if(g.roundRect)g.roundRect(X,1552,w,70,35);else g.rect(X,1552,w,70);g.fillStyle='rgba(255,253,248,.75)';g.fill();g.setLineDash([11,8]);g.lineWidth=2.5;g.strokeStyle='#a98c68';g.stroke();g.setLineDash([]);put(site,X+34,1599,f,'#3d2414')}
+  return new Promise(res=>c.toBlob(res,'image/png'));
+}
+/* An opened fortune: a card on wrapping paper in the fortune's own colour and pattern, tied with a bow. A coin sits on the knot */
+const mix=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-k)+parseInt(b.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+async function fortunePicture(g0,showFrom=true){
+  const W=1080,H=1920,by=t.by(g0.from),ny=t.ny(year()),pale=g0.color===5,ink=INK[g0.color],rib=pale?INK[0]:mix(ink,'#fff3e2',.3),dark=mix(rib,'#2a1208',.42),light=mix(rib,'#ffffff',.28);
+  await Promise.all(['italic 400 60px "Source Serif 4"','500 60px "Sofia Sans"'].map(f=>document.fonts.load(f,g0.text+by+ny+'kasmetche.app'))).catch(()=>{});
+  const c=el('canvas',{width:W,height:H}),g=c.getContext('2d'),shade=(b,y,col='rgba(40,16,8,.4)')=>{g.shadowColor=col;g.shadowBlur=b;g.shadowOffsetY=y},box=(x,y,w,h,q)=>{g.beginPath();if(g.roundRect)g.roundRect(x,y,w,h,q);else g.rect(x,y,w,h)};
+  g.save();g.scale(5.4,5.4);pattern(g,g0.pattern,g0.color,W/5.4,H/5.4);g.restore();
+  g.globalAlpha=pale?.35:.4;g.fillStyle=mix(ink,'#2a1208',pale?.06:.3);g.fillRect(0,0,W,H);g.globalAlpha=1;
+  const v=g.createRadialGradient(540,860,300,540,960,1250);v.addColorStop(0,'rgba(30,10,4,0)');v.addColorStop(1,`rgba(30,10,4,${pale?.22:.45})`);g.fillStyle=v;g.fillRect(0,0,W,H);
+  /* the text sets the size of the card: big letters for a short wish, a taller card and smaller letters for a long one */
+  const long=g0.text.length>700,X=184,TW=long?760:712,TX=long?160:X,sign=showFrom?250:170,topPad=long?170:226,room=long?1290-topPad-sign:1130-topPad-sign;
+  let z=78,L,lh;do{z-=z>40?2:1;g.font=`500 ${z}px "Sofia Sans"`;lh=z*(long?1.27:1.2);L=g0.text.split('\n').flatMap(p=>p.trim()?wrap(g,p,TW):[''])}while(L.length*lh>room&&z>13);
+  const h=Math.max(780,topPad+L.length*lh+sign),y=Math.round(long?Math.max(280,925-h/2):Math.max(430,985-h/2)),cx=540;
+  const band=(x,y,w,h,up)=>{const q=up?g.createLinearGradient(x,0,x+w,0):g.createLinearGradient(0,y,0,y+h);q.addColorStop(0,mix(rib,dark,.35));q.addColorStop(.3,light);q.addColorStop(.62,rib);q.addColorStop(1,mix(rib,dark,.45));g.save();shade(22,4);g.fillStyle=q;g.fillRect(x,y,w,h);g.restore()};
+  band(-30,y-40,W+60,78,false);band(501,-30,78,H+60,true);
+  g.save();shade(50,18,'rgba(30,10,4,.5)');const pg=g.createLinearGradient(0,y,0,y+h);pg.addColorStop(0,'#fffdf9');pg.addColorStop(1,'#f6efe2');g.fillStyle=pg;box(96,y,888,h,9);g.fill();g.restore();
+  g.strokeStyle=mix(pale?INK[0]:ink,'#ffffff',.55);g.lineWidth=2;box(121,y+25,838,h-50,4);g.stroke();
+  /* the bow */
+  g.save();g.translate(cx,y-2);if(long)g.scale(.8,.8);
+  for(const k of[-1,1]){g.save();g.scale(k,1);
+    g.save();shade(16,8);const q=g.createLinearGradient(20,0,80,170);q.addColorStop(0,dark);q.addColorStop(.3,rib);q.addColorStop(.6,light);q.addColorStop(1,rib);g.fillStyle=q;g.fill(new Path2D('M2 10L42 -4L112 146L66 140L36 184Z'));g.restore();g.restore()}
+  for(const k of[-1,1]){g.save();g.scale(k,1);
+    g.save();shade(20,10);const q=g.createLinearGradient(0,-160,0,24);q.addColorStop(0,light);q.addColorStop(.45,rib);q.addColorStop(1,mix(rib,dark,.6));g.fillStyle=q;g.fill(new Path2D('M10 -22C60 -110 130 -156 196 -150C262 -142 268 -66 236 -26C206 10 90 24 10 18Z'));g.restore();
+    const n=g.createLinearGradient(60,-120,190,0);n.addColorStop(0,mix(dark,'#1c0a04',.25));n.addColorStop(1,mix(dark,rib,.45));g.fillStyle=n;g.fill(new Path2D('M44 -28C84 -94 134 -124 182 -120C228 -114 232 -66 208 -42C180 -18 104 -10 44 -16Z'));
+    g.strokeStyle=mix(rib,'#ffffff',.5);g.globalAlpha=.55;g.lineWidth=3;g.stroke(new Path2D('M40 -58C84 -118 138 -146 194 -142C226 -138 244 -116 248 -88'));g.restore()}
+  if(g0.coin){const f=coinFace(g0.coin),R=112;g.save();shade(26,12,'rgba(30,10,4,.55)');g.fillStyle='#b98a3a';g.beginPath();g.arc(0,-14,R,0,7);g.fill();g.restore();g.save();g.beginPath();g.arc(0,-14,R,0,7);g.clip();g.drawImage(f,-R,-14-R,R*2,R*2);g.restore()}
+  else{const q=g.createLinearGradient(0,-36,0,36);q.addColorStop(0,light);q.addColorStop(1,mix(rib,dark,.4));g.save();shade(12,5);g.fillStyle=q;box(-36,-36,72,70,16);g.fill();g.restore()}
+  g.restore();
+  /* words, sender, date and the fortune itself */
+  g.textAlign='left';g.fillStyle='#33200f';g.font=`500 ${z}px "Sofia Sans"`;
+  L.forEach((l,i)=>g.fillText(l,TX,y+topPad+z*.82+i*lh));
+  const b=y+h,put=(s,x,y,font,col)=>{g.font=font;g.fillStyle=col;g.fillText(s,x,y)};
+  g.fillStyle=mix(pale?INK[0]:ink,'#ffffff',.2);g.fillRect(TX,b-sign+34,72,3);
+  if(showFrom){let q=58;do g.font=`italic 400 ${q}px "Source Serif 4"`;while(g.measureText(by).width>510&&--q>24);put(by,TX,b-120,g.font,'#4d3826')}
+  put(ny,TX,b-70,'500 30px "Sofia Sans"','#7d6750');
+  const F=showFrom?170:130;g.save();shade(12,6,'rgba(60,30,10,.3)');g.drawImage(art(g0,F*2),TX+TW-F,b-58-F,F,F);g.restore();
+  g.save();shade(10,2,pale?'rgba(255,255,255,.9)':'rgba(30,10,4,.8)');put('kasmetche.app',98,b+92,'italic 400 48px "Source Serif 4"',pale?'#7d1c22':'#fffaf0');g.restore();
   return new Promise(res=>c.toBlob(res,'image/png'));
 }
 async function pictureSheet(title,g0){
   let blob,url,from=true;const img=el('img',{className:'shotpic',alt:g0?g0.text:title});
-  const draw=async()=>{blob=await makePicture(title,g0,from);if(url)URL.revokeObjectURL(url);img.src=url=URL.createObjectURL(blob)};
+  const draw=async()=>{blob=await(g0?fortunePicture(g0,from):makePicture());if(url)URL.revokeObjectURL(url);img.src=url=URL.createObjectURL(blob)};
   await draw();
   const file=()=>new File([blob],'kasmetche.png',{type:'image/png'}),can=navigator.canShare?.({files:[file()]});
-  const words=()=>g0?`„${g0.text}“${from?' '+t.by(g0.from):''}`:t.shareMsg+' '+link();
+  const words=max=>g0?`„${max&&g0.text.length>max?g0.text.slice(0,max).replace(/\s+\S*$/,'')+'…':g0.text}“${from?' '+t.by(g0.from):''}`:t.shareMsg+' '+link();
   const saveIt=()=>el('a',{href:url,download:'kasmetche.png'}).click();
   /* Instagram takes only the picture, so the link waits in the clipboard for the Link sticker */
   const insta=()=>{if(!g0)navigator.clipboard?.writeText(link()).catch(()=>{});if(can)navigator.share({files:[file()]}).catch(()=>{});else{saveIt();open('https://www.instagram.com/','_blank','noopener')}};
   const send=btn(t.toIg,insta),cp=!can&&window.ClipboardItem&&navigator.clipboard?.write&&btn(t.copyPic,async()=>{const l=t.copyPic;try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);cp.textContent=t.copied}catch{cp.textContent=t.noCopy}setTimeout(()=>cp.textContent=l,2500)},'link'),copy=btn(t.copyWords,()=>copyText(copy,words()),'link');
-  const apps=el('div'),fill=()=>apps.replaceChildren(g0?appRow(words(),'',insta):appRow(t.shareMsg,link(),insta));fill();
-  const d=sheet(g0?t.shareK:t.story,img,g0&&el('label',{className:'check'},el('input',{type:'checkbox',checked:true,on:{change(e){from=e.target.checked;fill();draw()}}}),t.showFrom),
+  const apps=el('div'),fill=()=>apps.replaceChildren(g0?appRow(words(600),'',insta):appRow(t.shareMsg,link(),insta));fill();
+  const d=sheet(g0?t.shareK:t.story,img,!!g0?.from&&el('label',{className:'check'},el('input',{type:'checkbox',checked:true,on:{change(e){from=e.target.checked;fill();draw()}}}),t.showFrom),
     el('div',{className:'row'},can&&send,btn(t.savePic,saveIt,can?'link':'primary'),cp,copy),P(g0?(can?t.igMine:t.igMineDesk):can?t.igHow:t.igDesk,'soft small'),apps);
   d.scrollTop=0;
 }
 function wrap(g,s,w){const o=[];let l='';for(let x of s.split(/\s+/)){while(g.measureText(x).width>w){let k=x.length;while(g.measureText(x.slice(0,k)).width>w)k--;if(l){o.push(l);l=''}o.push(x.slice(0,k));x=x.slice(k)}const n=l?l+' '+x:x;if(g.measureText(n).width>w){o.push(l);l=x}else l=n}if(l)o.push(l);return o}
 
 /* ================= Page chrome ================= */
-const HELP='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M9.300 9.600a2.800 2.800 0 1 1 4.300 2.400c-1 .65-1.600 1.200-1.600 2.300"/><path d="M12 17.200v.01" stroke-width="2.500"/></svg>';
-const SPEAK=on=>`<svg viewBox="1.500 1.500 21 21" aria-hidden="true"><path d="M3.500 9.500v5h3.300l4.700 4V5.500l-4.700 4z"/>${on?'<path d="M15 9.300a4 4 0 0 1 0 5.400M17.800 6.500a8 8 0 0 1 0 11"/>':'<path d="M15.500 9.700l5 5M20.500 9.700l-5 5"/>'}</svg>`;
+/* Phosphor icons, MIT licence: https://phosphoricons.com */
+const ph=d=>`<svg viewBox="0 0 256 256" aria-hidden="true"><path d="${d}"/></svg>`;
+const HELP=ph('M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z');
+const SPEAK=on=>ph('M155.51,24.81a8,8,0,0,0-8.42.88L77.25,80H32A16,16,0,0,0,16,96v64a16,16,0,0,0,16,16H77.25l69.84,54.31A8,8,0,0,0,160,224V32A8,8,0,0,0,155.51,24.81ZM32,96H72v64H32ZM144,207.64,88,164.09V91.91l56-43.55Z'+(on?'m54-106.08a40,40,0,0,1,0,52.88,8,8,0,0,1-12-10.58,24,24,0,0,0,0-31.72,8,8,0,0,1,12-10.58ZM248,128a79.9,79.9,0,0,1-20.37,53.34,8,8,0,0,1-11.92-10.67,64,64,0,0,0,0-85.33,8,8,0,1,1,11.92-10.67A79.83,79.83,0,0,1,248,128Z':'m101.66-61.3a8,8,0,0,1-11.32,11.32L216,139.31l-18.34,18.35a8,8,0,0,1-11.32-11.32L204.69,128l-18.35-18.34a8,8,0,0,1,11.32-11.32L216,116.69l18.34-18.35a8,8,0,0,1,11.32,11.32L227.31,128Z'));
+function mark(kind){const x=el('span');x.innerHTML=ph({key:'M216.57,39.43A80,80,0,0,0,83.91,120.78L28.69,176A15.86,15.86,0,0,0,24,187.31V216a16,16,0,0,0,16,16H72a8,8,0,0,0,8-8V208H96a8,8,0,0,0,8-8V184h16a8,8,0,0,0,5.66-2.34l9.56-9.57A79.73,79.73,0,0,0,160,176h.1A80,80,0,0,0,216.57,39.43ZM224,98.1c-1.09,34.09-29.75,61.86-63.89,61.9H160a63.7,63.7,0,0,1-23.65-4.51,8,8,0,0,0-8.84,1.68L116.69,168H96a8,8,0,0,0-8,8v16H72a8,8,0,0,0-8,8v16H40V187.31l58.83-58.82a8,8,0,0,0,1.68-8.84A63.72,63.72,0,0,1,96,95.92c0-34.14,27.81-62.8,61.9-63.89A64,64,0,0,1,224,98.1ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z',send:'M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z',linkedin:'M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z'}[kind]);return x.firstChild}
+const credit=()=>el('p',{className:'credit'},t.madeBy,el('a',{href:'https://www.linkedin.com/in/elena-stoyanova-8a32b7215/',target:'_blank',rel:'noopener noreferrer'},mark('linkedin'),'Elena Stoyanova'));
 function icon(id,label,face){const b=$(id);b.innerHTML=face;b.title=label;b.setAttribute('aria-label',label)}
 const soundIcon=()=>icon('#sound',sound?t.sOn:t.sOff,SPEAK(sound));
 function render(){
@@ -1198,13 +1297,14 @@ async function refresh(){
 setInterval(refresh,30000);document.addEventListener('visibilitychange',refresh);
 $('#brand').onclick=()=>busy||goHome();
 $('#lang').onclick=()=>{if(busy)return;lang=lang==='bg'?'en':'bg';t=COPY[lang];S.lang=L.lang=lang;save();render()};
-$('#sound').onclick=()=>{sound=!sound;try{localStorage.setItem('kasmetche-sound',sound?'on':'off')}catch{}if(sound){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}wake();setTimeout(fx.ready,60)}else ac?.suspend();soundIcon()};
+$('#sound').onclick=()=>{sound=!sound;try{localStorage.setItem('kasmetche-sound',sound?'on':'off')}catch{}if(sound){wake();setTimeout(fx.ready,60)}else ac?.suspend();soundIcon()};
 addEventListener('hashchange',()=>{if(DEMO&&location.hash==='#friend'&&S.name&&!S.open&&!busy)go('friend')});
 const WEAK=import.meta.env.DEV&&location.search.includes('weak'); /* ?weak: try the picture version locally */
 const slug0=/^\/b\/([a-z0-9]+)\/?$/i.exec(location.pathname)?.[1]?.toLowerCase();
 if(!DEMO&&slug0)visit(slug0);else{view=DEMO&&location.hash==='#friend'&&S.name&&!S.open?'friend':'home';sync();render()}
 /* fetch the 3D part; on a weak connection keep trying quietly, the picture is there meanwhile */
 (async function load(n=0){
+  if(!n)wake(); /* some browsers already allow sound here; the rest wait for a touch */
   let parts;const late=setTimeout(()=>{if(!slow){slow=true;note()}},9000),note=()=>{if(!busy&&!['shape','message'].includes(view)&&!document.activeElement?.matches('input,textarea'))render()};
   try{if(WEAK)throw 0; 
     parts=await Promise.all([import('three'),import('three/addons/environments/RoomEnvironment.js')])}

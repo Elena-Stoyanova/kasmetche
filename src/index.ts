@@ -2,7 +2,7 @@ import { env } from "cloudflare:workers";
 
 const MAX_GIFTS = 60;
 const LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // nothing that looks alike
-const COUNTS = { kind: 3, tan: 4, base: 3, steam: 5, shape: 5, color: 8, pattern: 5 };
+const COUNTS = { kind: 3, tan: 4, base: 3, steam: 24, shape: 5, color: 8, pattern: 5 };
 
 interface Banica {
 	slug: string;
@@ -65,20 +65,40 @@ function text(body: Body, key: string, max: number): string {
 	if (!clean || clean.length > max) throw new Problem(400, "invalid");
 	return clean;
 }
+/** A fortune: up to 400 words, and it keeps its line breaks. */
+function fortune(body: Body): string {
+	const raw = body.text;
+	if (typeof raw !== "string" || raw.length > 5000) throw new Problem(400, "invalid");
+	const clean = raw
+		.replace(/\r\n?/g, "\n")
+		// oxlint-disable-next-line no-control-regex
+		.replace(/[\u0000-\u0009\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g, " ")
+		.replace(/ *\n */g, "\n")
+		.replace(/\n{3,}/g, "\n\n")
+		.trim();
+	if (!clean || clean.length > 4000 || clean.split(/\s+/).length > 400)
+		throw new Problem(400, "invalid");
+	return clean;
+}
 function choice(body: Body, key: keyof typeof COUNTS): number {
 	const v = body[key];
 	if (typeof v !== "number" || !Number.isInteger(v) || v < 0 || v >= COUNTS[key])
 		throw new Problem(400, "invalid");
 	return v;
 }
-/** Pages opened before steam existed do not send it. */
-const steamOf = (body: Body, otherwise: number): number =>
-	body.steam === undefined ? otherwise : choice(body, "steam");
+/** What is above the banica: 0 nothing, or 8 + the sum of 1 steam, 2 hearts, 4 stars, 8 sugar.
+ * 1 to 4 come from pages that knew one thing at a time. Still older pages send nothing. */
+function steamOf(body: Body, otherwise: number): number {
+	if (body.steam === undefined) return otherwise;
+	const steam = choice(body, "steam");
+	if (steam > 4 && steam < 9) throw new Problem(400, "invalid");
+	return steam;
+}
 async function read(request: Request): Promise<Body> {
 	if (!request.headers.get("Content-Type")?.startsWith("application/json"))
 		throw new Problem(415, "invalid");
 	const raw = await request.text();
-	if (raw.length > 4000) throw new Problem(413, "invalid");
+	if (raw.length > 12000) throw new Problem(413, "invalid");
 	try {
 		const body: unknown = JSON.parse(raw);
 		if (body && typeof body === "object" && !Array.isArray(body)) return body as Body;
@@ -294,8 +314,9 @@ async function leave(request: Request, slug: string): Promise<Response> {
 	const id = body.id;
 	if (typeof id !== "string" || !/^[0-9a-f-]{32,36}$/.test(id)) throw new Problem(400, "invalid");
 	const values = [choice(body, "shape"), choice(body, "color"), choice(body, "pattern")];
-	const words = text(body, "text", 160);
-	const sender = text(body, "from", 24);
+	const words = fortune(body);
+	// Signing is optional: an empty name means the friend wants to stay secret.
+	const sender = body.from === "" ? "" : text(body, "from", 24);
 	const coin = body.coin ?? 0;
 	if (coin !== 0 && coin !== 1 && coin !== 2) throw new Problem(400, "invalid");
 	if (coin && !coinsOn()) throw new Problem(400, "invalid");

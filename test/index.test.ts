@@ -81,6 +81,18 @@ describe("secrecy", () => {
 		expect(owner.data.gifts).toEqual([{ ...shape, from: g.from }]);
 		for (const secret of [g.text, g.id, code]) expect(owner.raw).not.toContain(secret);
 	});
+	it("takes a fortune of 400 words with its line breaks, and no more", async () => {
+		const { slug } = await make();
+		const send = (text: string) => call("POST", `/api/banicas/${slug}/gifts`, { ...gift(), text });
+		expect((await send(`Здраве!\n\n${"пожелание ".repeat(399)}`)).status).toBe(201);
+		expect((await send("дума ".repeat(401))).status).toBe(400);
+		expect((await send("а".repeat(4001))).status).toBe(400);
+		expect((await send(" \n ")).status).toBe(400);
+		const row = await env.DB.prepare("SELECT text FROM gifts WHERE slug = ?")
+			.bind(slug)
+			.first<{ text: string }>();
+		expect(row?.text.startsWith("Здраве!\n\nпожелание")).toBe(true);
+	});
 	it("shows them after midnight to the owner only", async () => {
 		const { slug, code } = await make();
 		const g = gift();
@@ -131,8 +143,13 @@ describe("codes", () => {
 		await call("PATCH", `/api/banicas/${slug}`, { ...look, steam: 3 }, code);
 		await call("PATCH", `/api/banicas/${slug}`, look, code);
 		expect((await call("GET", `/api/banicas/${slug}`)).data).toMatchObject({ ...look, steam: 3 });
-		const bad = await call("PATCH", `/api/banicas/${slug}`, { ...look, steam: 5 }, code);
-		expect(bad.status).toBe(400);
+		// Steam, hearts, stars and powdered sugar at once.
+		await call("PATCH", `/api/banicas/${slug}`, { ...look, steam: 23 }, code);
+		expect((await call("GET", `/api/banicas/${slug}`)).data).toMatchObject({ steam: 23 });
+		for (const steam of [5, 8, 24])
+			expect((await call("PATCH", `/api/banicas/${slug}`, { ...look, steam }, code)).status).toBe(
+				400,
+			);
 	});
 });
 
@@ -168,12 +185,19 @@ describe("fortunes", () => {
 			error: "closed",
 		});
 	});
+	it("can be left without a name", async () => {
+		const { slug, code } = await make();
+		expect((await call("POST", `/api/banicas/${slug}/gifts`, gift({ from: "" }))).status).toBe(201);
+		const owner = await call("GET", `/api/banicas/${slug}`, undefined, code);
+		expect(owner.data.gifts[0].from).toBe("");
+	});
 	it("rejects bad input", async () => {
 		const { slug } = await make();
 		for (const bad of [
 			{ text: " " },
-			{ text: "a".repeat(161) },
-			{ from: "" },
+			{ text: "a".repeat(4001) },
+			{ from: 5 },
+			{ from: "a".repeat(25) },
 			{ shape: 5 },
 			{ color: "1" },
 			{ id: "x" },
