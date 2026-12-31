@@ -12,7 +12,7 @@ In Bulgaria, New Year's Eve means [banica](https://en.wikipedia.org/wiki/Banitsa
 
 1. **Make your banica.** Choose its type, how well baked it is, what it sits on, and what's above it: steam, hearts, stars or powdered sugar.
 2. **Share the link.** Friends pick a shape, colour and pattern, write a fortune, and put it on top. They can sign it or stay secret.
-3. **Open the fortunes at midnight on New Year's Eve**, one by one.
+3. **Open the fortunes at midnight on New Year's Eve**, one by one. Friends can still add fortunes until the end of 1 January.
 
 There are no accounts. The owner gets a private code that opens their banica on any device.
 

@@ -1,5 +1,5 @@
 import { env, exports } from "cloudflare:workers";
-import { afterEach, beforeAll, describe, expect, it } from "vite-plus/test";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vite-plus/test";
 import start from "../migrations/0001_start.sql?raw";
 import steam from "../migrations/0002_steam.sql?raw";
 import coins from "../migrations/0003_coins.sql?raw";
@@ -47,7 +47,14 @@ const midnight = (slug: string) =>
 		.bind(Date.now() - 1, slug)
 		.run();
 
+const DAY = 24 * 60 * 60 * 1000;
+const secondOfJanuary = (slug: string) =>
+	env.DB.prepare("UPDATE banicas SET open_at = ? WHERE slug = ?")
+		.bind(Date.now() - DAY - 1, slug)
+		.run();
+
 beforeAll(async () => {
+	vi.useFakeTimers({ toFake: ["Date"], now: Date.UTC(2026, 11, 28, 12) });
 	await env.DB.batch(
 		(start + steam + coins + settings)
 			.split(";")
@@ -62,9 +69,25 @@ describe("New Year's midnight", () => {
 		expect(nextNewYear(now, "Europe/Sofia")).toEqual({
 			openAt: Date.UTC(2026, 11, 31, 22),
 			year: 2027,
+			season: true,
 		});
 		expect(nextNewYear(now, "America/New_York").openAt).toBe(Date.UTC(2027, 0, 1, 5));
 		expect(nextNewYear(now, "nonsense").openAt).toBe(Date.UTC(2026, 11, 31, 22));
+	});
+});
+
+describe("the season", () => {
+	afterEach(() => void vi.setSystemTime(Date.UTC(2026, 11, 28, 12)));
+	it("lets banici be made in December and on 1 January only", async () => {
+		const status = async (now: number) => {
+			vi.setSystemTime(now);
+			const body = { name: "Елена", kind: 0, tan: 0, base: 0, zone: "Europe/Sofia" };
+			return (await call("POST", "/api/banicas", body)).status;
+		};
+		expect(await status(Date.UTC(2027, 0, 1, 21, 59))).toBe(201);
+		expect(await status(Date.UTC(2027, 0, 1, 22))).toBe(409);
+		expect(await status(Date.UTC(2027, 5, 1))).toBe(409);
+		expect(await status(Date.UTC(2027, 10, 30, 22))).toBe(201);
 	});
 });
 
@@ -173,11 +196,32 @@ describe("fortunes", () => {
 		expect(sent.filter((r) => r.status === 201)).toHaveLength(60);
 		expect(sent.find((r) => r.status !== 201)?.data).toEqual({ error: "full" });
 	});
-	it("closes at midnight", async () => {
-		const { slug } = await make();
+	it("can still be left on 1 January, and taken back until the owner opens them", async () => {
+		const { slug, code } = await make();
+		await midnight(slug);
+		const [kept, gone] = [gift(), gift()];
+		for (const g of [kept, gone])
+			expect((await call("POST", `/api/banicas/${slug}/gifts`, g)).status).toBe(201);
+		const friend = await call("GET", `/api/banicas/${slug}`);
+		expect(friend.data).toMatchObject({ open: true, closed: false });
+		expect(friend.data.closeAt - friend.data.openAt).toBe(DAY);
+		expect(friend.raw).not.toContain(kept.text);
+		const { n } = (await call("GET", `/api/banicas/${slug}`, undefined, code)).data.gifts[0];
+		await call("POST", `/api/banicas/${slug}/gifts/${n}/open`, undefined, code);
+		expect((await call("DELETE", `/api/banicas/${slug}/gifts/${kept.id}`)).data).toEqual({
+			error: "read",
+		});
+		expect((await call("DELETE", `/api/banicas/${slug}/gifts/${gone.id}`)).status).toBe(200);
+		expect((await call("GET", `/api/banicas/${slug}`)).data.gifts).toHaveLength(1);
+	});
+	it("closes on 2 January, and the owner can still read them", async () => {
+		const { slug, code } = await make();
 		const g = gift();
 		await call("POST", `/api/banicas/${slug}/gifts`, g);
-		await midnight(slug);
+		await secondOfJanuary(slug);
+		const owner = await call("GET", `/api/banicas/${slug}`, undefined, code);
+		expect(owner.data).toMatchObject({ open: true, closed: true });
+		expect(owner.data.gifts[0].text).toBe(g.text);
 		expect((await call("POST", `/api/banicas/${slug}/gifts`, gift())).data).toEqual({
 			error: "closed",
 		});

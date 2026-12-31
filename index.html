@@ -222,6 +222,7 @@ main.low{justify-content:flex-end;padding-bottom:clamp(76px,9vh,110px)}
   main.low{min-height:100svh;justify-content:flex-end;padding-bottom:32px}
   main.low:has(.hero){padding-top:calc(46svh + 6px);padding-bottom:max(0px,env(safe-area-inset-bottom) - 12px);gap:9px}
   .low:has(.hero) .ask{margin:2px 0 8px}.low:has(.hero) form{gap:12px}.low:has(.hero) .havecode{width:100%;padding:0 12px}main>.credit{position:static;gap:6px;font-size:12.5px;margin-top:4px}main>.credit a{min-height:32px;font-size:19px}
+  main:not(.low){min-height:100svh;padding-bottom:32px}main:not(.low)>.credit{margin-top:auto}
   body.compact #stage{height:32svh}
   main.tight{padding-top:calc(32svh + 60px)}
   h1{font-size:clamp(33px,9.4vw,44px)}
@@ -235,7 +236,7 @@ main.low{justify-content:flex-end;padding-bottom:clamp(76px,9vh,110px)}
   .coins{display:grid;grid-template-columns:repeat(3,1fr)}
   .coins label>span{padding:8px 4px;height:100%}
 }
-body:has(#proto:not([hidden])) main.low{padding-bottom:84px}
+body:has(#proto:not([hidden])) main{padding-bottom:84px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -275,10 +276,10 @@ bg:{
   anon:'Таен приятел',by:n=>n?`От ${n}`:'От таен приятел',won:e=>`Вътре имаше и паричка от ${e} €`,nextOne:'Отвори следващия',toB:'Към баницата',shareK:'Запази или сподели късмета',showFrom:'Покажи от кого е',sendPic:'Сподели картинката',savePic:'Запази картинката',copyWords:'Копирай текста',more:'Още',toIg:'Сподели в Instagram',igHow:'Избери Instagram и „Стори“. Линкът е копиран: добави го със стикера „Линк“.',igDesk:'Запази картинката и я качи в Instagram от телефона. Линка добави със стикера „Линк“.',igMine:'Избери Instagram от списъка, който се отваря.',igMineDesk:'Запази картинката и я качи в Instagram от телефона.',copyPic:'Копирай картинката',noCopy:'Не се копира. Запази я.',myK:y=>`Моят късмет за ${y}`,
   endP:'Отвори всички късмети. Докосни някой, за да го прочетеш пак.',search:'Търси по име',none:'Няма късмет от човек с това име.',noneGot:'Тази година отгоре няма късмети.',
   opCode:'Отвори баницата си',code:'Личен код',opGo:'Отвори',badCode:'Няма баница с този код. Провери буквите и цифрите.',
-  loading:'Баницата идва…',making:'Момент…',missH:'Няма такава баница',missP:'Провери дали линкът е копиран докрай.',shutP:n=>`Полунощ мина и ${n} вече отваря късметите си.`,retry:'Опитай пак',failH:'Баницата не се зареди',
-  er:{net:'Няма връзка. Провери интернета и опитай пак.',slow:'Твърде много опити. Изчакай минута и опитай пак.',full:'На тази баница вече няма място.',closed:'Полунощ мина и баницата вече не приема късмети.',missing:'Тази баница вече я няма.',code:'Кодът не е верен.',other:'Нещо се обърка. Опитай пак.'},
-  faq:[['Как работи?','Правиш баница, пращаш линка и приятелите слагат късмети отгоре. В полунощ на Нова година ги отваряш един по един.'],['Кой вижда посланията?','Само ти, и то чак след полунощ. Дотогава виждаш само от кого са, ако са се подписали.'],['Какво е паричката?','Символичен подарък от 1 € или 2 €, скрит в късмета. Ако искаш, можеш да добавиш дарение, което подкрепя приложението. То не се превежда на получателя.'],['Трябва ли ми профил?','Не. Имаш личен код, с който се връщаш при баницата си.']],
-  p:['Прототип','Моята баница','Като приятел','Добави 6 примерни','Превърти до полунощ','Започни отначало'],slow:'Интернетът е бавен, затова виждаш снимка на баницата. Всичко работи и така.',
+  loading:'Баницата идва…',making:'Момент…',missH:'Няма такава баница',missP:'Провери дали линкът е копиран докрай.',shutP:n=>`Вече не можеш да оставяш късмети. ${n} може да чете тези, които са на баницата.`,bye:'Ще се видим отново следващия декември!',byeH:'Благодарим ти за тази Нова година',byeP:'Вече не можеш да правиш нови баници, но можеш да се върнеш при своята.',shutO:'Вече не се оставят нови късмети, но можеш да четеш тези, които имаш.',still:'Приятелите ти могат да оставят късмети до края на 1 януари.',closes:(h,m)=>`Приема късмети още ${h} ч ${m} мин`,frN:n=>`Избери форма, напиши късмет и го сложи отгоре. ${n} може да го отвори веднага.`,thAN:n=>`${n} няма да види от кого е, но може да го прочете веднага.`,thPN:n=>`${n} вижда, че е от теб, и може да го прочете веднага.`,retry:'Опитай пак',failH:'Баницата не се зареди',
+  er:{net:'Няма връзка. Провери интернета и опитай пак.',slow:'Твърде много опити. Изчакай минута и опитай пак.',full:'На тази баница вече няма място.',season:'Вече не можеш да правиш нови баници. Ще се видим отново следващия декември!',closed:'Тази баница вече не приема късмети.',read:'Късметът ти вече е прочетен и не може да се изтрие.',missing:'Тази баница вече я няма.',code:'Кодът не е верен.',other:'Нещо се обърка. Опитай пак.'},
+  faq:[['Как работи?','Правиш баница, пращаш линка и приятелите слагат късмети отгоре. В полунощ на Нова година ги отваряш един по един. Късмети се оставят до края на 1 януари.'],['Кой вижда посланията?','Само ти, и то чак след полунощ. Дотогава виждаш само от кого са, ако са се подписали.'],['Какво е паричката?','Символичен подарък от 1 € или 2 €, скрит в късмета. Ако искаш, можеш да добавиш дарение, което подкрепя приложението. То не се превежда на получателя.'],['Трябва ли ми профил?','Не. Имаш личен код, с който се връщаш при баницата си.']],
+  p:['Прототип','Моята баница','Като приятел','Добави 6 примерни','Превърти до полунощ','Започни отначало','Превърти до 2 януари'],slow:'Интернетът е бавен, затова виждаш снимка на баницата. Всичко работи и така.',
   ex:[['Мария','Да пътуваш повече, отколкото работиш.',0,2,1,0],['Баба Цветанка','Да си жива и здрава, и да си дойдеш на гости!',3,0,3,2],['Иван','Тази година хлябът ще ти втаса от първия път.',1,3,1,0],['Ники','Някой ще ти се усмихне в трамвая. Усмихни се и ти.',2,4,2,1],['Деси','Онова, което отлагаш, ще стане за един следобед.',4,0,3,0],['Леля Гинка','Повече смях, по-малко бързане.',3,4,4,0]]
 },
 en:{
@@ -303,10 +304,10 @@ en:{
   anon:'A secret friend',by:n=>n?`From ${n}`:'From a secret friend',won:e=>`There was a €${e} coin inside`,nextOne:'Open the next one',toB:'Back to the banica',shareK:'Save or share this fortune',showFrom:'Show who it’s from',sendPic:'Share the picture',savePic:'Save the picture',more:'More',toIg:'Share to Instagram',igHow:'Choose Instagram, then Story. The link is copied: add it with the Link sticker.',igDesk:'Save the picture and post it to Instagram from your phone. Add your link with the Link sticker.',igMine:'Choose Instagram from the list that opens.',igMineDesk:'Save the picture and post it to Instagram from your phone.',copyWords:'Copy the text',copyPic:'Copy the picture',noCopy:'Couldn’t copy. Save it instead.',myK:y=>`My fortune for ${y}`,
   endP:'You opened every fortune. Tap one to read it again.',search:'Search by name',none:'No fortune from anyone with that name.',noneGot:'No fortunes arrived this year.',
   opCode:'Open your banica',code:'Private code',opGo:'Open',badCode:'No banica has this code. Check the letters and numbers.',
-  loading:'The banica is coming…',making:'One moment…',missH:'No such banica',missP:'Check that you copied the whole link.',shutP:n=>`It’s past midnight and ${n} is opening the fortunes.`,retry:'Try again',failH:'The banica didn’t load',
-  er:{net:'No connection. Check your internet and try again.',slow:'Too many tries. Wait a minute and try again.',full:'This banica has no more room.',closed:'It’s past midnight, so this banica no longer takes fortunes.',missing:'This banica is gone.',code:'That code isn’t right.',other:'Something went wrong. Try again.'},
-  faq:[['How does it work?','You make a banica, send the link, and friends put fortunes on top. At midnight on New Year’s Eve you open them one by one.'],['Who can read the messages?','Only you, and only after midnight. Until then you only see who they’re from, if they signed.'],['What is the coin?','A symbolic €1 or €2 gift hidden in a fortune. If you like, you can add a donation that supports the app. It isn’t sent to the recipient.'],['Do I need an account?','No. You get a private code that brings you back to your banica.']],
-  p:['Prototype','My banica','As a friend','Add 6 examples','Skip to midnight','Start over'],slow:'Your connection is slow, so you’re seeing a picture of the banica. Everything still works.',
+  loading:'The banica is coming…',making:'One moment…',missH:'No such banica',missP:'Check that you copied the whole link.',shutP:n=>`You can’t leave fortunes anymore. ${n} can still read the ones on the banica.`,bye:'See you again next December!',byeH:'Thank you for this New Year',byeP:'New banicas can’t be made anymore, but you can go back to yours.',shutO:'New fortunes can’t be left anymore, but you can read the ones you have.',still:'Friends can leave fortunes until the end of 1 January.',closes:(h,m)=>`Takes fortunes for another ${h} h ${m} min`,frN:n=>`Pick a shape, write a fortune and put it on top. ${n} can open it right away.`,thAN:n=>`${n} won’t see who it’s from, but can read it right away.`,thPN:n=>`${n} can see it’s from you, and can read it right away.`,retry:'Try again',failH:'The banica didn’t load',
+  er:{net:'No connection. Check your internet and try again.',slow:'Too many tries. Wait a minute and try again.',full:'This banica has no more room.',season:'New banicas can’t be made anymore. See you again next December!',closed:'This banica no longer takes fortunes.',read:'Your fortune has already been read, so it can’t be deleted.',missing:'This banica is gone.',code:'That code isn’t right.',other:'Something went wrong. Try again.'},
+  faq:[['How does it work?','You make a banica, send the link, and friends put fortunes on top. At midnight on New Year’s Eve you open them one by one. Friends can leave fortunes until the end of 1 January.'],['Who can read the messages?','Only you, and only after midnight. Until then you only see who they’re from, if they signed.'],['What is the coin?','A symbolic €1 or €2 gift hidden in a fortune. If you like, you can add a donation that supports the app. It isn’t sent to the recipient.'],['Do I need an account?','No. You get a private code that brings you back to your banica.']],
+  p:['Prototype','My banica','As a friend','Add 6 examples','Skip to midnight','Start over','Skip to 2 January'],slow:'Your connection is slow, so you’re seeing a picture of the banica. Everything still works.',
   ex:[['Maria','May you travel more than you work.',0,2,1,0],['Grandma Tsveta','Stay healthy, and come visit me!',3,0,3,2],['Ivan','This year your bread will rise on the first try.',1,3,1,0],['Niki','Someone will smile at you on the tram. Smile back.',2,4,2,1],['Desi','That thing you keep postponing will take one afternoon.',4,0,3,0],['Aunt Ginka','More laughing, less hurrying.',3,4,4,0]]
 }};
 const INK=['#a8262f','#d98d86','#d3922f','#4e7146','#34608c','#f6ecd8','#7a4424','#74395a'];
@@ -314,7 +315,7 @@ const TANS=[['#fff0cd','#f1d196','#d8a353'],['#ffdf98','#eba63c','#b06019'],['#f
 const MAX=60,KEY='kasmetche-v2',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ================= State ================= */
-const fresh=()=>({lang:'bg',name:'',code:'',made:0,year:0,kind:0,tan:1,base:0,steam:0,gifts:[],open:false,mine:null});
+const fresh=()=>({lang:'bg',name:'',code:'',made:0,year:0,kind:0,tan:1,base:0,steam:0,gifts:[],open:false,closed:false,mine:null});
 /* ?demo keeps everything in this browser, with the test bar, coins and donations. */
 const DEMO=new URLSearchParams(location.search).has('demo');
 const stored=(k,d)=>{try{return Object.assign(d,JSON.parse(localStorage.getItem(k)))}catch{return d}};
@@ -327,7 +328,10 @@ async function api(method,path,body,code){
 }
 const why=e=>t.er[e.message]||t.er.other;
 let skew=0;
-const midnightAt=()=>S.openAt||+new Date(year(),0,1);
+const midnightAt=()=>S.openAt||+new Date(year(),0,1),closeAt=()=>S.closeAt||midnightAt()+864e5;
+/* fortunes are taken until 1 January is over. Then the app says goodbye, and new banici can be made again from 1 December */
+const season=()=>{if(DEMO)return!S.closed;const d=new Date(Date.now()+skew);return d.getMonth()===11||!d.getMonth()&&d.getDate()===1};
+const bye=()=>(!season()||Date.now()+skew-closeAt()<2*864e5)&&el('p',{},el('b',{textContent:t.bye}));
 async function fetchBanica(slug,code){
   const d=await api('GET','/'+slug,null,code);skew=d.now-Date.now();
   return{...fresh(),...d,lang,code:d.owner?code:'',mine:L.sent[slug]||null};
@@ -338,7 +342,7 @@ async function visit(slug){
   try{S=await fetchBanica(slug,code)}catch(e){fail=e.message;S.slug=slug;go('failed');return}
   if(own&&S.owner&&own.name!==S.name){own.name=S.name;save()}
   /* the phone may reload this page while Revolut is open: carry on from the same step */
-  if(p&&!S.open&&!S.owner){draft=p;arriving=0;go('message');$('main form').requestSubmit();return}
+  if(p&&!S.closed&&!S.owner){draft=p;arriving=0;go('message');$('main form').requestSubmit();return}
   if(S.owner&&S.open){const first=S.gifts.length&&S.gifts.every(g=>!g.opened);go('open');if(first)celebrate()}else{arriving=0;go(S.owner?'owner':'friend')}
 }
 let fail='';
@@ -1012,15 +1016,16 @@ function keepMine(m){L.older=mines().filter(x=>x.slug!==m.slug).slice(0,20);L.mi
 const goMine=()=>DEMO?go(S.open?'open':'owner'):visit(L.mine.slug);
 const V={
   loading:()=>[H(t.loading)],
-  failed:()=>fail==='missing'?[H(t.missH),P(t.missP),el('div',{},btn(t.own,makeOwn))]:[H(t.failH),P(why({message:fail})),el('div',{},btn(t.retry,()=>visit(S.slug)))],
+  failed:()=>fail==='missing'?[H(t.missH),P(t.missP),season()?el('div',{},btn(t.own,makeOwn)):P(t.bye)]:[H(t.failH),P(why({message:fail})),el('div',{},btn(t.retry,()=>visit(S.slug)))],
   home(){
+    if(!season()){const l=DEMO?S.name?[S]:[]:mines();return[H(t.byeH),el('div',{className:'stack'},P(t.byeP),el('p',{},el('b',{textContent:t.bye}))),el('div',{className:'row'},...l.map(m=>btn(l.length>1&&m.name?t.ownH(m.name):t.mine,()=>DEMO?goMine():visit(m.slug),l.length>1?'link':'primary')),btn(t.haveOther,openByCode,l.length?'link':'primary'))]}
     if(DEMO&&S.name)return[hero(),lead(),el('div',{className:'row'},btn(t.mine,goMine)),btn(t.donate,donate,'link')];
     const have=DEMO?[]:mines();
     const err=el('p',{className:'error',role:'alert'}),n=el('input',{type:'text',id:'name',className:'line',maxLength:24,autocomplete:'given-name',value:making?.name||''});
     return[hero(),lead(),el('form',{noValidate:true,on:{submit(e){e.preventDefault();const v=n.value.trim();if(!v){err.textContent=t.needName;n.focus();return}
       S={...fresh(),...(making&&lookOf(making)),lang,name:v,made:Date.now(),year:new Date().getFullYear()+1,code:Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b%31]).join('')};save();firstTime=true;if(!DEMO)history.pushState(null,'',location.href);go('custom')}}},
       el('div',{className:'field ask'},el('label',{htmlFor:'name',textContent:t.name}),n,err),el('div',{},el('button',{className:'primary',textContent:t.make}))),
-      el('div',{className:'row'},...have.map(m=>btn(have.length>1&&m.name?t.ownH(m.name):t.mine,()=>visit(m.slug),'link')),have.length?btn(t.haveOther,openByCode,'link'):el('button',{type:'button',className:'havecode',on:{click:openByCode}},mark('key'),el('span',{},t.have[0]+' ',el('b',{textContent:t.have[1]}))),DEMO&&el('br'),DEMO&&btn(t.donate,donate,'link')),credit()];
+      el('div',{className:'row'},...have.map(m=>btn(have.length>1&&m.name?t.ownH(m.name):t.mine,()=>visit(m.slug),'link')),have.length?btn(t.haveOther,openByCode,'link'):el('button',{type:'button',className:'havecode',on:{click:openByCode}},mark('key'),el('span',{},t.have[0]+' ',el('b',{textContent:t.have[1]}))),DEMO&&el('br'),DEMO&&btn(t.donate,donate,'link'))];
   },
   custom(){
     const set=k=>v=>{S[k]=v;fx.pick(+v||0);save();scene.look(S)},err=el('p',{className:'error',role:'alert'});
@@ -1043,11 +1048,10 @@ const V={
       el('div',{className:'row'},btn(t.share,share),btn(t.custom,()=>{before=lookOf(S);go('custom')},'link'),btn(t.myCode,showCode,'link')),banner()];
   },
   friend(){
-    if(!S.open)mint();
-    if(S.open)return[H(t.ownH(S.name)),P(t.shutP(S.name)),el('div',{},btn(t.own,makeOwn))];
-    const full=S.gifts.length>=MAX;
-    return[el('div',{},H(t.ownH(S.name)),P(t.made(date(S.made)),'soft')),el('div',{className:'facts'},el('p',{},el('b',{textContent:t.cnt(S.gifts.length)})),el('p',{id:'clock',className:'soft'})),
-      P(full?t.full:t.frP(S.name)),el('div',{className:'row'},!full&&btn(t.leave,()=>{draft=newDraft();go('shape')}),btn(t.own,makeOwn,full?'primary':'link'),S.mine&&!DEMO&&btn(t.del,takeBack,'link'))];
+    if(!S.closed)mint();
+    const full=S.gifts.length>=MAX,top=[el('div',{},H(t.ownH(S.name)),P(t.made(date(S.made)),'soft')),el('div',{className:'facts'},el('p',{},el('b',{textContent:t.cnt(S.gifts.length)})),S.open&&P(t.opH(year()),'soft'),!S.closed&&!(S.open&&full)&&el('p',{id:'clock',className:'soft'}))];
+    if(S.closed)return[...top,el('div',{className:'stack'},P(t.shutP(S.name)),bye()),!bye()&&el('div',{},btn(t.own,makeOwn,'link'))];
+    return[...top,P(full?t.full:(S.open?t.frN:t.frP)(S.name)),el('div',{className:'row'},!full&&btn(t.leave,()=>{draft=newDraft();go('shape')}),btn(t.own,makeOwn,full?'primary':'link'),S.mine&&!DEMO&&btn(t.del,takeBack,'link'))];
   },
   shape(){
     const upd=k=>v=>{draft[k]=v;fx.pick(+v||0);scene.preview(draft);redraw()};
@@ -1069,15 +1073,16 @@ const V={
       (DEMO||S.coins)&&group(t.coin,choices('coin','coins',[{value:0,label:t.noCoin},{value:1,node:coin(1),label:'1 €'},{value:2,node:coin(2),label:'2 €'}],draft.coin,v=>{draft.coin=v;fx.pick(v*2);scene.preview(draft);lab()})),note,err,
       el('div',{className:'row'},go2,btn(t.back,()=>busy||go('shape'),'link')))];
   },
-  thanks:()=>[H(t.thH),P((S.gifts.at(-1)?.from===''?t.thA:t.thP)(S.name)),S.gifts.at(-1)?.coin&&P(t.coinIn(S.gifts.at(-1).coin)),el('div',{className:'row'},btn(t.own,makeOwn),btn(t.another,()=>{if(busy)return;draft=newDraft();go('shape')},'link')),
+  thanks:()=>[H(t.thH),P((S.gifts.at(-1)?.from===''?S.open?t.thAN:t.thA:S.open?t.thPN:t.thP)(S.name)),S.gifts.at(-1)?.coin&&P(t.coinIn(S.gifts.at(-1).coin)),el('div',{className:'row'},btn(t.own,makeOwn),btn(t.another,()=>{if(busy)return;draft=newDraft();go('shape')},'link')),
     el('div',{className:'row'},S.mine&&btn(t.del,takeBack,'link')),banner()],
   open(){
     if(S.gifts.some(g=>g.coin))mint();
-    const n=waiting().length;if(!S.gifts.length)return[H(t.opH(year())),P(t.noneGot)];
-    if(n)return[H(t.opH(year())),P(t.opP(n)),el('div',{},btn(t.openNext,()=>openGift(S.gifts.indexOf(waiting()[0]))))];
+    const n=waiting().length,none=!S.gifts.length,day=()=>S.closed?el('div',{className:'stack'},P(none?t.noneGot:t.shutO,'soft'),bye()):el('div',{className:'facts stack'},P(t.still,'soft'),el('div',{},btn(t.share,share,none?'primary':'link')));
+    if(none)return[H(t.opH(year())),!S.closed&&P(t.cnt(0)),day()];
+    if(n)return[H(t.opH(year())),P(t.opP(n)),el('div',{},btn(t.openNext,()=>openGift(S.gifts.indexOf(waiting()[0])))),day()];
     const ul=el('ul',{className:'all'}),fill=q=>{const L=S.gifts.filter(g=>(g.from||t.anon).toLowerCase().includes(q.trim().toLowerCase()));ul.replaceChildren(...(L.length?L.map(g=>el('li',{},el('button',{type:'button',on:{click:()=>openGift(S.gifts.indexOf(g))}},art(g,96),el('div',{},el('b',{textContent:(g.from||t.anon)+(g.coin?`, ${g.coin} €`:'')}),el('span',{className:'soft',textContent:g.text}))))):[el('li',{textContent:t.none})]))};fill('');
     const s=el('input',{type:'search',placeholder:t.search,on:{input:()=>fill(s.value)}});s.setAttribute('aria-label',t.search);
-    return[H(t.opH(year())),P(t.endP),S.gifts.length>5?s:null,ul,banner()];
+    return[H(t.opH(year())),P(t.endP),S.gifts.length>5?s:null,ul,day(),banner()];
   }
 };
 function makeOwn(){if(busy)return;if(DEMO){S={...fresh(),lang};save()}goHome()}
@@ -1201,7 +1206,7 @@ $('#help').onclick=()=>sheet(t.help,el('div',{},t.faq.filter((_,i)=>DEMO||S.coin
 /* ---- pictures to save and share ---- */
 /* 1080 x 1920. Instagram covers about 250 px at the top and 340 at the bottom, so those stay empty; the space beside the link is for its Link sticker */
 async function makePicture(){
-  const W=1080,X=98,n=S.gifts.length,site=DEMO?t.brand:link().replace(/^https?:\/\//,''),head=t.ownH(S.name),mins=Math.max(0,Math.floor((midnightAt()-Date.now()-skew)/60000)),left=!mins?'':t.left(Math.floor(mins/1440),Math.floor(mins/60)%24),all=head+t.brand+t.storyN(n)+t.storyO(n);
+  const W=1080,X=98,n=S.gifts.length,site=DEMO?t.brand:link().replace(/^https?:\/\//,''),head=t.ownH(S.name),mins=Math.max(0,Math.floor((midnightAt()-Date.now()-skew)/60000)),after=S.open||!mins,left=after?'':t.left(Math.floor(mins/1440),Math.floor(mins/60)%24),line2=after?t.opH(year()):t.storyO(n),all=head+t.brand+t.storyN(n)+line2;
   await Promise.all(['italic 400 100px "Source Serif 4"','400 60px "Source Serif 4"','700 40px "Sofia Sans"','500 40px "Sofia Sans"'].map(f=>document.fonts.load(f,all+site+t.storyL+left))).catch(()=>{});
   const c=el('canvas',{width:W,height:1920}),g=c.getContext('2d'),bg=g.createLinearGradient(0,0,0,1920);bg.addColorStop(0,'#faf3e6');bg.addColorStop(.5,'#f3e7d0');bg.addColorStop(1,'#e8d7b8');g.fillStyle=bg;g.fillRect(0,0,W,1920);
   const put=(s,x,y,font,col,al='left')=>{g.textAlign=al;g.font=font;g.fillStyle=col;g.fillText(s,x,y)},fit=(s,font,z,w)=>{do g.font=font.replace('#',z);while(g.measureText(s).width>w&&(z-=4)>30);return g.font};
@@ -1212,7 +1217,7 @@ async function makePicture(){
   const more=lines.length>1?Math.round(z0*1.08):0;lines.forEach((l,i)=>put(l,X-4,(more?446:460)+i*more,TF.replace('#',z0),'#3d2414'));
   const banica=(top,h)=>{const s=scene.shot(W,h);if(!s)return;const k=Math.min(W/s.width,h/s.height);g.drawImage(s,(W-s.width*k)/2,top+(h-s.height*k)/2,s.width*k,s.height*k)};
     banica(505+more,800-more);
-    put(t.storyN(n),X,1392,'400 64px "Source Serif 4"','#3d2414');put(t.storyO(n),X,1464,'italic 400 64px "Source Serif 4"','#a3262e');
+    put(t.storyN(n),X,1392,'400 64px "Source Serif 4"','#3d2414');put(line2,X,1464,'italic 400 64px "Source Serif 4"','#a3262e');
     if(!DEMO){put(t.storyL,X,1530,'500 35px "Sofia Sans"','#6d4e36');
       const f=fit(site,'700 #px "Sofia Sans"',37,520),w=g.measureText(site).width+68;g.beginPath();if(g.roundRect)g.roundRect(X,1552,w,70,35);else g.rect(X,1552,w,70);g.fillStyle='rgba(255,253,248,.75)';g.fill();g.setLineDash([11,8]);g.lineWidth=2.5;g.strokeStyle='#a98c68';g.stroke();g.setLineDash([]);put(site,X+34,1599,f,'#3d2414')}
   return new Promise(res=>c.toBlob(res,'image/png'));
@@ -1285,34 +1290,39 @@ const soundIcon=()=>icon('#sound',sound?t.sOn:t.sOff,SPEAK(sound));
 function render(){
   document.documentElement.lang=lang;document.title=view==='home'?t.title:t.brand;$('#brand').textContent=t.brand;icon('#help',t.help,HELP);icon('#lang',t.other,lang==='bg'?'EN':'BG');$('#lang').lang=lang==='bg'?'en':'bg';soundIcon();
   const tight=['custom','shape','message'].includes(view);document.body.classList.toggle('compact',tight);$('#ui').className=tight?'tight':['home','owner','friend','thanks'].includes(view)?'low':'';
-  $('#ui').replaceChildren(...V[view]().filter(Boolean));if(slow)$('#ui').append(P(t.slow,'soft small'));tick();bar();
+  $('#ui').replaceChildren(...V[view]().filter(Boolean));if(slow)$('#ui').append(P(t.slow,'soft small'));$('#ui').append(credit());tick();bar();
 }
 function bar(){
   $('#proto').hidden=!DEMO;if(!DEMO)return;
   const has=!!S.name,b=(i,f,ok)=>{const x=btn(t.p[i],()=>busy||f(),'');x.disabled=!ok||busy;return x};$('#proto').setAttribute('aria-label',t.p[0]);
-  $('#proto').replaceChildren(el('b',{textContent:t.p[0]}),b(1,()=>go(S.open?'open':'owner'),has),b(2,()=>go('friend'),has&&!S.open),
+  $('#proto').replaceChildren(el('b',{textContent:t.p[0]}),b(1,()=>go(S.open?'open':'owner'),has),b(2,()=>go('friend'),has),
     b(3,()=>{t.ex.forEach(([from,text,shape,color,pattern,coin],i)=>S.gifts.push({id:Date.now()+'-'+i,from,text,shape,color,pattern,coin}));save();go('owner')},has&&!S.open&&S.gifts.length+6<=MAX),
-    b(4,midnight,S.gifts.length&&!S.open),b(5,()=>{S={...fresh(),lang};save();go('home')},true));
+    b(4,midnight,S.gifts.length&&!S.open),b(6,()=>{S.closed=true;save();go(view==='friend'?'friend':'open')},S.open&&!S.closed),b(5,()=>{S={...fresh(),lang};save();go('home')},true));
 }
 function tick(){
-  if(!S.name||S.open)return;const s=Math.max(0,Math.floor((midnightAt()-Date.now()-skew)/1000));
+  if(!S.name||S.closed||!S.slug&&!DEMO)return;const until=at=>Math.max(0,Math.floor((at-Date.now()-skew)/1000)),c=$('#clock');
+  if(S.open){const s=until(closeAt());if(!s){if(busy)return;S.closed=true;save();if(['friend','open'].includes(view)&&!$('dialog[open]'))render();return}
+    if(c){const m=Math.min(1440,Math.ceil(s/60));c.textContent=t.closes(Math.floor(m/60),m%60)}return}
+  const s=until(midnightAt());
   if(!s&&view==='owner'&&!busy){midnight();return}
-  const c=$('#clock');if(c)c.textContent=t.opens(Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60);
+  if(!s&&['friend','shape','message','thanks'].includes(view)&&!busy){S.open=true;save();if(view==='friend')render();return}
+  if(c)c.textContent=t.opens(Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60);
 }
 setInterval(tick,1000);
 /* new fortunes appear while the owner is looking */
 async function refresh(){
-  if(DEMO||document.hidden||busy||view!=='owner'||$('dialog[open]'))return;const was=S.slug;
-  try{const d=await fetchBanica(S.slug,S.code);if(busy||view!=='owner'||S.slug!==was||$('dialog[open]'))return;if(d.open){S=d;go('open');celebrate()}else if(d.gifts.length!==S.gifts.length){const n=S.gifts.length;S=d;scene.gifts(S.gifts);if(d.gifts.length>n)scene.arrive(n);render()}}catch{}
+  if(DEMO||document.hidden||busy||!(view==='owner'||view==='open'&&!S.closed)||$('dialog[open]')||document.activeElement?.matches('input'))return;const was=S.slug,from=view;
+  try{const d=await fetchBanica(S.slug,S.code);if(busy||view!==from||S.slug!==was||$('dialog[open]'))return;if(d.open&&view==='owner'){S=d;go('open');celebrate();return}
+    d.gifts.forEach(g=>{if(S.gifts.some(o=>o.n===g.n&&o.opened))g.opened=true});if(d.gifts.length!==S.gifts.length||d.gifts.some((g,i)=>g.n!==S.gifts[i].n)){const n=S.gifts.length;S=d;scene.gifts(S.gifts);if(d.gifts.length>n)scene.arrive(n);render()}}catch{}
 }
 setInterval(refresh,30000);document.addEventListener('visibilitychange',refresh);
 $('#brand').onclick=()=>busy||goHome();
 $('#lang').onclick=()=>{if(busy)return;lang=lang==='bg'?'en':'bg';t=COPY[lang];S.lang=L.lang=lang;save();render()};
 $('#sound').onclick=()=>{sound=!sound;try{localStorage.setItem('kasmetche-sound',sound?'on':'off')}catch{}if(sound){wake();setTimeout(fx.ready,60)}else ac?.suspend();soundIcon()};
-addEventListener('hashchange',()=>{if(DEMO&&location.hash==='#friend'&&S.name&&!S.open&&!busy)go('friend')});
+addEventListener('hashchange',()=>{if(DEMO&&location.hash==='#friend'&&S.name&&!busy)go('friend')});
 const WEAK=import.meta.env.DEV&&location.search.includes('weak'); /* ?weak: try the picture version locally */
 const slug0=/^\/b\/([a-z0-9]+)\/?$/i.exec(location.pathname)?.[1]?.toLowerCase();
-if(!DEMO&&slug0)visit(slug0);else{view=DEMO&&location.hash==='#friend'&&S.name&&!S.open?'friend':'home';sync();render()}
+if(!DEMO&&slug0)visit(slug0);else{view=DEMO&&location.hash==='#friend'&&S.name?'friend':'home';sync();render()}
 /* fetch the 3D part; on a weak connection keep trying quietly, the picture is there meanwhile */
 (async function load(n=0){
   if(!n)wake(); /* some browsers already allow sound here; the rest wait for a touch */

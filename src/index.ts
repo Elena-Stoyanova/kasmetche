@@ -1,6 +1,8 @@
 import { env } from "cloudflare:workers";
 
 const MAX_GIFTS = 60;
+/** Friends can add fortunes until 1 January is over on the owner's clock. */
+const closeAt = (b: { open_at: number }): number => b.open_at + 24 * 60 * 60 * 1000;
 const LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // nothing that looks alike
 const COUNTS = { kind: 3, tan: 4, base: 3, steam: 24, shape: 5, color: 8, pattern: 5 };
 
@@ -114,8 +116,12 @@ async function limit(limiter: RateLimit, request: Request): Promise<void> {
 	if (!success) throw new Problem(429, "slow");
 }
 
-/** The next New Year's midnight on the clock of whoever makes the banica. */
-export function nextNewYear(now: number, zone: string): { openAt: number; year: number } {
+/** The next New Year's midnight on the clock of whoever makes the banica.
+ * Banici are made in the season: December and 1 January. */
+export function nextNewYear(
+	now: number,
+	zone: string,
+): { openAt: number; year: number; season: boolean } {
 	const wall = (ms: number, timeZone: string): number => {
 		const parts = new Intl.DateTimeFormat("en-US", {
 			timeZone,
@@ -143,10 +149,13 @@ export function nextNewYear(now: number, zone: string): { openAt: number; year: 
 	} catch {
 		timeZone = "Europe/Sofia";
 	}
-	const year = new Date(wall(now, timeZone)).getUTCFullYear() + 1;
+	const today = new Date(wall(now, timeZone));
+	const year = today.getUTCFullYear() + 1;
+	const season =
+		today.getUTCMonth() === 11 || (today.getUTCMonth() === 0 && today.getUTCDate() === 1);
 	const target = Date.UTC(year, 0, 1);
 	const openAt = target - (wall(target, timeZone) - target);
-	return { openAt, year };
+	return { openAt, year, season };
 }
 
 async function find(slug: string): Promise<Banica> {
@@ -230,7 +239,9 @@ async function make(request: Request): Promise<Response> {
 	const [kind, tan, base] = [choice(body, "kind"), choice(body, "tan"), choice(body, "base")];
 	const steam = steamOf(body, 0);
 	const now = Date.now();
-	const { openAt, year } = nextNewYear(now, typeof body.zone === "string" ? body.zone : "");
+	const zone = typeof body.zone === "string" ? body.zone : "";
+	const { openAt, year, season } = nextNewYear(now, zone);
+	if (!season) throw new Problem(409, "season");
 	const slug = random(6).toLowerCase();
 	const code = random(8);
 	await env.DB.prepare(
@@ -273,6 +284,7 @@ async function show(request: Request, slug: string): Promise<Response> {
 		name: b.name,
 		made: b.made,
 		openAt: b.open_at,
+		closeAt: closeAt(b),
 		year: b.year,
 		kind: b.kind,
 		tan: b.tan,
@@ -281,6 +293,7 @@ async function show(request: Request, slug: string): Promise<Response> {
 		now,
 		owner,
 		open,
+		closed: now >= closeAt(b),
 		coins: coinsOn(),
 		donate: donateLink(),
 		bank: coinsOn() && (await bank()) !== null,
@@ -307,7 +320,7 @@ async function change(request: Request, slug: string): Promise<Response> {
 async function leave(request: Request, slug: string): Promise<Response> {
 	await limit(env.GIFT_LIMIT, request);
 	const b = await find(slug);
-	if (Date.now() >= b.open_at) throw new Problem(409, "closed");
+	if (Date.now() >= closeAt(b)) throw new Problem(409, "closed");
 	const body = await read(request);
 	// Chosen by the sender's browser and never shown to anyone: it deletes the
 	// fortune, and makes a repeated send harmless.
@@ -338,8 +351,19 @@ async function leave(request: Request, slug: string): Promise<Response> {
 
 async function remove(slug: string, id: string): Promise<Response> {
 	const b = await find(slug);
-	if (Date.now() >= b.open_at) throw new Problem(409, "closed");
-	await env.DB.prepare("DELETE FROM gifts WHERE id = ? AND slug = ?").bind(id, slug).run();
+	if (Date.now() >= closeAt(b)) throw new Problem(409, "closed");
+	// A fortune the owner has already opened stays theirs.
+	const { meta } = await env.DB.prepare(
+		"DELETE FROM gifts WHERE id = ? AND slug = ? AND opened = 0",
+	)
+		.bind(id, slug)
+		.run();
+	if (!meta.changes) {
+		const left = await env.DB.prepare("SELECT 1 FROM gifts WHERE id = ? AND slug = ?")
+			.bind(id, slug)
+			.first();
+		if (left) throw new Problem(409, "read");
+	}
 	return json({ ok: true });
 }
 
@@ -376,9 +400,9 @@ async function page(request: Request, url: URL): Promise<Response> {
 	const html = await env.ASSETS.fetch(new Request(new URL("/", url), { headers: request.headers }));
 	const slug = /^\/b\/([a-z0-9]{6})\/?$/i.exec(url.pathname)?.[1]?.toLowerCase();
 	const row = slug
-		? await env.DB.prepare("SELECT name FROM banicas WHERE slug = ?")
+		? await env.DB.prepare("SELECT name, open_at FROM banicas WHERE slug = ?")
 				.bind(slug)
-				.first<{ name: string }>()
+				.first<{ name: string; open_at: number }>()
 		: null;
 	const headers = new Headers(html.headers);
 	headers.set("Cache-Control", "no-store");
@@ -388,6 +412,13 @@ async function page(request: Request, url: URL): Promise<Response> {
 	const out = new Response(html.body, { status: row ? 200 : 404, headers });
 	if (!row) return out;
 	const title = `Баницата на ${row.name}`;
+	const now = Date.now();
+	const about =
+		now < row.open_at
+			? "Остави късмет отгоре. Отваря се в полунощ на Нова година."
+			: now < closeAt(row)
+				? "Остави късмет отгоре до края на 1 януари."
+				: "Тази баница вече не приема нови късмети.";
 	return (
 		new HTMLRewriter()
 			// These describe the home page. A banica is private and must not point there.
@@ -397,11 +428,7 @@ async function page(request: Request, url: URL): Promise<Response> {
 			.on("title", { element: (e) => void e.setInnerContent(title) })
 			.on('meta[property="og:title"]', { element: (e) => void e.setAttribute("content", title) })
 			.on('meta[property="og:description"]', {
-				element: (e) =>
-					void e.setAttribute(
-						"content",
-						"Остави късмет отгоре. Отваря се в полунощ на Нова година.",
-					),
+				element: (e) => void e.setAttribute("content", about),
 			})
 			.on('meta[property="og:image"]', {
 				element: (e) => void e.setAttribute("content", new URL("/og.jpg", url).href),
